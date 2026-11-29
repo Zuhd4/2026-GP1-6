@@ -14,6 +14,7 @@ class LevelNode extends StatelessWidget {
   final String childId;
   final bool hasTrophy;
   final int stars;
+  final double? adaptiveScale;
 
   const LevelNode({
     super.key,
@@ -24,6 +25,7 @@ class LevelNode extends StatelessWidget {
     required this.childId,
     required this.hasTrophy,
     required this.stars,
+    this.adaptiveScale,
   });
 
   void _handleTap(BuildContext context) {
@@ -40,6 +42,7 @@ class LevelNode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = adaptiveScale ?? 1.0;
     final isLocked = status == "locked";
     final isCompleted = status == "completed";
     final isCurrent = status == "current";
@@ -57,8 +60,11 @@ class LevelNode extends StatelessWidget {
         final bool useOpenDyslexic = userData['useOpenDyslexicFont'] == true;
 
         return Positioned(
-          left: position.dx,
-          top: position.dy,
+          left: adaptiveScale == null ? position.dx : position.dx - 65 * s,
+          width: adaptiveScale == null ? null : 130 * s,
+          top: adaptiveScale == null
+              ? position.dy
+              : position.dy - (isCurrent ? 48 : 38) * s,
           child: GestureDetector(
             onTap: () => _handleTap(context),
             child: Column(
@@ -69,8 +75,8 @@ class LevelNode extends StatelessWidget {
                   children: [
                     if (isCurrent)
                       Container(
-                        width: 96,
-                        height: 96,
+                        width: 96 * s,
+                        height: 96 * s,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: color.withOpacity(0.14),
@@ -79,35 +85,35 @@ class LevelNode extends StatelessWidget {
 
                     if (isCurrent)
                       Positioned(
-                        top: -33,
+                        top: -33 * s,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10 * s,
+                            vertical: 5 * s,
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(18 * s),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.06),
-                                blurRadius: 8,
+                                blurRadius: 8 * s,
                               ),
                             ],
                           ),
                           child: Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.directions_car_filled_rounded,
                                 color: Color(0xFF6A5ACD),
-                                size: 18,
+                                size: 18 * s,
                               ),
-                              const SizedBox(width: 4),
+                              SizedBox(width: 4),
                               Text(
                                 "Go!",
                                 style: AppTypography.getStyle(
                                   useOpenDyslexic: useOpenDyslexic,
-                                  fontSize: 13,
+                                  fontSize: 13 * s,
                                   fontWeight: FontWeight.bold,
                                   color: const Color(0xFF2D3142),
                                 ),
@@ -118,8 +124,8 @@ class LevelNode extends StatelessWidget {
                       ),
 
                     Container(
-                      width: 76,
-                      height: 76,
+                      width: 76 * s,
+                      height: 76 * s,
                       decoration: BoxDecoration(
                         color: isLocked ? Colors.grey.shade400 : color,
                         shape: BoxShape.circle,
@@ -129,23 +135,23 @@ class LevelNode extends StatelessWidget {
                             color: isLocked
                                 ? Colors.black.withOpacity(0.08)
                                 : color.withOpacity(0.30),
-                            blurRadius: 16,
+                            blurRadius: 16 * s,
                             offset: const Offset(0, 7),
                           ),
                         ],
                       ),
                       child: Center(
                         child: isLocked
-                            ? const Icon(
+                            ? Icon(
                                 Icons.lock_rounded,
                                 color: Colors.white,
-                                size: 30,
+                                size: 30 * s,
                               )
                             : isCompleted
-                            ? const Icon(
+                            ? Icon(
                                 Icons.check_rounded,
                                 color: Colors.white,
-                                size: 34,
+                                size: 34 * s,
                               )
                             : Text(
                                 "$level",
@@ -153,7 +159,7 @@ class LevelNode extends StatelessWidget {
                                   useOpenDyslexic: useOpenDyslexic,
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 24,
+                                  fontSize: 24 * s,
                                 ),
                               ),
                       ),
@@ -161,11 +167,11 @@ class LevelNode extends StatelessWidget {
 
                     if (hasTrophy)
                       Positioned(
-                        top: -9,
-                        right: -8,
+                        top: -9 * s,
+                        right: -8 * s,
                         child: Container(
-                          width: 33,
-                          height: 33,
+                          width: 33 * s,
+                          height: 33 * s,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: Colors.amber,
@@ -173,35 +179,35 @@ class LevelNode extends StatelessWidget {
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.amber.withOpacity(0.35),
-                                blurRadius: 8,
+                                blurRadius: 8 * s,
                                 offset: const Offset(0, 3),
                               ),
                             ],
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.emoji_events_rounded,
                             color: Colors.white,
-                            size: 18,
+                            size: 18 * s,
                           ),
                         ),
                       ),
                   ],
                 ),
 
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
 
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 5,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12 * s,
+                    vertical: 5 * s,
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.94),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(18 * s),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.04),
-                        blurRadius: 8,
+                        blurRadius: 8 * s,
                       ),
                     ],
                   ),
@@ -209,7 +215,7 @@ class LevelNode extends StatelessWidget {
                     "Level $level",
                     style: AppTypography.getStyle(
                       useOpenDyslexic: useOpenDyslexic,
-                      fontSize: 13,
+                      fontSize: 13 * s,
                       fontWeight: FontWeight.bold,
                       color: isLocked ? Colors.grey : const Color(0xFF2D3142),
                     ),
@@ -217,7 +223,7 @@ class LevelNode extends StatelessWidget {
                 ),
 
                 if (!isLocked) ...[
-                  const SizedBox(height: 5),
+                  SizedBox(height: 5),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: List.generate(3, (index) {
@@ -228,7 +234,7 @@ class LevelNode extends StatelessWidget {
                         color: index < stars
                             ? Colors.amber
                             : Colors.grey.shade300,
-                        size: 17,
+                        size: 17 * s,
                       );
                     }),
                   ),

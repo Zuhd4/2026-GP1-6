@@ -605,8 +605,8 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: R.pagePad,
-                      vertical: R.space(10),
+                      horizontal: R.adaptivePagePad,
+                      vertical: R.adaptiveSpace(10),
                     ),
                     child: _buildHeader(context, useOpenDyslexic),
                   ),
@@ -624,41 +624,41 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                             alignment: Alignment.topCenter,
                             child: ConstrainedBox(
                               constraints: BoxConstraints(
-                                maxWidth: R.maxContentWidth,
+                                maxWidth: R.adaptiveMaxContentWidth,
                               ),
                               child: SingleChildScrollView(
                                 physics: const BouncingScrollPhysics(),
                                 padding: EdgeInsets.fromLTRB(
-                                  R.pagePad,
-                                  R.space(10),
-                                  R.pagePad,
-                                  R.safeBottom + R.space(24),
+                                  R.adaptivePagePad,
+                                  R.adaptiveSpace(10),
+                                  R.adaptivePagePad,
+                                  R.safeBottom + R.adaptiveSpace(24),
                                 ),
                                 child: Column(
                                   children: [
                                     _buildProgressHeader(useOpenDyslexic),
-                                    SizedBox(height: R.space(12)),
+                                    SizedBox(height: R.adaptiveSpace(12)),
                                     Text(
                                       "Drag each word tile to its matching picture!",
                                       textAlign: TextAlign.center,
                                       style: AppTypography.getStyle(
                                         useOpenDyslexic: useOpenDyslexic,
-                                        fontSize: R.text(13.5),
+                                        fontSize: R.adaptiveText(13.5),
                                         fontWeight: FontWeight.w600,
                                         color: textDark.withOpacity(0.7),
                                       ),
                                     ),
-                                    SizedBox(height: R.space(20)),
+                                    SizedBox(height: R.adaptiveSpace(20)),
 
                                     _buildImageTargets(),
 
-                                    SizedBox(height: R.space(24)),
+                                    SizedBox(height: R.adaptiveSpace(24)),
 
                                     if (isShowingAnswers)
                                       _buildNextRoundButton(useOpenDyslexic)
                                     else ...[
                                       _buildWordBank(useOpenDyslexic),
-                                      SizedBox(height: R.space(20)),
+                                      SizedBox(height: R.adaptiveSpace(20)),
                                       _buildCheckButton(useOpenDyslexic),
                                     ],
                                   ],
@@ -680,12 +680,12 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
     return Row(
       children: [
         SizedBox(
-          width: R.icon(40),
+          width: R.adaptiveIcon(40),
           child: IconButton(
             onPressed: () => Navigator.pop(context),
             icon: Icon(
               Icons.arrow_back_ios_new_rounded,
-              size: R.icon(20),
+              size: R.adaptiveIcon(20),
               color: textDark,
             ),
           ),
@@ -696,14 +696,14 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
               "Word Matching",
               style: AppTypography.getStyle(
                 useOpenDyslexic: useOpenDyslexic,
-                fontSize: R.text(18),
+                fontSize: R.adaptiveText(18),
                 fontWeight: FontWeight.w500,
                 color: textDark,
               ),
             ),
           ),
         ),
-        SizedBox(width: R.icon(40)),
+        SizedBox(width: R.adaptiveIcon(40)),
       ],
     );
   }
@@ -716,7 +716,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
           "Word ${currentRoundIndex + 1}/$totalRounds",
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.w800,
             color: textDark,
           ),
@@ -726,7 +726,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
             return Icon(
               index < stars ? Icons.star_rounded : Icons.star_border_rounded,
               color: index < stars ? Colors.amber : textDark.withOpacity(0.25),
-              size: R.icon(28),
+              size: R.adaptiveIcon(28),
             );
           }),
         ),
@@ -744,7 +744,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
         final futureUrl = imgData['futureUrl'] as Future<String?>;
 
         return Padding(
-          padding: EdgeInsets.only(bottom: R.space(16)),
+          padding: EdgeInsets.only(bottom: R.adaptiveSpace(16)),
           child: DragTarget<String>(
             onWillAcceptWithDetails: (details) =>
                 !isConfirmed && !isShowingAnswers,
@@ -774,10 +774,10 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
               return AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 width: double.infinity,
-                padding: EdgeInsets.all(R.space(12)),
+                padding: EdgeInsets.all(R.adaptiveSpace(12)),
                 decoration: BoxDecoration(
                   color: bgColor,
-                  borderRadius: BorderRadius.circular(R.radius(24)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
                   border: Border.all(
                     color: borderColor,
                     width:
@@ -799,15 +799,19 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                 child: Row(
                   children: [
                     Container(
-                      width: R.icon(80),
-                      height: R.icon(80),
-                      padding: EdgeInsets.all(R.space(4)),
+                      width: R.adaptiveIcon(80),
+                      height: R.adaptiveIcon(80),
+                      padding: EdgeInsets.all(R.adaptiveSpace(4)),
                       decoration: BoxDecoration(
                         color: softCream,
-                        borderRadius: BorderRadius.circular(R.radius(16)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(16),
+                        ),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(R.radius(12)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(12),
+                        ),
                         child: FutureBuilder<String?>(
                           future: futureUrl,
                           builder: (context, snapshot) {
@@ -825,7 +829,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                             if (imageUrl == null || imageUrl.isEmpty) {
                               return Icon(
                                 Icons.image_rounded,
-                                size: R.icon(32),
+                                size: R.adaptiveIcon(32),
                                 color: primaryPurple.withOpacity(0.3),
                               );
                             }
@@ -843,7 +847,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                       ),
                     ),
 
-                    SizedBox(width: R.space(16)),
+                    SizedBox(width: R.adaptiveSpace(16)),
 
                     Expanded(
                       child: _buildTargetSlotContent(
@@ -876,12 +880,12 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
         !isChecking;
 
     Widget slotTile = Container(
-      // height: R.space(52),
-      constraints: BoxConstraints(minHeight: R.space(52)),
+      // height: R.adaptiveSpace(52),
+      constraints: BoxConstraints(minHeight: R.adaptiveSpace(52)),
       alignment: Alignment.center,
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(6),
-        vertical: R.space(8),
+        horizontal: R.adaptiveSpace(6),
+        vertical: R.adaptiveSpace(8),
       ),
       decoration: BoxDecoration(
         color: isConfirmed
@@ -889,7 +893,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
             : assignedWord != null
             ? blue.withOpacity(0.15)
             : Colors.white,
-        borderRadius: BorderRadius.circular(R.radius(16)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
         border: Border.all(
           color: isConfirmed
               ? green
@@ -908,7 +912,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
             ? "Drop Here!"
             : "Drop Word Here",
         style: GoogleFonts.fredoka(
-          fontSize: R.text(16),
+          fontSize: R.adaptiveText(16),
           fontWeight: FontWeight.bold,
           color: isConfirmed
               ? green
@@ -936,12 +940,12 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
         color: Colors.transparent,
         child: Container(
           padding: EdgeInsets.symmetric(
-            horizontal: R.space(20),
-            vertical: R.space(12),
+            horizontal: R.adaptiveSpace(20),
+            vertical: R.adaptiveSpace(12),
           ),
           decoration: BoxDecoration(
             color: primaryPurple,
-            borderRadius: BorderRadius.circular(R.radius(16)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
             boxShadow: [
               BoxShadow(
                 color: primaryPurple.withOpacity(0.3),
@@ -953,7 +957,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
           child: Text(
             _displayWord(assignedWord ?? ''),
             style: GoogleFonts.fredoka(
-              fontSize: R.text(18),
+              fontSize: R.adaptiveText(18),
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
@@ -963,11 +967,11 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
         ),
       ),
       childWhenDragging: Container(
-        height: R.space(52),
+        height: R.adaptiveSpace(52),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: Colors.white.withOpacity(0.5),
-          borderRadius: BorderRadius.circular(R.radius(16)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
           border: Border.all(
             color: primaryPurple.withOpacity(0.15),
             style: BorderStyle.none,
@@ -976,7 +980,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
         child: Text(
           "Drop Word Here",
           style: GoogleFonts.fredoka(
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.bold,
             color: textDark.withOpacity(0.25),
           ),
@@ -992,21 +996,21 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
   Widget _buildCheckButton(bool useOpenDyslexic) {
     return SizedBox(
       width: double.infinity,
-      height: R.buttonH(56),
+      height: (R.buttonH(56) * R.adaptiveScale),
       child: ElevatedButton(
         onPressed: _checkSubmittedAnswers,
         style: ElevatedButton.styleFrom(
           backgroundColor: green,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(20)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(20)),
           ),
         ),
         child: Text(
           "Check Answer",
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.w800,
             color: Colors.white,
           ),
@@ -1018,21 +1022,21 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
   Widget _buildNextRoundButton(bool useOpenDyslexic) {
     return SizedBox(
       width: double.infinity,
-      height: R.buttonH(56),
+      height: (R.buttonH(56) * R.adaptiveScale),
       child: ElevatedButton(
         onPressed: _goToNextRoundOrFinish,
         style: ElevatedButton.styleFrom(
           backgroundColor: green,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(20)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(20)),
           ),
         ),
         child: Text(
           currentRoundIndex < totalRounds - 1 ? "Next Round" : "Finish",
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.w800,
             color: Colors.white,
           ),
@@ -1062,12 +1066,12 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           width: double.infinity,
-          padding: EdgeInsets.all(R.space(16)),
+          padding: EdgeInsets.all(R.adaptiveSpace(16)),
           decoration: BoxDecoration(
             color: isHovering
                 ? primaryPurple.withOpacity(0.08)
                 : Colors.white.withOpacity(0.8),
-            borderRadius: BorderRadius.circular(R.radius(24)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
             border: Border.all(
               color: isHovering
                   ? primaryPurple
@@ -1081,20 +1085,20 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                 "Word Pool",
                 style: AppTypography.getStyle(
                   useOpenDyslexic: useOpenDyslexic,
-                  fontSize: R.text(12),
+                  fontSize: R.adaptiveText(12),
                   fontWeight: FontWeight.w600,
                   color: textDark.withOpacity(0.5),
                 ),
               ),
-              SizedBox(height: R.space(12)),
+              SizedBox(height: R.adaptiveSpace(12)),
               if (availableWords.isEmpty)
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: R.space(8)),
+                  padding: EdgeInsets.symmetric(vertical: R.adaptiveSpace(8)),
                   child: Text(
                     "All words placed!",
                     style: AppTypography.getStyle(
                       useOpenDyslexic: useOpenDyslexic,
-                      fontSize: R.text(12),
+                      fontSize: R.adaptiveText(12),
                       fontWeight: FontWeight.w500,
                       color: textDark.withOpacity(0.35),
                     ),
@@ -1102,8 +1106,8 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                 )
               else
                 Wrap(
-                  spacing: R.space(10),
-                  runSpacing: R.space(10),
+                  spacing: R.adaptiveSpace(10),
+                  runSpacing: R.adaptiveSpace(10),
                   alignment: WrapAlignment.center,
                   children: availableWords.map((word) {
                     return Draggable<String>(
@@ -1112,12 +1116,14 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                         color: Colors.transparent,
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: R.space(20),
-                            vertical: R.space(12),
+                            horizontal: R.adaptiveSpace(20),
+                            vertical: R.adaptiveSpace(12),
                           ),
                           decoration: BoxDecoration(
                             color: primaryPurple,
-                            borderRadius: BorderRadius.circular(R.radius(16)),
+                            borderRadius: BorderRadius.circular(
+                              R.adaptiveRadius(16),
+                            ),
                             boxShadow: [
                               BoxShadow(
                                 color: primaryPurple.withOpacity(0.3),
@@ -1129,7 +1135,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
                           child: Text(
                             _displayWord(word),
                             style: GoogleFonts.fredoka(
-                              fontSize: R.text(18),
+                              fontSize: R.adaptiveText(18),
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                             ),
@@ -1156,12 +1162,12 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
   Widget _buildWordTile(String word) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(18),
-        vertical: R.space(12),
+        horizontal: R.adaptiveSpace(18),
+        vertical: R.adaptiveSpace(12),
       ),
       decoration: BoxDecoration(
         color: primaryPurple,
-        borderRadius: BorderRadius.circular(R.radius(16)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -1173,7 +1179,7 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
       child: Text(
         _displayWord(word),
         style: GoogleFonts.fredoka(
-          fontSize: R.text(16),
+          fontSize: R.adaptiveText(16),
           fontWeight: FontWeight.bold,
           color: Colors.white,
         ),
@@ -1192,19 +1198,19 @@ class _WordMatchingPageState extends State<WordMatchingPage> {
             textAlign: TextAlign.center,
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(15),
+              fontSize: R.adaptiveText(15),
               fontWeight: FontWeight.w600,
               color: Colors.redAccent,
             ),
           ),
-          SizedBox(height: R.space(16)),
+          SizedBox(height: R.adaptiveSpace(16)),
           ElevatedButton(
             onPressed: loadNewGame,
             style: ElevatedButton.styleFrom(
               backgroundColor: primaryPurple,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(R.radius(16)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
               ),
             ),
             child: Text(

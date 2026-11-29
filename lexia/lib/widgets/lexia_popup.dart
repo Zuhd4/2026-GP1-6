@@ -36,26 +36,28 @@ class LexiaPopup {
           backgroundColor: Colors.white,
           surfaceTintColor: Colors.white,
           insetPadding: EdgeInsets.symmetric(
-            horizontal: R.space(28),
-            vertical: R.space(24),
+            horizontal: R.adaptiveSpace(28),
+            vertical: R.adaptiveSpace(24),
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(24)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              maxWidth: R.maxContentWidth < 340 ? R.maxContentWidth : 340,
+              maxWidth: (340.0 * R.adaptiveScale)
+                  .clamp(0.0, R.adaptiveMaxContentWidth)
+                  .toDouble(),
             ),
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Padding(
-                padding: EdgeInsets.all(R.space(22)),
+                padding: EdgeInsets.all(R.adaptiveSpace(22)),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: R.icon(60),
-                      height: R.icon(60),
+                      width: R.adaptiveIcon(60),
+                      height: R.adaptiveIcon(60),
                       decoration: const BoxDecoration(
                         color: Color(0xFFFFF9E6),
                         shape: BoxShape.circle,
@@ -64,48 +66,48 @@ class LexiaPopup {
                         child: emoji != null
                             ? Text(
                                 emoji,
-                                style: TextStyle(fontSize: R.text(28)),
+                                style: TextStyle(fontSize: R.adaptiveText(28)),
                               )
                             : Icon(
                                 icon ?? Icons.info_outline_rounded,
                                 color: iconColor,
-                                size: R.icon(32),
+                                size: R.adaptiveIcon(32),
                               ),
                       ),
                     ),
 
-                    SizedBox(height: R.space(16)),
+                    SizedBox(height: R.adaptiveSpace(16)),
 
                     Text(
                       title,
                       textAlign: TextAlign.center,
                       style: AppTypography.getStyle(
                         useOpenDyslexic: useOpenDyslexic,
-                        fontSize: R.text(17),
+                        fontSize: R.adaptiveText(17),
                         fontWeight: FontWeight.w600,
                         color: textDark,
                       ),
                     ),
 
-                    SizedBox(height: R.space(8)),
+                    SizedBox(height: R.adaptiveSpace(8)),
 
                     Text(
                       message,
                       textAlign: TextAlign.center,
                       style: AppTypography.getStyle(
                         useOpenDyslexic: useOpenDyslexic,
-                        fontSize: R.text(12),
+                        fontSize: R.adaptiveText(12),
                         fontWeight: FontWeight.w400,
                         color: Colors.black45,
                         height: 1.35,
                       ),
                     ),
 
-                    SizedBox(height: R.space(22)),
+                    SizedBox(height: R.adaptiveSpace(22)),
 
                     SizedBox(
                       width: double.infinity,
-                      height: R.buttonH(48),
+                      height: R.buttonH(48) * R.adaptiveScale,
                       child: ElevatedButton(
                         onPressed: () {
                           Navigator.pop(context);
@@ -116,14 +118,16 @@ class LexiaPopup {
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(R.radius(14)),
+                            borderRadius: BorderRadius.circular(
+                              R.adaptiveRadius(14),
+                            ),
                           ),
                         ),
                         child: Text(
                           buttonText,
                           style: AppTypography.getStyle(
                             useOpenDyslexic: useOpenDyslexic,
-                            fontSize: R.text(13),
+                            fontSize: R.adaptiveText(13),
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),
@@ -165,63 +169,69 @@ class LexiaPopup {
           backgroundColor: Colors.white,
           surfaceTintColor: Colors.white,
           insetPadding: EdgeInsets.symmetric(
-            horizontal: R.space(28),
-            vertical: R.space(24),
+            horizontal: R.adaptiveSpace(28),
+            vertical: R.adaptiveSpace(24),
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(24)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              maxWidth: R.maxContentWidth < 340 ? R.maxContentWidth : 340,
+              maxWidth: (340.0 * R.adaptiveScale)
+                  .clamp(0.0, R.adaptiveMaxContentWidth)
+                  .toDouble(),
             ),
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Padding(
-                padding: EdgeInsets.all(R.space(22)),
+                padding: EdgeInsets.all(R.adaptiveSpace(22)),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: R.icon(60),
-                      height: R.icon(60),
+                      width: R.adaptiveIcon(60),
+                      height: R.adaptiveIcon(60),
                       decoration: const BoxDecoration(
                         color: Color(0xFFFFF9E6),
                         shape: BoxShape.circle,
                       ),
                       child: Center(
-                        child: Icon(icon, color: iconColor, size: R.icon(32)),
+                        child: Icon(
+                          icon,
+                          color: iconColor,
+                          size: R.adaptiveIcon(32),
+                        ),
                       ),
                     ),
 
-                    SizedBox(height: R.space(16)),
+                    SizedBox(height: R.adaptiveSpace(16)),
 
                     Text(
                       title,
                       textAlign: TextAlign.center,
                       style: AppTypography.getStyle(
                         useOpenDyslexic: useOpenDyslexic,
-                        fontSize: R.text(17),
+                        fontSize: R.adaptiveText(17),
                         fontWeight: FontWeight.w600,
                         color: textDark,
                       ),
                     ),
 
-                    SizedBox(height: R.space(8)),
+                    SizedBox(height: R.adaptiveSpace(8)),
 
                     Text(
                       message,
                       textAlign: TextAlign.center,
                       style: AppTypography.getStyle(
                         useOpenDyslexic: useOpenDyslexic,
-                        fontSize: R.text(12),
+                        fontSize: R.adaptiveText(12),
                         fontWeight: FontWeight.w400,
                         color: Colors.black45,
                         height: 1.35,
                       ),
                     ),
 
-                    SizedBox(height: R.space(22)),
+                    SizedBox(height: R.adaptiveSpace(22)),
 
                     Row(
                       children: [
@@ -232,7 +242,7 @@ class LexiaPopup {
                               cancelText,
                               style: AppTypography.getStyle(
                                 useOpenDyslexic: useOpenDyslexic,
-                                fontSize: R.text(12),
+                                fontSize: R.adaptiveText(12),
                                 fontWeight: FontWeight.w500,
                                 color: Colors.black38,
                               ),
@@ -240,11 +250,11 @@ class LexiaPopup {
                           ),
                         ),
 
-                        SizedBox(width: R.space(10)),
+                        SizedBox(width: R.adaptiveSpace(10)),
 
                         Expanded(
                           child: SizedBox(
-                            height: R.buttonH(46),
+                            height: R.buttonH(46) * R.adaptiveScale,
                             child: ElevatedButton(
                               onPressed: () => Navigator.pop(context, true),
                               style: ElevatedButton.styleFrom(
@@ -253,7 +263,7 @@ class LexiaPopup {
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(
-                                    R.radius(14),
+                                    R.adaptiveRadius(14),
                                   ),
                                 ),
                               ),
@@ -261,7 +271,7 @@ class LexiaPopup {
                                 confirmText,
                                 style: AppTypography.getStyle(
                                   useOpenDyslexic: useOpenDyslexic,
-                                  fontSize: R.text(12),
+                                  fontSize: R.adaptiveText(12),
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),

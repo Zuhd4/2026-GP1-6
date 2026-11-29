@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'app_typography.dart';
+import 'responsive_helper.dart';
 
 class LevelCompletePage extends StatefulWidget {
   final int stars;
@@ -118,6 +119,28 @@ class _LevelCompletePageState extends State<LevelCompletePage>
 
   @override
   Widget build(BuildContext context) {
+    R.init(context);
+    final bool isTablet = R.isTablet;
+    final double scaleFactor = R.adaptiveScale;
+    double adaptive(double value) => value * scaleFactor;
+
+    Widget adaptContent(Widget child) {
+      if (!isTablet) return child;
+      return LayoutBuilder(
+        builder: (context, constraints) => Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: R.adaptiveMaxContentWidth),
+            child: SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(child: child),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     final String uid = AuthIdentity.parentUid;
 
     return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
@@ -146,176 +169,183 @@ class _LevelCompletePageState extends State<LevelCompletePage>
               ),
               _buildConfetti(),
               SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(28),
-                  child: Column(
-                    children: [
-                      const Spacer(),
-                      TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0.75, end: 1.0),
-                        duration: const Duration(milliseconds: 700),
-                        curve: Curves.elasticOut,
-                        builder: (context, scale, child) {
-                          return Transform.scale(
-                            scale: scale,
-                            child: Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(28),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(34),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
-                                    blurRadius: 24,
-                                    offset: const Offset(0, 10),
+                child: adaptContent(
+                  Padding(
+                    padding: EdgeInsets.all(adaptive(28)),
+                    child: Column(
+                      children: [
+                        const Spacer(),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0.75, end: 1.0),
+                          duration: const Duration(milliseconds: 700),
+                          curve: Curves.elasticOut,
+                          builder: (context, scale, child) {
+                            return Transform.scale(
+                              scale: scale,
+                              child: Container(
+                                width: double.infinity,
+                                padding: EdgeInsets.all(adaptive(28)),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(
+                                    adaptive(34),
                                   ),
-                                ],
-                              ),
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    "assets/e_happy.png",
-                                    height: 145,
-                                    fit: BoxFit.contain,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Container(
-                                        width: 120,
-                                        height: 120,
-                                        decoration: BoxDecoration(
-                                          color: primaryPurple.withOpacity(
-                                            0.08,
-                                          ),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(
-                                          Icons.celebration_rounded,
-                                          size: 62,
-                                          color: primaryPurple,
-                                        ),
-                                      );
-                                    },
-                                  ),
-
-                                  const SizedBox(height: 18),
-
-                                  if (widget.stars == 3)
-                                    const Icon(
-                                      Icons.emoji_events_rounded,
-                                      size: 70,
-                                      color: Colors.amber,
-                                    ),
-
-                                  if (widget.stars == 3)
-                                    const SizedBox(height: 12),
-
-                                  Text(
-                                    widget.stars == 3
-                                        ? "You Got a Trophy!"
-                                        : "Level Complete!",
-                                    textAlign: TextAlign.center,
-                                    style: AppTypography.getStyle(
-                                      useOpenDyslexic: useOpenDyslexic,
-                                      fontSize: 28,
-                                      fontWeight: FontWeight.bold,
-                                      color: textDark,
-                                    ),
-                                  ),
-
-                                  const SizedBox(height: 10),
-
-                                  Text(
-                                    "Amazing work!",
-                                    textAlign: TextAlign.center,
-                                    style: AppTypography.getStyle(
-                                      useOpenDyslexic: useOpenDyslexic,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                      color: textDark.withOpacity(0.65),
-                                    ),
-                                  ),
-
-                                  const SizedBox(height: 18),
-
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: List.generate(3, (index) {
-                                      return TweenAnimationBuilder<double>(
-                                        tween: Tween(begin: 0.0, end: 1.0),
-                                        duration: Duration(
-                                          milliseconds: 500 + (index * 150),
-                                        ),
-                                        curve: Curves.elasticOut,
-                                        builder: (context, value, child) {
-                                          return Transform.scale(
-                                            scale: value,
-                                            child: Icon(
-                                              index < widget.stars
-                                                  ? Icons.star_rounded
-                                                  : Icons.star_border_rounded,
-                                              size: 52,
-                                              color: index < widget.stars
-                                                  ? Colors.amber
-                                                  : Colors.grey.shade300,
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    }),
-                                  ),
-
-                                  if (_isSaving) ...[
-                                    const SizedBox(height: 12),
-                                    Text(
-                                      widget.stars == 3
-                                          ? "Saving trophy..."
-                                          : "Saving progress...",
-                                      style: AppTypography.getStyle(
-                                        useOpenDyslexic: useOpenDyslexic,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: textDark.withOpacity(0.45),
-                                      ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.05),
+                                      blurRadius: 24,
+                                      offset: const Offset(0, 10),
                                     ),
                                   ],
-                                ],
+                                ),
+                                child: Column(
+                                  children: [
+                                    Image.asset(
+                                      "assets/e_happy.png",
+                                      height: adaptive(145),
+                                      fit: BoxFit.contain,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return Container(
+                                              width: adaptive(120),
+                                              height: adaptive(120),
+                                              decoration: BoxDecoration(
+                                                color: primaryPurple
+                                                    .withOpacity(0.08),
+                                                shape: BoxShape.circle,
+                                              ),
+                                              child: Icon(
+                                                Icons.celebration_rounded,
+                                                size: adaptive(62),
+                                                color: primaryPurple,
+                                              ),
+                                            );
+                                          },
+                                    ),
+
+                                    const SizedBox(height: 18),
+
+                                    if (widget.stars == 3)
+                                      Icon(
+                                        Icons.emoji_events_rounded,
+                                        size: adaptive(70),
+                                        color: Colors.amber,
+                                      ),
+
+                                    if (widget.stars == 3)
+                                      const SizedBox(height: 12),
+
+                                    Text(
+                                      widget.stars == 3
+                                          ? "You Got a Trophy!"
+                                          : "Level Complete!",
+                                      textAlign: TextAlign.center,
+                                      style: AppTypography.getStyle(
+                                        useOpenDyslexic: useOpenDyslexic,
+                                        fontSize: adaptive(28),
+                                        fontWeight: FontWeight.bold,
+                                        color: textDark,
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 10),
+
+                                    Text(
+                                      "Amazing work!",
+                                      textAlign: TextAlign.center,
+                                      style: AppTypography.getStyle(
+                                        useOpenDyslexic: useOpenDyslexic,
+                                        fontSize: adaptive(15),
+                                        fontWeight: FontWeight.w500,
+                                        color: textDark.withOpacity(0.65),
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 18),
+
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: List.generate(3, (index) {
+                                        return TweenAnimationBuilder<double>(
+                                          tween: Tween(begin: 0.0, end: 1.0),
+                                          duration: Duration(
+                                            milliseconds: 500 + (index * 150),
+                                          ),
+                                          curve: Curves.elasticOut,
+                                          builder: (context, value, child) {
+                                            return Transform.scale(
+                                              scale: value,
+                                              child: Icon(
+                                                index < widget.stars
+                                                    ? Icons.star_rounded
+                                                    : Icons.star_border_rounded,
+                                                size: adaptive(52),
+                                                color: index < widget.stars
+                                                    ? Colors.amber
+                                                    : Colors.grey.shade300,
+                                              ),
+                                            );
+                                          },
+                                        );
+                                      }),
+                                    ),
+
+                                    if (_isSaving) ...[
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        widget.stars == 3
+                                            ? "Saving trophy..."
+                                            : "Saving progress...",
+                                        style: AppTypography.getStyle(
+                                          useOpenDyslexic: useOpenDyslexic,
+                                          fontSize: adaptive(12),
+                                          fontWeight: FontWeight.w600,
+                                          color: textDark.withOpacity(0.45),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        const Spacer(),
+
+                        SizedBox(
+                          width: double.infinity,
+                          height: adaptive(58),
+                          child: ElevatedButton(
+                            onPressed: _isSaving
+                                ? null
+                                : () {
+                                    Navigator.pop(context, true);
+                                  },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: green,
+                              foregroundColor: Colors.white,
+                              disabledBackgroundColor: green.withOpacity(0.45),
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  adaptive(20),
+                                ),
                               ),
                             ),
-                          );
-                        },
-                      ),
-                      const Spacer(),
-
-                      SizedBox(
-                        width: double.infinity,
-                        height: 58,
-                        child: ElevatedButton(
-                          onPressed: _isSaving
-                              ? null
-                              : () {
-                                  Navigator.pop(context, true);
-                                },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: green,
-                            foregroundColor: Colors.white,
-                            disabledBackgroundColor: green.withOpacity(0.45),
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                          ),
-                          child: Text(
-                            "Continue",
-                            style: AppTypography.getStyle(
-                              useOpenDyslexic: useOpenDyslexic,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                            child: Text(
+                              "Continue",
+                              style: AppTypography.getStyle(
+                                useOpenDyslexic: useOpenDyslexic,
+                                fontSize: adaptive(17),
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

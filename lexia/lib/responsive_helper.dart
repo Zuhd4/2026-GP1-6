@@ -128,4 +128,38 @@ class R {
       ),
     );
   }
+  // =========================================================
+  // ADAPTIVE RESPONSIVE - PHONE & TABLET
+  // =========================================================
+
+  static double get shortestSide => _mq.size.shortestSide;
+
+  static bool get isTablet => shortestSide >= 600;
+
+  static double get adaptiveScale =>
+      isTablet ? (shortestSide / 430).clamp(1.25, 1.80).toDouble() : 1.0;
+
+  static double adaptiveText(double value) => text(value) * adaptiveScale;
+
+  static double adaptiveSpace(double value) => space(value) * adaptiveScale;
+
+  static double adaptiveIcon(double value) => icon(value) * adaptiveScale;
+
+  static double adaptiveRadius(double value) => radius(value) * adaptiveScale;
+
+  static double get adaptivePagePad =>
+      isTablet ? 24.0 * adaptiveScale : pagePad;
+
+  static double get adaptiveMaxContentWidth => isTablet
+      ? (430 * adaptiveScale).clamp(430.0, _sw).toDouble()
+      : maxContentWidth;
+
+  static Widget adaptivePageWrap({required Widget child}) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: adaptiveMaxContentWidth),
+        child: child,
+      ),
+    );
+  }
 }

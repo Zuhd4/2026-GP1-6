@@ -16,6 +16,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'responsive_helper.dart';
+import 'app_typography.dart';
 import 'scan_result_page.dart';
 import 'widgets/lexia_popup.dart';
 
@@ -348,7 +349,7 @@ class _ScannerPageState extends State<ScannerPage> {
                   Text(
                     'Updating book access...',
                     style: GoogleFonts.montserrat(
-                      fontSize: 14,
+                      fontSize: 14 * R.adaptiveScale,
                       color: textDark,
                     ),
                   ),
@@ -384,14 +385,17 @@ class _ScannerPageState extends State<ScannerPage> {
   // Use the child's selected profile avatar in the recipient picker.
   // Lexia stores avatarUrl as an asset path (PNG or SVG).
   Widget _childAvatar(String? avatarUrl) {
+    final double avatarSize = (44 * R.adaptiveScale)
+        .clamp(44.0, 48.0)
+        .toDouble();
     final source = (avatarUrl == null || avatarUrl.trim().isEmpty)
         ? 'assets/lexiaAv.png'
         : avatarUrl.trim();
 
     Widget fallback() => Image.asset(
       'assets/lexiaAv.png',
-      width: 44,
-      height: 44,
+      width: avatarSize,
+      height: avatarSize,
       fit: BoxFit.cover,
       errorBuilder: (_, _, _) =>
           const Icon(Icons.person_rounded, color: primaryPurple),
@@ -402,38 +406,38 @@ class _ScannerPageState extends State<ScannerPage> {
       picture = source.startsWith('http://') || source.startsWith('https://')
           ? SvgPicture.network(
               source,
-              width: 44,
-              height: 44,
+              width: avatarSize,
+              height: avatarSize,
               fit: BoxFit.cover,
               placeholderBuilder: (_) => fallback(),
             )
           : SvgPicture.asset(
               source,
-              width: 44,
-              height: 44,
+              width: avatarSize,
+              height: avatarSize,
               fit: BoxFit.cover,
               placeholderBuilder: (_) => fallback(),
             );
     } else if (source.startsWith('http://') || source.startsWith('https://')) {
       picture = Image.network(
         source,
-        width: 44,
-        height: 44,
+        width: avatarSize,
+        height: avatarSize,
         fit: BoxFit.cover,
         errorBuilder: (_, _, _) => fallback(),
       );
     } else {
       picture = Image.asset(
         source,
-        width: 44,
-        height: 44,
+        width: avatarSize,
+        height: avatarSize,
         fit: BoxFit.cover,
         errorBuilder: (_, _, _) => fallback(),
       );
     }
 
     return CircleAvatar(
-      radius: 22,
+      radius: avatarSize / 2,
       backgroundColor: const Color(0xFFE6DDF7),
       child: ClipOval(child: picture),
     );
@@ -492,8 +496,8 @@ class _ScannerPageState extends State<ScannerPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 60,
-                    height: 60,
+                    width: 60 * R.adaptiveScale,
+                    height: 60 * R.adaptiveScale,
                     decoration: const BoxDecoration(
                       color: Color(0xFFEDE8FA),
                       shape: BoxShape.circle,
@@ -510,7 +514,7 @@ class _ScannerPageState extends State<ScannerPage> {
                     textAlign: TextAlign.center,
                     style: GoogleFonts.montserrat(
                       fontWeight: FontWeight.w700,
-                      fontSize: 19,
+                      fontSize: 19 * R.adaptiveScale,
                       color: textDark,
                     ),
                   ),
@@ -519,14 +523,14 @@ class _ScannerPageState extends State<ScannerPage> {
                     'Add a child profile first to send a book.',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.montserrat(
-                      fontSize: 12,
+                      fontSize: 12 * R.adaptiveScale,
                       color: Colors.black54,
                     ),
                   ),
                   const SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,
-                    height: 48,
+                    height: 48 * R.adaptiveScale,
                     child: ElevatedButton(
                       onPressed: () => Navigator.pop(dialogContext),
                       style: ElevatedButton.styleFrom(
@@ -574,114 +578,196 @@ class _ScannerPageState extends State<ScannerPage> {
       final selectedChildIds = await showDialog<List<String>>(
         context: context,
         builder: (dialogContext) {
+          R.init(dialogContext);
           final selected = existingRecipients.keys.toSet();
           return StatefulBuilder(
-            builder: (dialogContext, refreshSelection) => Dialog(
-              backgroundColor: ivoryWhite,
-              insetPadding: const EdgeInsets.symmetric(horizontal: 26),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(26),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(22, 24, 22, 18),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Send to children',
-                      style: GoogleFonts.montserrat(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 19,
-                        color: textDark,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Select who can access “${doc.name}”',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.montserrat(
-                        fontSize: 12,
-                        color: Colors.black54,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Uncheck a child to remove the book.',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.montserrat(
-                        fontSize: 8.5,
-                        color: Colors.black45,
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxHeight: 320),
-                      child: ListView.separated(
-                        shrinkWrap: true,
-                        itemCount: children.docs.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 9),
-                        itemBuilder: (_, index) {
-                          final child = children.docs[index];
-                          final childName = (child.data()['name'] ?? 'Child')
-                              .toString();
-                          return Material(
-                            color: const Color(0xFFF6F2FC),
-                            borderRadius: BorderRadius.circular(15),
-                            child: CheckboxListTile(
-                              value: selected.contains(child.id),
-                              activeColor: primaryPurple,
-                              controlAffinity: ListTileControlAffinity.trailing,
-                              secondary: _childAvatar(
-                                child.data()['avatarUrl']?.toString(),
+            builder: (context, refreshSelection) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(1.0)),
+              child: Dialog(
+                backgroundColor: Colors.white,
+                surfaceTintColor: Colors.white,
+                insetPadding: EdgeInsets.symmetric(
+                  horizontal: R.adaptiveSpace(28),
+                  vertical: R.adaptiveSpace(24),
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: (340.0 * R.adaptiveScale)
+                        .clamp(0.0, R.adaptiveMaxContentWidth)
+                        .toDouble(),
+                  ),
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Padding(
+                      padding: EdgeInsets.all(R.adaptiveSpace(22)),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: R.adaptiveIcon(60),
+                            height: R.adaptiveIcon(60),
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFFFF9E6),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.send_rounded,
+                                color: primaryPurple,
+                                size: R.adaptiveIcon(32),
                               ),
-                              title: Text(
-                                childName,
-                                style: GoogleFonts.montserrat(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: textDark,
+                            ),
+                          ),
+
+                          SizedBox(height: R.adaptiveSpace(16)),
+
+                          Text(
+                            'Send to children',
+                            textAlign: TextAlign.center,
+                            style: AppTypography.getStyle(
+                              useOpenDyslexic: false,
+                              fontSize: R.adaptiveText(17),
+                              fontWeight: FontWeight.w600,
+                              color: textDark,
+                            ),
+                          ),
+
+                          SizedBox(height: R.adaptiveSpace(8)),
+
+                          Text(
+                            'Select who can access “${doc.name}”',
+                            textAlign: TextAlign.center,
+                            style: AppTypography.getStyle(
+                              useOpenDyslexic: false,
+                              fontSize: R.adaptiveText(12),
+                              fontWeight: FontWeight.w400,
+                              color: Colors.black45,
+                              height: 1.35,
+                            ),
+                          ),
+
+                          SizedBox(height: R.adaptiveSpace(8)),
+                          Text(
+                            'Uncheck a child to remove the book.',
+                            textAlign: TextAlign.center,
+                            style: AppTypography.getStyle(
+                              useOpenDyslexic: false,
+                              fontSize: R.adaptiveText(10),
+                              color: Colors.black45,
+                            ),
+                          ),
+                          SizedBox(height: R.adaptiveSpace(16)),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight: R.adaptiveSpace(200),
+                            ),
+                            child: ListView.separated(
+                              shrinkWrap: true,
+                              primary: false,
+                              itemCount: children.docs.length,
+                              separatorBuilder: (_, _) =>
+                                  SizedBox(height: R.adaptiveSpace(9)),
+                              itemBuilder: (_, index) {
+                                final child = children.docs[index];
+                                final childName =
+                                    (child.data()['name'] ?? 'Child')
+                                        .toString();
+                                return Material(
+                                  color: const Color(0xFFF6F2FC),
+                                  borderRadius: BorderRadius.circular(
+                                    R.adaptiveRadius(15),
+                                  ),
+                                  child: CheckboxListTile(
+                                    value: selected.contains(child.id),
+                                    activeColor: primaryPurple,
+                                    controlAffinity:
+                                        ListTileControlAffinity.trailing,
+                                    secondary: _childAvatar(
+                                      child.data()['avatarUrl']?.toString(),
+                                    ),
+                                    title: Text(
+                                      childName,
+                                      style: GoogleFonts.montserrat(
+                                        fontSize: R.adaptiveText(13),
+                                        fontWeight: FontWeight.w600,
+                                        color: textDark,
+                                      ),
+                                    ),
+                                    onChanged: (checked) =>
+                                        refreshSelection(() {
+                                          if (checked == true) {
+                                            selected.add(child.id);
+                                          } else {
+                                            selected.remove(child.id);
+                                          }
+                                        }),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          SizedBox(height: R.adaptiveSpace(22)),
+
+                          Row(
+                            children: [
+                              Expanded(
+                                child: TextButton(
+                                  onPressed: () => Navigator.pop(dialogContext),
+                                  child: Text(
+                                    'Cancel',
+                                    style: AppTypography.getStyle(
+                                      useOpenDyslexic: false,
+                                      fontSize: R.adaptiveText(12),
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.black38,
+                                    ),
+                                  ),
                                 ),
                               ),
-                              onChanged: (checked) => refreshSelection(() {
-                                if (checked == true) {
-                                  selected.add(child.id);
-                                } else {
-                                  selected.remove(child.id);
-                                }
-                              }),
-                            ),
-                          );
-                        },
+
+                              SizedBox(width: R.adaptiveSpace(10)),
+
+                              Expanded(
+                                child: SizedBox(
+                                  height: R.buttonH(46) * R.adaptiveScale,
+                                  child: ElevatedButton(
+                                    onPressed: () => Navigator.pop(
+                                      dialogContext,
+                                      selected.toList(),
+                                    ),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: primaryPurple,
+                                      foregroundColor: Colors.white,
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          R.adaptiveRadius(14),
+                                        ),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      'Send',
+                                      style: AppTypography.getStyle(
+                                        useOpenDyslexic: false,
+                                        fontSize: R.adaptiveText(12),
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(dialogContext),
-                          child: Text(
-                            'Cancel',
-                            style: GoogleFonts.montserrat(color: textDark),
-                          ),
-                        ),
-                        const Spacer(),
-                        ElevatedButton(
-                          onPressed: () =>
-                              Navigator.pop(dialogContext, selected.toList()),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryPurple,
-                            foregroundColor: Colors.white,
-                          ),
-                          child: Text(
-                            'Send',
-                            style: GoogleFonts.montserrat(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -1547,24 +1633,24 @@ class _ScannerPageState extends State<ScannerPage> {
                   Text(
                     'Books',
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(21),
+                      fontSize: R.adaptiveText(21),
                       fontWeight: FontWeight.w500,
                       color: textDark.withOpacity(0.9),
                     ),
                   ),
 
-                  SizedBox(height: R.space(2)),
+                  SizedBox(height: R.adaptiveSpace(2)),
 
                   Text(
                     'Scan or upload any text image',
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(12),
+                      fontSize: R.adaptiveText(12),
                       color: Colors.black45,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
 
-                  SizedBox(height: R.space(28)),
+                  SizedBox(height: R.adaptiveSpace(28)),
 
                   // ==================================================
                   // SCAN / UPLOAD CARD
@@ -1573,7 +1659,7 @@ class _ScannerPageState extends State<ScannerPage> {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(R.radius(22)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.025),
@@ -1586,29 +1672,31 @@ class _ScannerPageState extends State<ScannerPage> {
                       children: [
                         Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: R.space(14),
-                            vertical: R.space(24),
+                            horizontal: R.adaptiveSpace(14),
+                            vertical: R.adaptiveSpace(24),
                           ),
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
                               colors: [Color(0xFFFBF8FF), Color(0xFFF5FAFF)],
                             ),
                             borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(R.radius(22)),
+                              top: Radius.circular(R.adaptiveRadius(22)),
                             ),
                           ),
                           child: Row(
                             children: [
                               Container(
-                                width: R.icon(62),
-                                height: R.icon(62),
+                                width: R.adaptiveIcon(62),
+                                height: R.adaptiveIcon(62),
                                 decoration: const BoxDecoration(
                                   color: Colors.white,
                                   shape: BoxShape.circle,
                                 ),
                                 child: _isProcessing
                                     ? Padding(
-                                        padding: EdgeInsets.all(R.space(18)),
+                                        padding: EdgeInsets.all(
+                                          R.adaptiveSpace(18),
+                                        ),
                                         child: const CircularProgressIndicator(
                                           strokeWidth: 2.5,
                                           color: primaryPurple,
@@ -1617,17 +1705,17 @@ class _ScannerPageState extends State<ScannerPage> {
                                     : Icon(
                                         Icons.document_scanner_rounded,
                                         color: primaryPurple,
-                                        size: R.icon(30),
+                                        size: R.adaptiveIcon(30),
                                       ),
                               ),
-                              SizedBox(width: R.space(14)),
+                              SizedBox(width: R.adaptiveSpace(14)),
                               Expanded(
                                 child: Text(
                                   _isProcessing
                                       ? 'Reading your\npage…'
                                       : 'Scan or upload\nan image',
                                   style: GoogleFonts.montserrat(
-                                    fontSize: R.text(18),
+                                    fontSize: R.adaptiveText(18),
                                     fontWeight: FontWeight.w500,
                                     color: textDark,
                                   ),
@@ -1638,7 +1726,7 @@ class _ScannerPageState extends State<ScannerPage> {
                         ),
 
                         Padding(
-                          padding: EdgeInsets.all(R.space(14)),
+                          padding: EdgeInsets.all(R.adaptiveSpace(14)),
                           child: Row(
                             children: [
                               Expanded(
@@ -1649,7 +1737,7 @@ class _ScannerPageState extends State<ScannerPage> {
                                   () => _pickImage(ImageSource.camera),
                                 ),
                               ),
-                              SizedBox(width: R.space(12)),
+                              SizedBox(width: R.adaptiveSpace(12)),
                               Expanded(
                                 child: _btn(
                                   context,
@@ -1665,7 +1753,7 @@ class _ScannerPageState extends State<ScannerPage> {
                     ),
                   ),
 
-                  SizedBox(height: R.space(8)),
+                  SizedBox(height: R.adaptiveSpace(8)),
                   // ==================================================
                   // BOOKS
                   // ==================================================
@@ -1682,7 +1770,7 @@ class _ScannerPageState extends State<ScannerPage> {
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: _documents.length,
                           separatorBuilder: (_, _) =>
-                              SizedBox(height: R.space(10)),
+                              SizedBox(height: R.adaptiveSpace(10)),
                           itemBuilder: (context, index) =>
                               _documentTile(_documents[index]),
                         ),
@@ -1702,21 +1790,23 @@ class _ScannerPageState extends State<ScannerPage> {
                   ),
                   Center(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: R.space(24)),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: R.adaptiveSpace(24),
+                      ),
                       child: Container(
                         width: double.infinity,
                         constraints: BoxConstraints(
-                          maxWidth: R.maxContentWidth < 420
-                              ? R.maxContentWidth
-                              : 420,
+                          maxWidth: 420 * R.adaptiveScale,
                         ),
                         padding: EdgeInsets.symmetric(
-                          horizontal: R.space(24),
-                          vertical: R.space(28),
+                          horizontal: R.adaptiveSpace(24),
+                          vertical: R.adaptiveSpace(28),
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(R.radius(24)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(24),
+                          ),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -1724,22 +1814,22 @@ class _ScannerPageState extends State<ScannerPage> {
                             const CircularProgressIndicator(
                               color: primaryPurple,
                             ),
-                            SizedBox(height: R.space(20)),
+                            SizedBox(height: R.adaptiveSpace(20)),
                             Text(
                               'Preparing book',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.montserrat(
-                                fontSize: R.text(20),
+                                fontSize: R.adaptiveText(20),
                                 fontWeight: FontWeight.w500,
                                 color: textDark,
                               ),
                             ),
-                            SizedBox(height: R.space(8)),
+                            SizedBox(height: R.adaptiveSpace(8)),
                             Text(
                               'Saving your scan before analyzing the text...',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.montserrat(
-                                fontSize: R.text(12),
+                                fontSize: R.adaptiveText(12),
                                 color: Colors.black45,
                               ),
                             ),
@@ -1763,10 +1853,10 @@ class _ScannerPageState extends State<ScannerPage> {
   Widget _emptyDocumentsState() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: R.space(28)),
+      padding: EdgeInsets.symmetric(vertical: R.adaptiveSpace(28)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(R.radius(22)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.02),
@@ -1780,13 +1870,13 @@ class _ScannerPageState extends State<ScannerPage> {
           Icon(
             Icons.folder_open_rounded,
             color: Colors.black26,
-            size: R.icon(32),
+            size: R.adaptiveIcon(32),
           ),
-          SizedBox(height: R.space(8)),
+          SizedBox(height: R.adaptiveSpace(8)),
           Text(
             'No books yet',
             style: GoogleFonts.montserrat(
-              fontSize: R.text(13),
+              fontSize: R.adaptiveText(13),
               color: Colors.black38,
               fontWeight: FontWeight.w500,
             ),
@@ -1802,10 +1892,10 @@ class _ScannerPageState extends State<ScannerPage> {
 
   Widget _documentTile(_ScannedDocument doc) {
     return Container(
-      padding: EdgeInsets.all(R.space(10)),
+      padding: EdgeInsets.all(R.adaptiveSpace(10)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.025),
@@ -1818,20 +1908,20 @@ class _ScannerPageState extends State<ScannerPage> {
         children: [
           Expanded(
             child: InkWell(
-              borderRadius: BorderRadius.circular(R.radius(12)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
               onTap: () => _openResult(doc),
               child: Row(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(R.radius(12)),
+                    borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
                     child: Image.file(
                       doc.file,
-                      width: R.icon(52),
-                      height: R.icon(52),
+                      width: R.adaptiveIcon(52),
+                      height: R.adaptiveIcon(52),
                       fit: BoxFit.cover,
                     ),
                   ),
-                  SizedBox(width: R.space(12)),
+                  SizedBox(width: R.adaptiveSpace(12)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1839,16 +1929,16 @@ class _ScannerPageState extends State<ScannerPage> {
                         Text(
                           doc.name,
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(14),
+                            fontSize: R.adaptiveText(14),
                             fontWeight: FontWeight.w500,
                             color: textDark,
                           ),
                         ),
-                        SizedBox(height: R.space(2)),
+                        SizedBox(height: R.adaptiveSpace(2)),
                         Text(
                           _formatDate(doc.scannedAt),
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(11),
+                            fontSize: R.adaptiveText(11),
                             color: Colors.black38,
                           ),
                         ),
@@ -1869,7 +1959,7 @@ class _ScannerPageState extends State<ScannerPage> {
             icon: Icon(
               Icons.send_rounded,
               color: primaryGreen,
-              size: R.icon(20),
+              size: R.adaptiveIcon(20),
             ),
           ),
 
@@ -1879,7 +1969,7 @@ class _ScannerPageState extends State<ScannerPage> {
             icon: Icon(
               Icons.ios_share_rounded,
               color: primaryPurple,
-              size: R.icon(20),
+              size: R.adaptiveIcon(20),
             ),
           ),
 
@@ -1889,7 +1979,7 @@ class _ScannerPageState extends State<ScannerPage> {
             icon: Icon(
               Icons.delete_outline_rounded,
               color: Colors.black26,
-              size: R.icon(20),
+              size: R.adaptiveIcon(20),
             ),
           ),
         ],
@@ -1908,14 +1998,14 @@ class _ScannerPageState extends State<ScannerPage> {
     VoidCallback onPressed,
   ) {
     return SizedBox(
-      height: R.buttonH(54),
+      height: (R.buttonH(54) * R.adaptiveScale),
       child: ElevatedButton.icon(
         onPressed: _isProcessing ? null : onPressed,
-        icon: Icon(icon, size: R.icon(20)),
+        icon: Icon(icon, size: R.adaptiveIcon(20)),
         label: Text(
           text,
           style: GoogleFonts.montserrat(
-            fontSize: R.text(14),
+            fontSize: R.adaptiveText(14),
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -1924,7 +2014,7 @@ class _ScannerPageState extends State<ScannerPage> {
           foregroundColor: textDark,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(16)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
             side: BorderSide(color: Colors.black.withOpacity(0.05)),
           ),
         ),
@@ -1985,76 +2075,80 @@ class _DocumentNameDialogState extends State<_DocumentNameDialog> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
         insetPadding: EdgeInsets.symmetric(
-          horizontal: R.space(16),
-          vertical: R.space(24),
+          horizontal: R.adaptiveSpace(16),
+          vertical: R.adaptiveSpace(24),
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(R.radius(24)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
         ),
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: R.maxContentWidth < 420 ? R.maxContentWidth : 420,
-          ),
+          constraints: BoxConstraints(maxWidth: 420 * R.adaptiveScale),
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Padding(
-              padding: EdgeInsets.all(R.space(22)),
+              padding: EdgeInsets.all(R.adaptiveSpace(22)),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Removed icon and SizedBox(height: R.space(16)),
+                  // Removed icon and SizedBox(height: R.adaptiveSpace(16)),
                   Text(
                     'Name your book',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(20),
+                      fontSize: R.adaptiveText(20),
                       fontWeight: FontWeight.w500,
                       color: _ScannerPageState.textDark,
                     ),
                   ),
-                  SizedBox(height: R.space(8)),
+                  SizedBox(height: R.adaptiveSpace(8)),
                   Text(
                     'Enter a name for your book',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(12),
+                      fontSize: R.adaptiveText(12),
                       color: Colors.black45,
                       height: 1.35,
                     ),
                   ),
-                  SizedBox(height: R.space(20)),
+                  SizedBox(height: R.adaptiveSpace(20)),
                   TextField(
                     controller: _controller,
                     autofocus: true,
                     maxLength: 60,
                     textCapitalization: TextCapitalization.sentences,
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(13),
+                      fontSize: R.adaptiveText(13),
                       color: _ScannerPageState.textDark,
                     ),
                     decoration: InputDecoration(
                       hintText: 'Book name',
                       hintStyle: GoogleFonts.montserrat(
-                        fontSize: R.text(14),
+                        fontSize: R.adaptiveText(14),
                         color: Colors.black45,
                       ),
                       filled: true,
                       fillColor: const Color(0xFFF1F2F6),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(R.radius(18)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(18),
+                        ),
                         borderSide: BorderSide.none,
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(R.radius(18)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(18),
+                        ),
                         borderSide: BorderSide.none,
                       ),
                       focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(R.radius(18)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(18),
+                        ),
                         borderSide: BorderSide.none,
                       ),
                       contentPadding: EdgeInsets.symmetric(
-                        horizontal: R.space(20),
-                        vertical: R.space(20),
+                        horizontal: R.adaptiveSpace(20),
+                        vertical: R.adaptiveSpace(20),
                       ),
                     ),
                     onSubmitted: (value) {
@@ -2067,7 +2161,7 @@ class _DocumentNameDialogState extends State<_DocumentNameDialog> {
                       }
                     },
                   ),
-                  SizedBox(height: R.space(3)),
+                  SizedBox(height: R.adaptiveSpace(3)),
                   CheckboxListTile(
                     value: _useOpenDyslexic,
                     onChanged: (value) => setState(() {
@@ -2080,12 +2174,12 @@ class _DocumentNameDialogState extends State<_DocumentNameDialog> {
                     title: Text(
                       'Dyslexia friendly font',
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(12),
+                        fontSize: R.adaptiveText(12),
                         color: _ScannerPageState.textDark,
                       ),
                     ),
                   ),
-                  SizedBox(height: R.space(14)),
+                  SizedBox(height: R.adaptiveSpace(14)),
                   Row(
                     children: [
                       Expanded(
@@ -2094,17 +2188,17 @@ class _DocumentNameDialogState extends State<_DocumentNameDialog> {
                           child: Text(
                             'Cancel',
                             style: GoogleFonts.montserrat(
-                              fontSize: R.text(12),
+                              fontSize: R.adaptiveText(12),
                               fontWeight: FontWeight.w500,
                               color: Colors.black38,
                             ),
                           ),
                         ),
                       ),
-                      SizedBox(width: R.space(10)),
+                      SizedBox(width: R.adaptiveSpace(10)),
                       Expanded(
                         child: SizedBox(
-                          height: R.buttonH(52),
+                          height: (R.buttonH(52) * R.adaptiveScale),
                           child: ElevatedButton(
                             onPressed: _onSave,
                             style: ElevatedButton.styleFrom(
@@ -2113,14 +2207,14 @@ class _DocumentNameDialogState extends State<_DocumentNameDialog> {
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(
-                                  R.radius(18),
+                                  R.adaptiveRadius(18),
                                 ),
                               ),
                             ),
                             child: Text(
                               'Save',
                               style: GoogleFonts.montserrat(
-                                fontSize: R.text(12),
+                                fontSize: R.adaptiveText(12),
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white,
                               ),
@@ -2201,11 +2295,15 @@ class _ReviewScannedTextPageState extends State<_ReviewScannedTextPage> {
         backgroundColor: const Color(0xFFFFFDFB),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: dark),
+        iconTheme: IconThemeData(
+          color: dark,
+          size: R.isTablet ? R.adaptiveIcon(24) : null,
+        ),
+        toolbarHeight: R.isTablet ? 56 * R.adaptiveScale : null,
         title: Text(
           'Review scanned text',
           style: GoogleFonts.montserrat(
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.w600,
             color: dark,
           ),
@@ -2234,9 +2332,9 @@ class _ReviewScannedTextPageState extends State<_ReviewScannedTextPage> {
                   physics: const BouncingScrollPhysics(),
                   padding: EdgeInsets.fromLTRB(
                     R.pagePad,
-                    R.space(18),
+                    R.adaptiveSpace(18),
                     R.pagePad,
-                    R.space(20),
+                    R.adaptiveSpace(20),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -2244,27 +2342,29 @@ class _ReviewScannedTextPageState extends State<_ReviewScannedTextPage> {
                       Text(
                         'Check the extracted text',
                         style: GoogleFonts.montserrat(
-                          fontSize: R.text(19),
+                          fontSize: R.adaptiveText(19),
                           fontWeight: FontWeight.w600,
                           color: dark,
                         ),
                       ),
-                      SizedBox(height: R.space(8)),
+                      SizedBox(height: R.adaptiveSpace(8)),
                       Text(
                         'Correct any words the scanner missed before analyzing their difficulty.',
                         style: GoogleFonts.montserrat(
-                          fontSize: R.text(13),
+                          fontSize: R.adaptiveText(13),
                           color: Colors.black54,
                           height: 1.5,
                         ),
                       ),
-                      SizedBox(height: R.space(20)),
+                      SizedBox(height: R.adaptiveSpace(20)),
                       Container(
                         width: double.infinity,
-                        padding: EdgeInsets.all(R.space(18)),
+                        padding: EdgeInsets.all(R.adaptiveSpace(18)),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(R.radius(22)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(22),
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.025),
@@ -2281,7 +2381,7 @@ class _ReviewScannedTextPageState extends State<_ReviewScannedTextPage> {
                           textCapitalization: TextCapitalization.sentences,
                           textInputAction: TextInputAction.newline,
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(15),
+                            fontSize: R.adaptiveText(15),
                             height: 1.6,
                             color: dark,
                           ),
@@ -2301,20 +2401,20 @@ class _ReviewScannedTextPageState extends State<_ReviewScannedTextPage> {
                 width: double.infinity,
                 padding: EdgeInsets.fromLTRB(
                   R.pagePad,
-                  R.space(12),
+                  R.adaptiveSpace(12),
                   R.pagePad,
-                  R.space(12),
+                  R.adaptiveSpace(12),
                 ),
                 child: SizedBox(
                   width: double.infinity,
-                  height: R.buttonH(52),
+                  height: (R.buttonH(52) * R.adaptiveScale),
                   child: ElevatedButton.icon(
                     onPressed: _continue,
                     icon: const Icon(Icons.auto_awesome_rounded),
                     label: Text(
                       'Continue to Analyze',
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(14),
+                        fontSize: R.adaptiveText(14),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -2323,7 +2423,9 @@ class _ReviewScannedTextPageState extends State<_ReviewScannedTextPage> {
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(R.radius(16)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(16),
+                        ),
                       ),
                     ),
                   ),

@@ -274,24 +274,22 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
               backgroundColor: Colors.white,
               surfaceTintColor: Colors.white,
               insetPadding: EdgeInsets.symmetric(
-                horizontal: R.space(28),
-                vertical: R.space(24),
+                horizontal: R.adaptiveSpace(28),
+                vertical: R.adaptiveSpace(24),
               ),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(R.radius(24)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
               ),
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: R.maxContentWidth < 340 ? R.maxContentWidth : 340,
-                ),
+                constraints: BoxConstraints(maxWidth: 340 * R.adaptiveScale),
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.all(R.space(22)),
+                  padding: EdgeInsets.all(R.adaptiveSpace(22)),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
-                        width: R.icon(60),
-                        height: R.icon(60),
+                        width: R.adaptiveIcon(60),
+                        height: R.adaptiveIcon(60),
                         decoration: const BoxDecoration(
                           color: Color(0xFFFFF9E6),
                           shape: BoxShape.circle,
@@ -300,31 +298,31 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                           child: Icon(
                             Icons.family_restroom_rounded,
                             color: primaryPurple,
-                            size: R.icon(30),
+                            size: R.adaptiveIcon(30),
                           ),
                         ),
                       ),
-                      SizedBox(height: R.space(16)),
+                      SizedBox(height: R.adaptiveSpace(16)),
                       Text(
                         'Parent approval',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.montserrat(
-                          fontSize: R.text(17),
+                          fontSize: R.adaptiveText(17),
                           fontWeight: FontWeight.w600,
                           color: textDark,
                         ),
                       ),
-                      SizedBox(height: R.space(8)),
+                      SizedBox(height: R.adaptiveSpace(8)),
                       Text(
                         'Enter your parent account details to log out.',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.montserrat(
-                          fontSize: R.text(12),
+                          fontSize: R.adaptiveText(12),
                           color: Colors.black45,
                           height: 1.35,
                         ),
                       ),
-                      SizedBox(height: R.space(18)),
+                      SizedBox(height: R.adaptiveSpace(18)),
                       TextField(
                         controller: _email,
                         onChanged: (_) {
@@ -334,24 +332,28 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                         },
                         keyboardType: TextInputType.emailAddress,
                         autofillHints: const [AutofillHints.email],
-                        style: GoogleFonts.montserrat(fontSize: R.text(13)),
+                        style: GoogleFonts.montserrat(
+                          fontSize: R.adaptiveText(13),
+                        ),
                         decoration: InputDecoration(
                           labelText: 'Parent email',
                           errorText: emailRequiredError,
                           errorStyle: GoogleFonts.montserrat(
                             color: Colors.red,
-                            fontSize: R.text(10),
+                            fontSize: R.adaptiveText(10),
                           ),
                           prefixIcon: const Icon(Icons.email_outlined),
                           filled: true,
                           fillColor: const Color(0xFFF8F6FF),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(R.radius(14)),
+                            borderRadius: BorderRadius.circular(
+                              R.adaptiveRadius(14),
+                            ),
                             borderSide: BorderSide.none,
                           ),
                         ),
                       ),
-                      SizedBox(height: R.space(12)),
+                      SizedBox(height: R.adaptiveSpace(12)),
                       TextField(
                         controller: _password,
                         onChanged: (_) {
@@ -361,13 +363,15 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                         },
                         obscureText: !_showParentPassword,
                         autofillHints: const [AutofillHints.password],
-                        style: GoogleFonts.montserrat(fontSize: R.text(13)),
+                        style: GoogleFonts.montserrat(
+                          fontSize: R.adaptiveText(13),
+                        ),
                         decoration: InputDecoration(
                           labelText: 'Parent password',
                           errorText: passwordRequiredError,
                           errorStyle: GoogleFonts.montserrat(
                             color: Colors.red,
-                            fontSize: R.text(10),
+                            fontSize: R.adaptiveText(10),
                           ),
                           prefixIcon: const Icon(Icons.lock_outline_rounded),
                           suffixIcon: IconButton(
@@ -386,25 +390,27 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                           filled: true,
                           fillColor: const Color(0xFFF8F6FF),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(R.radius(14)),
+                            borderRadius: BorderRadius.circular(
+                              R.adaptiveRadius(14),
+                            ),
                             borderSide: BorderSide.none,
                           ),
                         ),
                       ),
                       if (approvalError != null) ...[
-                        SizedBox(height: R.space(12)),
+                        SizedBox(height: R.adaptiveSpace(12)),
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
                             approvalError!,
                             style: GoogleFonts.montserrat(
                               color: Colors.red,
-                              fontSize: R.text(10),
+                              fontSize: R.adaptiveText(10),
                             ),
                           ),
                         ),
                       ],
-                      SizedBox(height: R.space(22)),
+                      SizedBox(height: R.adaptiveSpace(22)),
                       Row(
                         children: [
                           Expanded(
@@ -415,16 +421,16 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                               child: Text(
                                 'Cancel',
                                 style: GoogleFonts.montserrat(
-                                  fontSize: R.text(12),
+                                  fontSize: R.adaptiveText(12),
                                   color: Colors.black45,
                                 ),
                               ),
                             ),
                           ),
-                          SizedBox(width: R.space(10)),
+                          SizedBox(width: R.adaptiveSpace(10)),
                           Expanded(
                             child: SizedBox(
-                              height: R.buttonH(46),
+                              height: (R.buttonH(46) * R.adaptiveScale),
                               child: ElevatedButton(
                                 onPressed: approving
                                     ? null
@@ -508,14 +514,14 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(
-                                      R.radius(14),
+                                      R.adaptiveRadius(14),
                                     ),
                                   ),
                                 ),
                                 child: Text(
                                   'Log out',
                                   style: GoogleFonts.montserrat(
-                                    fontSize: R.text(12),
+                                    fontSize: R.adaptiveText(12),
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,
                                   ),
@@ -574,10 +580,10 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
       height: size,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(R.radius(24)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(R.radius(24)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
         child: imageContent,
       ),
     );
@@ -658,39 +664,37 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                 backgroundColor: Colors.white,
                 surfaceTintColor: Colors.white,
                 insetPadding: EdgeInsets.symmetric(
-                  horizontal: R.space(28),
-                  vertical: R.space(24),
+                  horizontal: R.adaptiveSpace(28),
+                  vertical: R.adaptiveSpace(24),
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(R.radius(24)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
                 ),
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: R.maxContentWidth < 340 ? R.maxContentWidth : 340,
-                  ),
+                  constraints: BoxConstraints(maxWidth: 340 * R.adaptiveScale),
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.all(R.space(18)),
+                    padding: EdgeInsets.all(R.adaptiveSpace(18)),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
                           'Picture PIN',
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(17),
+                            fontSize: R.adaptiveText(17),
                             fontWeight: FontWeight.w600,
                             color: textDark,
                           ),
                         ),
-                        SizedBox(height: R.space(8)),
+                        SizedBox(height: R.adaptiveSpace(8)),
                         Text(
                           'Choose your three pictures in order',
                           textAlign: TextAlign.center,
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(12),
+                            fontSize: R.adaptiveText(12),
                             color: Colors.black45,
                           ),
                         ),
-                        SizedBox(height: R.space(14)),
+                        SizedBox(height: R.adaptiveSpace(14)),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: List.generate(3, (index) {
@@ -708,11 +712,11 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                                     },
                               child: Container(
                                 margin: EdgeInsets.symmetric(
-                                  horizontal: R.space(4),
+                                  horizontal: R.adaptiveSpace(4),
                                 ),
-                                height: R.icon(57),
-                                width: R.icon(57),
-                                padding: EdgeInsets.all(R.space(4)),
+                                height: R.adaptiveIcon(57),
+                                width: R.adaptiveIcon(57),
+                                padding: EdgeInsets.all(R.adaptiveSpace(4)),
                                 decoration: BoxDecoration(
                                   color: _remainingPinSeconds(childId) > 0
                                       ? const Color(0xFFE9E9E9)
@@ -727,19 +731,19 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                                         : const Color(0xFFE3DDF6),
                                   ),
                                   borderRadius: BorderRadius.circular(
-                                    R.radius(13),
+                                    R.adaptiveRadius(13),
                                   ),
                                 ),
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(
-                                    R.radius(9),
+                                    R.adaptiveRadius(9),
                                   ),
                                   child: _remainingPinSeconds(childId) > 0
                                       ? Center(
                                           child: Icon(
                                             Icons.lock_rounded,
                                             color: const Color(0xFF888888),
-                                            size: R.icon(24),
+                                            size: R.adaptiveIcon(24),
                                           ),
                                         )
                                       : filled
@@ -751,7 +755,7 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                                           child: Text(
                                             '${index + 1}',
                                             style: GoogleFonts.montserrat(
-                                              fontSize: R.text(14),
+                                              fontSize: R.adaptiveText(14),
                                               color: Colors.black38,
                                             ),
                                           ),
@@ -761,36 +765,36 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                             );
                           }),
                         ),
-                        SizedBox(height: R.space(10)),
+                        SizedBox(height: R.adaptiveSpace(10)),
                         Text(
                           '${pin.length}/3 selected',
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(12),
+                            fontSize: R.adaptiveText(12),
                             color: primaryPurple,
                           ),
                         ),
                         if (_remainingPinSeconds(childId) > 0) ...[
-                          SizedBox(height: R.space(10)),
+                          SizedBox(height: R.adaptiveSpace(10)),
                           Icon(
                             Icons.lock_clock_rounded,
                             color: Colors.grey,
-                            size: R.icon(23),
+                            size: R.adaptiveIcon(23),
                           ),
-                          SizedBox(height: R.space(4)),
+                          SizedBox(height: R.adaptiveSpace(4)),
                           Text(
                             'Picture PIN temporarily locked',
                             textAlign: TextAlign.center,
                             style: GoogleFonts.montserrat(
-                              fontSize: R.text(11),
+                              fontSize: R.adaptiveText(11),
                               color: Colors.redAccent,
                             ),
                           ),
-                          SizedBox(height: R.space(5)),
+                          SizedBox(height: R.adaptiveSpace(5)),
                           Text(
                             'Try again in ${_pinCountdown(childId)}',
                             textAlign: TextAlign.center,
                             style: GoogleFonts.montserrat(
-                              fontSize: R.text(13),
+                              fontSize: R.adaptiveText(13),
                               fontWeight: FontWeight.w600,
                               color: primaryPurple,
                             ),
@@ -798,25 +802,25 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                         ],
                         if (error != null &&
                             _remainingPinSeconds(childId) == 0) ...[
-                          SizedBox(height: R.space(8)),
+                          SizedBox(height: R.adaptiveSpace(8)),
                           Text(
                             error!,
                             textAlign: TextAlign.center,
                             style: GoogleFonts.montserrat(
-                              fontSize: R.text(11),
+                              fontSize: R.adaptiveText(11),
                               color: Colors.redAccent,
                             ),
                           ),
                         ],
-                        SizedBox(height: R.space(14)),
+                        SizedBox(height: R.adaptiveSpace(14)),
                         GridView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 3,
-                                mainAxisSpacing: R.space(8),
-                                crossAxisSpacing: R.space(8),
+                                mainAxisSpacing: R.adaptiveSpace(8),
+                                crossAxisSpacing: R.adaptiveSpace(8),
                                 childAspectRatio: 1,
                               ),
                           itemCount: 9,
@@ -836,9 +840,13 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                                         refresh(() {});
                                     }
                                   },
-                            borderRadius: BorderRadius.circular(R.radius(14)),
+                            borderRadius: BorderRadius.circular(
+                              R.adaptiveRadius(14),
+                            ),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(R.radius(14)),
+                              borderRadius: BorderRadius.circular(
+                                R.adaptiveRadius(14),
+                              ),
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
@@ -906,7 +914,7 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                             ),
                           ),
                         ),
-                        SizedBox(height: R.space(16)),
+                        SizedBox(height: R.adaptiveSpace(16)),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -978,8 +986,11 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.only(top: R.space(60)),
-                child: Image.asset('assets/Lexia.png', width: R.s(85)),
+                padding: EdgeInsets.only(top: R.adaptiveSpace(60)),
+                child: Image.asset(
+                  'assets/Lexia.png',
+                  width: R.s(85) * R.adaptiveScale,
+                ),
               ),
               Expanded(
                 child: RefreshIndicator(
@@ -1000,27 +1011,27 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                               Text(
                                 "Who's learning today?",
                                 style: GoogleFonts.montserrat(
-                                  fontSize: R.text(22),
+                                  fontSize: R.adaptiveText(22),
                                   fontWeight: FontWeight.w400,
                                   color: textDark.withOpacity(0.8),
                                 ),
                               ),
-                              SizedBox(height: R.space(10)),
+                              SizedBox(height: R.adaptiveSpace(10)),
                               Text(
                                 'choose your profile to continue',
                                 style: GoogleFonts.montserrat(
-                                  fontSize: R.text(12),
+                                  fontSize: R.adaptiveText(12),
                                   color: Colors.black45,
                                 ),
                               ),
-                              SizedBox(height: R.space(40)),
+                              SizedBox(height: R.adaptiveSpace(40)),
                               Padding(
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: R.space(30),
+                                  horizontal: R.adaptiveSpace(30),
                                 ),
                                 child: Wrap(
-                                  spacing: R.space(25),
-                                  runSpacing: R.space(35),
+                                  spacing: R.adaptiveSpace(25),
+                                  runSpacing: R.adaptiveSpace(35),
                                   alignment: WrapAlignment.center,
                                   children: _profiles
                                       .map(
@@ -1042,7 +1053,7 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                                 const Text('No child profiles available.'),
                               if (_profileRefreshError != null)
                                 Padding(
-                                  padding: EdgeInsets.all(R.space(12)),
+                                  padding: EdgeInsets.all(R.adaptiveSpace(12)),
                                   child: Text(
                                     _profileRefreshError!,
                                     textAlign: TextAlign.center,
@@ -1058,13 +1069,21 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
                                     color: primaryPurple,
                                   ),
                                 ),
-                              SizedBox(height: R.space(40)),
+                              SizedBox(height: R.adaptiveSpace(40)),
                               TextButton.icon(
                                 onPressed: _refreshingProfiles
                                     ? null
                                     : _protectedLogout,
-                                icon: const Icon(Icons.logout_rounded),
-                                label: const Text('Log out'),
+                                icon: Icon(
+                                  Icons.logout_rounded,
+                                  size: R.isTablet ? R.adaptiveIcon(24) : null,
+                                ),
+                                label: Text(
+                                  'Log out',
+                                  style: R.isTablet
+                                      ? TextStyle(fontSize: R.adaptiveText(14))
+                                      : null,
+                                ),
                               ),
                             ],
                           ),
@@ -1087,9 +1106,10 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
     required String? avatarPath,
     required VoidCallback onTap,
   }) {
-    final double cardSize = R.s(105);
+    final double cardSize = R.s(105) * R.adaptiveScale;
 
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1099,7 +1119,7 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
             height: cardSize,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(R.radius(26)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(26)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.04),
@@ -1109,27 +1129,27 @@ class _ProfileSelectionPageState extends State<ProfileSelectionPage>
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(R.radius(26)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(26)),
               child: _avatarWidget(avatarPath, size: cardSize),
             ),
           ),
-          SizedBox(height: R.space(12)),
+          SizedBox(height: R.adaptiveSpace(12)),
           Text(
             name,
             textAlign: TextAlign.center,
             style: GoogleFonts.montserrat(
-              fontSize: R.text(14),
+              fontSize: R.adaptiveText(14),
               fontWeight: FontWeight.w500,
               color: textDark,
             ),
           ),
-          SizedBox(height: R.space(5)),
+          SizedBox(height: R.adaptiveSpace(5)),
           Text(
             role.toUpperCase(),
             textAlign: TextAlign.center,
             style: GoogleFonts.montserrat(
               color: Colors.black54,
-              fontSize: R.text(9),
+              fontSize: R.adaptiveText(9),
               fontWeight: FontWeight.w400,
               letterSpacing: 1.0,
             ),

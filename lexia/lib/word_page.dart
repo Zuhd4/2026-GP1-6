@@ -125,10 +125,10 @@ class _WordPageState extends State<WordPage>
   Widget buildRuleItem(Map<String, dynamic> rule, bool applied) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      margin: EdgeInsets.symmetric(vertical: R.space(6)),
-      padding: EdgeInsets.all(R.space(14)),
+      margin: EdgeInsets.symmetric(vertical: R.adaptiveSpace(6)),
+      padding: EdgeInsets.all(R.adaptiveSpace(14)),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         color: applied ? green.withOpacity(0.10) : softPeach.withOpacity(0.16),
         border: Border.all(
           color: applied
@@ -142,9 +142,9 @@ class _WordPageState extends State<WordPage>
           Icon(
             applied ? Icons.check_circle_rounded : Icons.cancel_rounded,
             color: applied ? green : Colors.redAccent.withOpacity(0.75),
-            size: R.icon(22),
+            size: R.adaptiveIcon(22),
           ),
-          SizedBox(width: R.space(10)),
+          SizedBox(width: R.adaptiveSpace(10)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,25 +153,25 @@ class _WordPageState extends State<WordPage>
                   rule["name"] ?? "",
                   style: GoogleFonts.montserrat(
                     fontWeight: FontWeight.w600,
-                    fontSize: R.text(13),
+                    fontSize: R.adaptiveText(13),
                     color: textDark,
                   ),
                 ),
-                SizedBox(height: R.space(4)),
+                SizedBox(height: R.adaptiveSpace(4)),
                 Text(
                   rule["desc"] ?? "",
                   style: GoogleFonts.montserrat(
-                    fontSize: R.text(12),
+                    fontSize: R.adaptiveText(12),
                     color: textDark.withOpacity(0.65),
                     height: 1.35,
                   ),
                 ),
                 if ((rule["detail"] ?? "").toString().isNotEmpty) ...[
-                  SizedBox(height: R.space(4)),
+                  SizedBox(height: R.adaptiveSpace(4)),
                   Text(
                     rule["detail"] ?? "",
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(11),
+                      fontSize: R.adaptiveText(11),
                       color: Colors.black38,
                       height: 1.35,
                     ),
@@ -196,7 +196,7 @@ class _WordPageState extends State<WordPage>
   Widget build(BuildContext context) {
     R.init(context);
 
-    final double horizontalPad = R.pagePad;
+    final double horizontalPad = R.adaptivePagePad;
     final double topMargin = R.safeTop + R.space(95);
     final double bottomMargin = R.safeBottom + R.space(140);
 
@@ -219,7 +219,7 @@ class _WordPageState extends State<WordPage>
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: R.maxContentWidth),
+            constraints: BoxConstraints(maxWidth: R.adaptiveMaxContentWidth),
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.fromLTRB(
@@ -234,25 +234,25 @@ class _WordPageState extends State<WordPage>
                   Text(
                     "Word Analyzer",
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(21),
+                      fontSize: R.adaptiveText(21),
                       fontWeight: FontWeight.w500,
                       color: textDark.withOpacity(0.9),
                     ),
                   ),
-                  SizedBox(height: R.space(2)),
+                  SizedBox(height: R.adaptiveSpace(2)),
                   Text(
                     "Check the difficulty score of any word",
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(12),
+                      fontSize: R.adaptiveText(12),
                       color: Colors.black45,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
-                  SizedBox(height: R.space(28)),
+                  SizedBox(height: R.adaptiveSpace(28)),
 
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(R.radius(22)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
                       color: Colors.white,
                       boxShadow: [
                         BoxShadow(
@@ -274,74 +274,88 @@ class _WordPageState extends State<WordPage>
                         }
                       },
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(15),
+                        fontSize: R.adaptiveText(15),
                         fontWeight: FontWeight.w500,
                         color: textDark,
                       ),
                       decoration: InputDecoration(
                         hintText: "Enter a word...",
                         hintStyle: GoogleFonts.montserrat(
-                          fontSize: R.text(14),
+                          fontSize: R.adaptiveText(14),
                           color: Colors.black26,
                         ),
                         prefixIcon: Icon(
                           Icons.search_rounded,
                           color: primaryPurple.withOpacity(0.65),
-                          size: R.icon(22),
+                          size: R.adaptiveIcon(22),
                         ),
                         errorText: _wordFieldError,
                         errorStyle: GoogleFonts.montserrat(
                           color: Colors.redAccent,
                           fontWeight: FontWeight.w500,
-                          fontSize: R.text(12),
+                          fontSize: R.adaptiveText(12),
                         ),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(R.radius(22)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(22),
+                          ),
                           borderSide: BorderSide.none,
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(R.radius(22)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(22),
+                          ),
                           borderSide: BorderSide.none,
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(R.radius(22)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(22),
+                          ),
                           borderSide: BorderSide(
                             color: primaryPurple.withOpacity(0.45),
                             width: 1.4,
                           ),
                         ),
                         errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(R.radius(22)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(22),
+                          ),
                           borderSide: const BorderSide(
                             color: Colors.redAccent,
                             width: 1.3,
                           ),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(R.radius(22)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(22),
+                          ),
                           borderSide: const BorderSide(
                             color: Colors.redAccent,
                             width: 1.5,
                           ),
                         ),
                         contentPadding: EdgeInsets.symmetric(
-                          horizontal: R.space(18),
-                          vertical: R.space(18),
+                          horizontal: R.adaptiveSpace(18),
+                          vertical: R.adaptiveSpace(18),
                         ),
                       ),
                     ),
                   ),
 
-                  SizedBox(height: R.space(18)),
+                  SizedBox(height: R.adaptiveSpace(18)),
 
                   GestureDetector(
                     onTap: isLoading ? null : analyzeWord,
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       width: double.infinity,
-                      padding: EdgeInsets.symmetric(vertical: R.space(16)),
+                      padding: EdgeInsets.symmetric(
+                        vertical: R.adaptiveSpace(16),
+                      ),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(R.radius(18)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(18),
+                        ),
                         gradient: const LinearGradient(
                           colors: [Color(0xFF8B7CF6), primaryPurple],
                           begin: Alignment.topLeft,
@@ -358,8 +372,8 @@ class _WordPageState extends State<WordPage>
                       child: Center(
                         child: isLoading
                             ? SizedBox(
-                                height: R.icon(20),
-                                width: R.icon(20),
+                                height: R.adaptiveIcon(20),
+                                width: R.adaptiveIcon(20),
                                 child: const CircularProgressIndicator(
                                   color: Colors.white,
                                   strokeWidth: 2,
@@ -369,7 +383,7 @@ class _WordPageState extends State<WordPage>
                                 "Analyze",
                                 style: GoogleFonts.montserrat(
                                   color: Colors.white,
-                                  fontSize: R.text(15),
+                                  fontSize: R.adaptiveText(15),
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -377,26 +391,28 @@ class _WordPageState extends State<WordPage>
                     ),
                   ),
 
-                  SizedBox(height: R.space(24)),
+                  SizedBox(height: R.adaptiveSpace(24)),
 
                   if (errorMessage != null) ...[
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.all(R.space(14)),
+                      padding: EdgeInsets.all(R.adaptiveSpace(14)),
                       decoration: BoxDecoration(
                         color: Colors.redAccent.withOpacity(0.10),
-                        borderRadius: BorderRadius.circular(R.radius(16)),
+                        borderRadius: BorderRadius.circular(
+                          R.adaptiveRadius(16),
+                        ),
                       ),
                       child: Text(
                         errorMessage!,
                         style: GoogleFonts.montserrat(
                           color: Colors.redAccent,
                           fontWeight: FontWeight.w500,
-                          fontSize: R.text(13),
+                          fontSize: R.adaptiveText(13),
                         ),
                       ),
                     ),
-                    SizedBox(height: R.space(18)),
+                    SizedBox(height: R.adaptiveSpace(18)),
                   ],
 
                   FadeTransition(
@@ -405,9 +421,11 @@ class _WordPageState extends State<WordPage>
                         ? const SizedBox()
                         : Container(
                             width: double.infinity,
-                            padding: EdgeInsets.all(R.space(18)),
+                            padding: EdgeInsets.all(R.adaptiveSpace(18)),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(R.radius(22)),
+                              borderRadius: BorderRadius.circular(
+                                R.adaptiveRadius(22),
+                              ),
                               color: Colors.white,
                               boxShadow: [
                                 BoxShadow(
@@ -430,7 +448,7 @@ class _WordPageState extends State<WordPage>
                                           Text(
                                             _controller.text.trim(),
                                             style: GoogleFonts.montserrat(
-                                              fontSize: R.text(20),
+                                              fontSize: R.adaptiveText(20),
                                               fontWeight: FontWeight.w600,
                                               color: textDark,
                                             ),
@@ -438,7 +456,7 @@ class _WordPageState extends State<WordPage>
                                           Text(
                                             "Total score: $score",
                                             style: GoogleFonts.montserrat(
-                                              fontSize: R.text(12),
+                                              fontSize: R.adaptiveText(12),
                                               color: Colors.black45,
                                               fontWeight: FontWeight.w500,
                                             ),
@@ -448,20 +466,20 @@ class _WordPageState extends State<WordPage>
                                     ),
                                     Container(
                                       padding: EdgeInsets.symmetric(
-                                        horizontal: R.space(14),
-                                        vertical: R.space(7),
+                                        horizontal: R.adaptiveSpace(14),
+                                        vertical: R.adaptiveSpace(7),
                                       ),
                                       decoration: BoxDecoration(
                                         color: getColor(),
                                         borderRadius: BorderRadius.circular(
-                                          R.radius(20),
+                                          R.adaptiveRadius(20),
                                         ),
                                       ),
                                       child: Text(
                                         difficulty,
                                         style: GoogleFonts.montserrat(
                                           color: Colors.white,
-                                          fontSize: R.text(12),
+                                          fontSize: R.adaptiveText(12),
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
@@ -469,45 +487,45 @@ class _WordPageState extends State<WordPage>
                                   ],
                                 ),
 
-                                SizedBox(height: R.space(22)),
+                                SizedBox(height: R.adaptiveSpace(22)),
 
                                 Text(
                                   "Analysis",
                                   style: GoogleFonts.montserrat(
                                     fontWeight: FontWeight.w600,
-                                    fontSize: R.text(15),
+                                    fontSize: R.adaptiveText(15),
                                     color: textDark,
                                   ),
                                 ),
 
-                                SizedBox(height: R.space(12)),
+                                SizedBox(height: R.adaptiveSpace(12)),
 
                                 if (appliedRules.isNotEmpty) ...[
                                   Text(
                                     "Applied Rules",
                                     style: GoogleFonts.montserrat(
-                                      fontSize: R.text(12),
+                                      fontSize: R.adaptiveText(12),
                                       fontWeight: FontWeight.w600,
                                       color: green,
                                     ),
                                   ),
-                                  SizedBox(height: R.space(8)),
+                                  SizedBox(height: R.adaptiveSpace(8)),
                                   ...appliedRules.map(
                                     (r) => buildRuleItem(r, true),
                                   ),
-                                  SizedBox(height: R.space(16)),
+                                  SizedBox(height: R.adaptiveSpace(16)),
                                 ],
 
                                 if (notAppliedRules.isNotEmpty) ...[
                                   Text(
                                     "Not Applied Rules",
                                     style: GoogleFonts.montserrat(
-                                      fontSize: R.text(12),
+                                      fontSize: R.adaptiveText(12),
                                       fontWeight: FontWeight.w600,
                                       color: Colors.redAccent.withOpacity(0.75),
                                     ),
                                   ),
-                                  SizedBox(height: R.space(8)),
+                                  SizedBox(height: R.adaptiveSpace(8)),
                                   ...notAppliedRules.map(
                                     (r) => buildRuleItem(r, false),
                                   ),

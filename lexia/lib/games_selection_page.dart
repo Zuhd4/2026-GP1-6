@@ -188,9 +188,9 @@ class _GamesSelectionPageState extends State<GamesSelectionPage> {
 
     final childRef = _childRef;
 
-    final double horizontalPad = R.pagePad;
-    final double topMargin = R.safeTop + R.space(35);
-    final double bottomMargin = R.safeBottom + R.space(120);
+    final double horizontalPad = R.adaptivePagePad;
+    final double topMargin = R.safeTop + R.adaptiveSpace(35);
+    final double bottomMargin = R.safeBottom + R.adaptiveSpace(120);
 
     if (childRef == null) {
       return const Scaffold(
@@ -243,7 +243,9 @@ class _GamesSelectionPageState extends State<GamesSelectionPage> {
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: R.maxContentWidth),
+                    constraints: BoxConstraints(
+                      maxWidth: R.adaptiveMaxContentWidth,
+                    ),
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
                       padding: EdgeInsets.fromLTRB(
@@ -255,38 +257,38 @@ class _GamesSelectionPageState extends State<GamesSelectionPage> {
                       child: Column(
                         children: [
                           _buildTopBar(context, useOpenDyslexic),
-                          SizedBox(height: R.space(14)),
+                          SizedBox(height: R.adaptiveSpace(14)),
 
                           Text(
                             "Level ${widget.level} Games",
                             textAlign: TextAlign.center,
                             style: AppTypography.getStyle(
                               useOpenDyslexic: useOpenDyslexic,
-                              fontSize: R.text(26),
+                              fontSize: R.adaptiveText(26),
                               fontWeight: FontWeight.bold,
                               color: primaryPurple,
                               height: 1.05,
                             ),
                           ),
 
-                          SizedBox(height: R.space(5)),
+                          SizedBox(height: R.adaptiveSpace(5)),
 
                           Text(
                             "Choose a game to practice",
                             textAlign: TextAlign.center,
                             style: AppTypography.getStyle(
                               useOpenDyslexic: useOpenDyslexic,
-                              fontSize: R.text(12),
+                              fontSize: R.adaptiveText(12),
                               fontWeight: FontWeight.w500,
                               color: textDark.withOpacity(0.55),
                             ),
                           ),
 
-                          SizedBox(height: R.space(18)),
+                          SizedBox(height: R.adaptiveSpace(18)),
 
                           _buildCharacter(),
 
-                          SizedBox(height: R.space(20)),
+                          SizedBox(height: R.adaptiveSpace(20)),
 
                           _GameCard(
                             title: "Letter Scramble",
@@ -304,7 +306,7 @@ class _GamesSelectionPageState extends State<GamesSelectionPage> {
                             onTap: _openLetterScramble,
                           ),
 
-                          SizedBox(height: R.space(14)),
+                          SizedBox(height: R.adaptiveSpace(14)),
 
                           _GameCard(
                             title: "Listen and Spell",
@@ -322,7 +324,7 @@ class _GamesSelectionPageState extends State<GamesSelectionPage> {
                             onTap: _openListenAndSpell,
                           ),
 
-                          SizedBox(height: R.space(14)),
+                          SizedBox(height: R.adaptiveSpace(14)),
 
                           _GameCard(
                             title: "Word Matching",
@@ -356,18 +358,16 @@ class _GamesSelectionPageState extends State<GamesSelectionPage> {
     return Row(
       children: [
         SizedBox(
-          width: 40,
+          width: R.adaptiveSpace(48),
+          height: R.adaptiveSpace(48),
           child: IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(
-              Icons.arrow_back_ios_new_rounded,
-              size: 20,
-              color: textDark,
-            ),
+            iconSize: R.adaptiveIcon(20),
+            icon: const Icon(Icons.arrow_back_ios_new_rounded, color: textDark),
           ),
         ),
         const Expanded(child: SizedBox.shrink()),
-        const SizedBox(width: 40),
+        SizedBox(width: R.adaptiveSpace(48)),
       ],
     );
   }
@@ -375,14 +375,14 @@ class _GamesSelectionPageState extends State<GamesSelectionPage> {
   Widget _buildCharacter() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: R.space(12)),
+      padding: EdgeInsets.symmetric(vertical: R.adaptiveSpace(12)),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.55),
-        borderRadius: BorderRadius.circular(R.radius(26)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(26)),
       ),
       child: Image.asset(
         "assets/e_happy.png",
-        height: R.space(105),
+        height: R.adaptiveSpace(105),
         fit: BoxFit.contain,
       ),
     );
@@ -422,10 +422,12 @@ class _GameCard extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(isLarge ? R.space(16) : R.space(12)),
+            padding: EdgeInsets.all(
+              isLarge ? R.adaptiveSpace(16) : R.adaptiveSpace(12),
+            ),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(R.radius(22)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.025),
@@ -451,30 +453,30 @@ class _GameCard extends StatelessWidget {
     return Row(
       children: [
         _iconBox(58),
-        SizedBox(width: R.space(14)),
+        SizedBox(width: R.adaptiveSpace(14)),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _titleText(fontSize: 18),
-              // Removed: SizedBox(height: R.space(5)),
+              // Removed: SizedBox(height: R.adaptiveSpace(5)),
               // Removed: _subtitleText(),
-              SizedBox(height: R.space(12)),
+              SizedBox(height: R.adaptiveSpace(12)),
               Row(
                 children: [
                   Expanded(child: _button()),
                   if (isCompleted) ...[
-                    SizedBox(width: R.space(8)),
+                    SizedBox(width: R.adaptiveSpace(8)),
                     Container(
-                      width: R.icon(28),
-                      height: R.icon(28),
+                      width: R.adaptiveIcon(28),
+                      height: R.adaptiveIcon(28),
                       decoration: const BoxDecoration(
                         color: Color(0xFF59A685),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.check_rounded,
-                        size: R.icon(18),
+                        size: R.adaptiveIcon(18),
                         color: Colors.white,
                       ),
                     ),
@@ -492,11 +494,11 @@ class _GameCard extends StatelessWidget {
     return Column(
       children: [
         _iconBox(46),
-        SizedBox(height: R.space(8)),
+        SizedBox(height: R.adaptiveSpace(8)),
         _titleText(fontSize: 15, center: true),
-        // Removed: SizedBox(height: R.space(6)),
+        // Removed: SizedBox(height: R.adaptiveSpace(6)),
         // Removed: _subtitleText(center: true),
-        SizedBox(height: R.space(12)),
+        SizedBox(height: R.adaptiveSpace(12)),
         _button(),
       ],
     );
@@ -504,11 +506,11 @@ class _GameCard extends StatelessWidget {
 
   Widget _iconBox(double size) {
     return Container(
-      width: R.icon(size),
-      height: R.icon(size),
+      width: R.adaptiveIcon(size),
+      height: R.adaptiveIcon(size),
       decoration: BoxDecoration(
         color: color.withOpacity(0.12),
-        borderRadius: BorderRadius.circular(R.radius(16)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
       ),
       child: Stack(
         children: [
@@ -517,7 +519,7 @@ class _GameCard extends StatelessWidget {
               opacity: isLocked ? 0.3 : 1.0,
               child: Text(
                 emoji,
-                style: TextStyle(fontSize: R.text(size * 0.40)),
+                style: TextStyle(fontSize: R.adaptiveText(size * 0.40)),
               ),
             ),
           ),
@@ -526,7 +528,7 @@ class _GameCard extends StatelessWidget {
               child: Icon(
                 Icons.lock_outline_rounded,
                 color: const Color(0xFF2D3142).withOpacity(0.4),
-                size: R.icon(24),
+                size: R.adaptiveIcon(24),
               ),
             ),
         ],
@@ -542,7 +544,7 @@ class _GameCard extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: AppTypography.getStyle(
         useOpenDyslexic: useOpenDyslexic,
-        fontSize: R.text(fontSize),
+        fontSize: R.adaptiveText(fontSize),
         fontWeight: FontWeight.bold,
         height: 1.1,
         color: color,
@@ -558,7 +560,7 @@ class _GameCard extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: AppTypography.getStyle(
         useOpenDyslexic: useOpenDyslexic,
-        fontSize: isLarge ? R.text(11.5) : R.text(10),
+        fontSize: isLarge ? R.adaptiveText(11.5) : R.adaptiveText(10),
         fontWeight: FontWeight.w400,
         height: 1.3,
         color: const Color(0xFF2D3142).withOpacity(0.55),
@@ -570,7 +572,7 @@ class _GameCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(
-        vertical: isLarge ? R.space(10) : R.space(8),
+        vertical: isLarge ? R.adaptiveSpace(10) : R.adaptiveSpace(8),
       ),
       decoration: BoxDecoration(
         color: isLocked
@@ -578,7 +580,7 @@ class _GameCard extends StatelessWidget {
             : isCompleted
             ? const Color(0xFF59A685)
             : color,
-        borderRadius: BorderRadius.circular(R.radius(15)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(15)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -586,10 +588,10 @@ class _GameCard extends StatelessWidget {
           if (isCompleted) ...[
             Icon(
               Icons.replay_rounded,
-              size: isLarge ? R.icon(17) : R.icon(14),
+              size: isLarge ? R.adaptiveIcon(17) : R.adaptiveIcon(14),
               color: Colors.white,
             ),
-            SizedBox(width: R.space(6)),
+            SizedBox(width: R.adaptiveSpace(6)),
           ],
           Flexible(
             child: Text(
@@ -599,7 +601,7 @@ class _GameCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: AppTypography.getStyle(
                 useOpenDyslexic: useOpenDyslexic,
-                fontSize: isLarge ? R.text(12.5) : R.text(10),
+                fontSize: isLarge ? R.adaptiveText(12.5) : R.adaptiveText(10),
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),

@@ -581,8 +581,8 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: R.pagePad,
-                      vertical: R.space(10),
+                      horizontal: R.adaptivePagePad,
+                      vertical: R.adaptiveSpace(10),
                     ),
                     child: _buildHeader(context, useOpenDyslexic),
                   ),
@@ -599,28 +599,28 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
                             alignment: Alignment.topCenter,
                             child: ConstrainedBox(
                               constraints: BoxConstraints(
-                                maxWidth: R.maxContentWidth,
+                                maxWidth: R.adaptiveMaxContentWidth,
                               ),
                               child: SingleChildScrollView(
                                 physics: const BouncingScrollPhysics(),
                                 padding: EdgeInsets.fromLTRB(
-                                  R.pagePad,
-                                  R.space(10),
-                                  R.pagePad,
-                                  R.safeBottom + R.space(24),
+                                  R.adaptivePagePad,
+                                  R.adaptiveSpace(10),
+                                  R.adaptivePagePad,
+                                  R.safeBottom + R.adaptiveSpace(24),
                                 ),
                                 child: Column(
                                   children: [
                                     _buildProgressHeader(useOpenDyslexic),
-                                    SizedBox(height: R.space(14)),
+                                    SizedBox(height: R.adaptiveSpace(14)),
                                     _buildAudioCard(useOpenDyslexic),
-                                    SizedBox(height: R.space(18)),
+                                    SizedBox(height: R.adaptiveSpace(18)),
                                     _buildSpellingDisplay(),
-                                    SizedBox(height: R.space(18)),
+                                    SizedBox(height: R.adaptiveSpace(18)),
                                     _buildKeyboard(),
-                                    SizedBox(height: R.space(16)),
+                                    SizedBox(height: R.adaptiveSpace(16)),
                                     _buildActionButtons(useOpenDyslexic),
-                                    SizedBox(height: R.space(14)),
+                                    SizedBox(height: R.adaptiveSpace(14)),
                                     _buildCheckButton(useOpenDyslexic),
                                   ],
                                 ),
@@ -641,12 +641,12 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
     return Row(
       children: [
         SizedBox(
-          width: R.icon(40),
+          width: R.adaptiveIcon(40),
           child: IconButton(
             onPressed: () => Navigator.pop(context),
             icon: Icon(
               Icons.arrow_back_ios_new_rounded,
-              size: R.icon(20),
+              size: R.adaptiveIcon(20),
               color: textDark,
             ),
           ),
@@ -657,14 +657,14 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
               "Listen and Spell",
               style: AppTypography.getStyle(
                 useOpenDyslexic: useOpenDyslexic,
-                fontSize: R.text(18),
+                fontSize: R.adaptiveText(18),
                 fontWeight: FontWeight.w500,
                 color: textDark,
               ),
             ),
           ),
         ),
-        SizedBox(width: R.icon(40)),
+        SizedBox(width: R.adaptiveIcon(40)),
       ],
     );
   }
@@ -677,7 +677,7 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
           "Word ${currentWordIndex + 1}/$totalWordsPerRound",
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(17),
+            fontSize: R.adaptiveText(17),
             fontWeight: FontWeight.w800,
             color: textDark,
           ),
@@ -687,7 +687,7 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
             return Icon(
               index < stars ? Icons.star_rounded : Icons.star_border_rounded,
               color: index < stars ? Colors.amber : textDark.withOpacity(0.25),
-              size: R.icon(28),
+              size: R.adaptiveIcon(28),
             );
           }),
         ),
@@ -698,10 +698,10 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
   Widget _buildAudioCard(bool useOpenDyslexic) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(R.space(16)),
+      padding: EdgeInsets.all(R.adaptiveSpace(16)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(R.radius(28)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(28)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.035),
@@ -718,8 +718,8 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
               GestureDetector(
                 onTap: isSpeaking ? null : () => _speakWord(slow: false),
                 child: Container(
-                  width: R.icon(72),
-                  height: R.icon(72),
+                  width: R.adaptiveIcon(72),
+                  height: R.adaptiveIcon(72),
                   decoration: BoxDecoration(
                     color: isSpeaking
                         ? primaryPurple.withOpacity(0.55)
@@ -738,33 +738,36 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
                         ? Icons.graphic_eq_rounded
                         : Icons.volume_up_rounded,
                     color: Colors.white,
-                    size: R.icon(36),
+                    size: R.adaptiveIcon(36),
                   ),
                 ),
               ),
-              SizedBox(width: R.space(16)),
+              SizedBox(width: R.adaptiveSpace(16)),
               GestureDetector(
                 onTap: isSpeaking ? null : () => _speakWord(slow: true),
                 child: Container(
-                  width: R.icon(56),
-                  height: R.icon(56),
+                  width: R.adaptiveIcon(56),
+                  height: R.adaptiveIcon(56),
                   decoration: BoxDecoration(
                     color: primaryPurple.withOpacity(0.12),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
-                    child: Text('🐢', style: TextStyle(fontSize: R.icon(31))),
+                    child: Text(
+                      '🐢',
+                      style: TextStyle(fontSize: R.adaptiveIcon(31)),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: R.space(12)),
+          SizedBox(height: R.adaptiveSpace(12)),
           Text(
             "Tap to listen to the word",
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(13),
+              fontSize: R.adaptiveText(13),
               fontWeight: FontWeight.w600,
               color: textDark.withOpacity(0.6),
             ),
@@ -777,26 +780,26 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
   Widget _buildSpellingDisplay() {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(16),
-        vertical: R.space(14),
+        horizontal: R.adaptiveSpace(16),
+        vertical: R.adaptiveSpace(14),
       ),
       decoration: BoxDecoration(
         color: primaryPurple.withOpacity(0.06),
-        borderRadius: BorderRadius.circular(R.radius(20)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(20)),
       ),
       child: Wrap(
         alignment: WrapAlignment.center,
-        spacing: R.space(24),
-        runSpacing: R.space(12),
+        spacing: R.adaptiveSpace(24),
+        runSpacing: R.adaptiveSpace(12),
         children: currentAnswerWords
             .map(
               (word) => Text(
                 word,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.fredoka(
-                  fontSize: R.text(22),
+                  fontSize: R.adaptiveText(22),
                   fontWeight: FontWeight.bold,
-                  letterSpacing: R.space(2),
+                  letterSpacing: R.adaptiveSpace(2),
                   color: primaryPurple,
                 ),
               ),
@@ -845,9 +848,9 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         const lettersPerRow = 7;
-        final spacing = R.space(6);
+        final spacing = R.adaptiveSpace(6);
         final keySize = min(
-          R.icon(48),
+          R.adaptiveIcon(48),
           (constraints.maxWidth - spacing * (lettersPerRow - 1)) /
               lettersPerRow,
         );
@@ -860,7 +863,9 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
             final rowLetters = letters.skip(start).take(lettersPerRow).toList();
 
             return Padding(
-              padding: EdgeInsets.only(bottom: rowIndex == 3 ? 0 : R.space(8)),
+              padding: EdgeInsets.only(
+                bottom: rowIndex == 3 ? 0 : R.adaptiveSpace(8),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: rowLetters.map((letter) {
@@ -870,10 +875,12 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
                       onTap: () => _onKeyTap(letter),
                       child: Container(
                         width: keySize - spacing,
-                        height: R.icon(50),
+                        height: R.adaptiveIcon(50),
                         decoration: BoxDecoration(
                           color: rowColors[rowIndex],
-                          borderRadius: BorderRadius.circular(R.radius(12)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(12),
+                          ),
                           border: Border.all(
                             color: primaryPurple.withOpacity(0.12),
                           ),
@@ -889,7 +896,7 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
                           child: Text(
                             letter.toUpperCase(),
                             style: GoogleFonts.fredoka(
-                              fontSize: R.text(23),
+                              fontSize: R.adaptiveText(23),
                               fontWeight: FontWeight.bold,
                               color: textDark,
                             ),
@@ -912,16 +919,16 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
       children: [
         Expanded(
           child: SizedBox(
-            height: R.buttonH(48),
+            height: (R.buttonH(48) * R.adaptiveScale),
             child: ElevatedButton.icon(
               onPressed: _removeLastLetter,
-              icon: Icon(Icons.backspace_outlined, size: R.icon(18)),
+              icon: Icon(Icons.backspace_outlined, size: R.adaptiveIcon(18)),
               label: Text(
                 "Delete",
                 style: AppTypography.getStyle(
                   useOpenDyslexic: useOpenDyslexic,
                   fontWeight: FontWeight.w600,
-                  fontSize: R.text(13),
+                  fontSize: R.adaptiveText(13),
                 ),
               ),
               style: ElevatedButton.styleFrom(
@@ -929,26 +936,26 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
                 foregroundColor: const Color(0xFFD94B43),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(R.radius(16)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
                   side: BorderSide(color: Colors.black.withOpacity(0.05)),
                 ),
               ),
             ),
           ),
         ),
-        SizedBox(width: R.space(12)),
+        SizedBox(width: R.adaptiveSpace(12)),
         Expanded(
           child: SizedBox(
-            height: R.buttonH(48),
+            height: (R.buttonH(48) * R.adaptiveScale),
             child: ElevatedButton.icon(
               onPressed: _resetWord,
-              icon: Icon(Icons.refresh_rounded, size: R.icon(18)),
+              icon: Icon(Icons.refresh_rounded, size: R.adaptiveIcon(18)),
               label: Text(
                 "Reset",
                 style: AppTypography.getStyle(
                   useOpenDyslexic: useOpenDyslexic,
                   fontWeight: FontWeight.w600,
-                  fontSize: R.text(13),
+                  fontSize: R.adaptiveText(13),
                 ),
               ),
               style: ElevatedButton.styleFrom(
@@ -956,7 +963,7 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
                 foregroundColor: primaryPurple,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(R.radius(16)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
                   side: BorderSide(color: Colors.black.withOpacity(0.05)),
                 ),
               ),
@@ -970,21 +977,21 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
   Widget _buildCheckButton(bool useOpenDyslexic) {
     return SizedBox(
       width: double.infinity,
-      height: R.buttonH(56),
+      height: (R.buttonH(56) * R.adaptiveScale),
       child: ElevatedButton(
         onPressed: _checkAnswer,
         style: ElevatedButton.styleFrom(
           backgroundColor: green,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(20)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(20)),
           ),
         ),
         child: Text(
           "Check Answer",
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.w800,
             color: Colors.white,
           ),
@@ -1003,19 +1010,19 @@ class _ListenAndSpellPageState extends State<ListenAndSpellPage> {
             textAlign: TextAlign.center,
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(15),
+              fontSize: R.adaptiveText(15),
               fontWeight: FontWeight.w600,
               color: Colors.redAccent,
             ),
           ),
-          SizedBox(height: R.space(16)),
+          SizedBox(height: R.adaptiveSpace(16)),
           ElevatedButton(
             onPressed: loadNewRound,
             style: ElevatedButton.styleFrom(
               backgroundColor: primaryPurple,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(R.radius(16)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
               ),
             ),
             child: Text(

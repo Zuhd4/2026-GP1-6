@@ -3,8 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TrailPainter extends CustomPainter {
   final int currentLevel;
+  final double? adaptiveScale;
 
-  TrailPainter({required this.currentLevel});
+  TrailPainter({required this.currentLevel, this.adaptiveScale});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -19,28 +20,28 @@ class TrailPainter extends CustomPainter {
     paint.color = const Color(0xFFFFE8F1).withOpacity(0.45);
     canvas.drawCircle(
       Offset(size.width * 0.18, size.height * 0.18),
-      70.r,
+      (adaptiveScale == null ? 70.r : 70 * adaptiveScale!),
       paint,
     );
 
     paint.color = const Color(0xFFEDE7FF).withOpacity(0.65);
     canvas.drawCircle(
       Offset(size.width * 0.82, size.height * 0.28),
-      85.r,
+      (adaptiveScale == null ? 85.r : 85 * adaptiveScale!),
       paint,
     );
 
     paint.color = const Color(0xFFFFF3C4).withOpacity(0.60);
     canvas.drawCircle(
       Offset(size.width * 0.20, size.height * 0.58),
-      80.r,
+      (adaptiveScale == null ? 80.r : 80 * adaptiveScale!),
       paint,
     );
 
     paint.color = const Color(0xFFDFF7EF).withOpacity(0.65);
     canvas.drawCircle(
       Offset(size.width * 0.78, size.height * 0.75),
-      95.r,
+      (adaptiveScale == null ? 95.r : 95 * adaptiveScale!),
       paint,
     );
 
@@ -73,28 +74,28 @@ class TrailPainter extends CustomPainter {
     final roadShadowPaint = Paint()
       ..color = Colors.black.withOpacity(0.030)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 68.w
+      ..strokeWidth = adaptiveScale == null ? 68.w : 68 * adaptiveScale!
       ..strokeCap = StrokeCap.round;
 
     final roadPaint = Paint()
       ..color = const Color(0xFFE8E1D2)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 58.w
+      ..strokeWidth = adaptiveScale == null ? 58.w : 58 * adaptiveScale!
       ..strokeCap = StrokeCap.round;
 
     final sidePaint = Paint()
       ..color = Colors.white.withOpacity(0.45)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5.w
+      ..strokeWidth = adaptiveScale == null ? 2.5.w : 2.5 * adaptiveScale!
       ..strokeCap = StrokeCap.round;
 
     final dashPaint = Paint()
       ..color = Colors.white.withOpacity(0.80)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 5.w
+      ..strokeWidth = adaptiveScale == null ? 5.w : 5 * adaptiveScale!
       ..strokeCap = StrokeCap.round;
 
-    final path = _roadPath(size);
+    final path = roadPath(size);
 
     canvas.drawPath(path, roadShadowPaint);
     canvas.drawPath(path, roadPaint);
@@ -106,15 +107,18 @@ class TrailPainter extends CustomPainter {
         double distance = 0.0;
 
         while (distance < metric.length) {
-          final extract = metric.extractPath(distance, distance + 12);
+          final extract = metric.extractPath(
+            distance,
+            distance + 12 * (adaptiveScale ?? 1.0),
+          );
           canvas.drawPath(extract, dashPaint);
-          distance += 30;
+          distance += 30 * (adaptiveScale ?? 1.0);
         }
       }
     } catch (_) {}
   }
 
-  Path _roadPath(Size size) {
+  static Path roadPath(Size size) {
     final path = Path();
     path.moveTo(size.width * 0.5, size.height * 0.95);
 
@@ -235,7 +239,8 @@ class TrailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant TrailPainter oldDelegate) {
-    return oldDelegate.currentLevel != currentLevel;
+    return oldDelegate.currentLevel != currentLevel ||
+        oldDelegate.adaptiveScale != adaptiveScale;
   }
 }
 

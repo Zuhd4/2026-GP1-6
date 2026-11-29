@@ -34,9 +34,9 @@ class ReadingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     R.init(context);
 
-    final double horizontalPad = R.pagePad;
-    final double topMargin = R.safeTop + R.space(95);
-    final double bottomMargin = R.safeBottom + R.space(105);
+    final double horizontalPad = R.adaptivePagePad;
+    final double topMargin = R.safeTop + R.adaptiveSpace(95);
+    final double bottomMargin = R.safeBottom + R.adaptiveSpace(105);
 
     final String uid = AuthIdentity.parentUid;
 
@@ -103,7 +103,7 @@ class ReadingPage extends StatelessWidget {
                     stops: [0.0, 0.4, 0.7, 1.0],
                   ),
                 ),
-                child: R.pageWrap(
+                child: R.adaptivePageWrap(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.fromLTRB(
@@ -119,25 +119,25 @@ class ReadingPage extends StatelessWidget {
                           'My Library',
                           style: AppTypography.getStyle(
                             useOpenDyslexic: useOpenDyslexic,
-                            fontSize: R.text(21),
+                            fontSize: R.adaptiveText(21),
                             fontWeight: FontWeight.w500,
                             color: textDark.withOpacity(0.9),
                           ),
                         ),
 
-                        SizedBox(height: R.space(2)),
+                        SizedBox(height: R.adaptiveSpace(2)),
 
                         Text(
                           '✨ Score 50% or more to unlock the next story',
                           style: AppTypography.getStyle(
                             useOpenDyslexic: useOpenDyslexic,
-                            fontSize: R.text(12),
+                            fontSize: R.adaptiveText(12),
                             color: Colors.black45,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
 
-                        SizedBox(height: R.space(10)),
+                        SizedBox(height: R.adaptiveSpace(10)),
 
                         StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
                           stream: FirebaseFirestore.instance
@@ -149,7 +149,7 @@ class ReadingPage extends StatelessWidget {
                                 ConnectionState.waiting) {
                               return Padding(
                                 padding: EdgeInsets.symmetric(
-                                  vertical: R.space(50),
+                                  vertical: R.adaptiveSpace(50),
                                 ),
                                 child: const Center(
                                   child: CircularProgressIndicator(
@@ -162,13 +162,13 @@ class ReadingPage extends StatelessWidget {
                             if (booksSnap.hasError) {
                               return Padding(
                                 padding: EdgeInsets.symmetric(
-                                  vertical: R.space(30),
+                                  vertical: R.adaptiveSpace(30),
                                 ),
                                 child: Text(
                                   'Could not load the books.',
                                   style: AppTypography.getStyle(
                                     useOpenDyslexic: useOpenDyslexic,
-                                    fontSize: R.text(13),
+                                    fontSize: R.adaptiveText(13),
                                     color: Colors.redAccent,
                                   ),
                                 ),
@@ -301,16 +301,16 @@ class _WoodenShelfRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: R.space(20)),
+      padding: EdgeInsets.symmetric(vertical: R.adaptiveSpace(20)),
       child: Stack(
         alignment: Alignment.bottomCenter,
         clipBehavior: Clip.none,
         children: [
           Positioned(
-            bottom: -R.space(10),
+            bottom: -R.adaptiveSpace(10),
             child: Container(
-              width: R.sw * 0.7,
-              height: R.space(12),
+              width: R.isTablet ? R.adaptiveMaxContentWidth * 0.7 : R.sw * 0.7,
+              height: R.adaptiveSpace(12),
               decoration: BoxDecoration(
                 boxShadow: [
                   BoxShadow(
@@ -325,9 +325,9 @@ class _WoodenShelfRow extends StatelessWidget {
 
           Container(
             width: double.infinity,
-            height: R.space(14),
+            height: R.adaptiveSpace(14),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(R.radius(4)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(4)),
               gradient: const LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -337,7 +337,7 @@ class _WoodenShelfRow extends StatelessWidget {
           ),
 
           Padding(
-            padding: EdgeInsets.only(bottom: R.space(12)),
+            padding: EdgeInsets.only(bottom: R.adaptiveSpace(12)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -379,21 +379,21 @@ class _LibraryBook extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: SizedBox(
-        width: R.icon(120),
+        width: R.adaptiveIcon(120),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: R.icon(100),
-              height: R.space(130),
+              width: R.adaptiveIcon(100),
+              height: R.adaptiveSpace(130),
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: isLocked ? Colors.grey.shade300 : Colors.white,
                 borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(R.radius(8)),
-                  bottomRight: Radius.circular(R.radius(8)),
-                  topLeft: Radius.circular(R.radius(2)),
-                  bottomLeft: Radius.circular(R.radius(2)),
+                  topRight: Radius.circular(R.adaptiveRadius(8)),
+                  bottomRight: Radius.circular(R.adaptiveRadius(8)),
+                  topLeft: Radius.circular(R.adaptiveRadius(2)),
+                  bottomLeft: Radius.circular(R.adaptiveRadius(2)),
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -416,13 +416,13 @@ class _LibraryBook extends StatelessWidget {
                     Center(
                       child: Icon(
                         Icons.menu_book_rounded,
-                        size: R.icon(35),
+                        size: R.adaptiveIcon(35),
                         color: ReadingPage.textDark.withOpacity(0.25),
                       ),
                     ),
 
                   Container(
-                    width: R.space(6),
+                    width: R.adaptiveSpace(6),
                     alignment: Alignment.centerLeft,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -439,8 +439,8 @@ class _LibraryBook extends StatelessWidget {
                       color: Colors.black.withOpacity(0.28),
                       child: Center(
                         child: Container(
-                          width: R.icon(44),
-                          height: R.icon(44),
+                          width: R.adaptiveIcon(44),
+                          height: R.adaptiveIcon(44),
                           decoration: BoxDecoration(
                             color: Colors.white.withOpacity(0.92),
                             shape: BoxShape.circle,
@@ -455,7 +455,7 @@ class _LibraryBook extends StatelessWidget {
                           child: Icon(
                             Icons.lock_rounded,
                             color: ReadingPage.textDark.withOpacity(0.75),
-                            size: R.icon(23),
+                            size: R.adaptiveIcon(23),
                           ),
                         ),
                       ),
@@ -464,7 +464,7 @@ class _LibraryBook extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: R.space(8)),
+            SizedBox(height: R.adaptiveSpace(8)),
 
             Text(
               data['name'] as String,
@@ -473,7 +473,7 @@ class _LibraryBook extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTypography.getStyle(
                 useOpenDyslexic: useOpenDyslexic,
-                fontSize: R.text(10.5),
+                fontSize: R.adaptiveText(10.5),
                 fontWeight: FontWeight.w500,
                 color: isLocked
                     ? ReadingPage.textDark.withOpacity(0.4)
@@ -1464,7 +1464,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                 child: ShaderMask(
                                   blendMode: BlendMode.dstIn,
                                   shaderCallback: (rect) {
-                                    final double fade = R.space(28);
+                                    final double fade = R.adaptiveSpace(28);
                                     return LinearGradient(
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
@@ -1475,7 +1475,9 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                       ],
                                       stops: [
                                         0.0,
-                                        1.0 - (fade / rect.height),
+                                        (1.0 - (fade / rect.height))
+                                            .clamp(0.0, 1.0)
+                                            .toDouble(),
                                         1.0,
                                       ],
                                     ).createShader(rect);
@@ -1503,7 +1505,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                           onColors: _onPictureColors,
                                         ),
 
-                                        SizedBox(height: R.space(28)),
+                                        SizedBox(height: R.adaptiveSpace(28)),
 
                                         // =================================================
                                         // RECORDING BUTTON
@@ -1513,7 +1515,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                             horizontal: R.pagePad,
                                           ),
                                           child: SizedBox(
-                                            height: R.space(54),
+                                            height: R.adaptiveSpace(54),
                                             child: ElevatedButton.icon(
                                               onPressed: _isAnalyzing
                                                   ? null
@@ -1522,8 +1524,10 @@ class _BookReaderPageState extends State<BookReaderPage> {
 
                                               icon: _isAnalyzing
                                                   ? SizedBox(
-                                                      width: R.icon(18),
-                                                      height: R.icon(18),
+                                                      width: R.adaptiveIcon(18),
+                                                      height: R.adaptiveIcon(
+                                                        18,
+                                                      ),
                                                       child:
                                                           const CircularProgressIndicator(
                                                             strokeWidth: 2,
@@ -1548,7 +1552,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                                 style: AppTypography.getStyle(
                                                   useOpenDyslexic:
                                                       widget.useOpenDyslexic,
-                                                  fontSize: R.text(15),
+                                                  fontSize: R.adaptiveText(15),
                                                   fontWeight: FontWeight.w600,
                                                   color: Colors.white,
                                                 ),
@@ -1568,7 +1572,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                                 shape: RoundedRectangleBorder(
                                                   borderRadius:
                                                       BorderRadius.circular(
-                                                        R.radius(18),
+                                                        R.adaptiveRadius(18),
                                                       ),
                                                 ),
                                               ),
@@ -1583,7 +1587,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                         // =================================================
                                         if (assessment != null &&
                                             !_isAnalyzing) ...[
-                                          SizedBox(height: R.space(12)),
+                                          SizedBox(height: R.adaptiveSpace(12)),
 
                                           Padding(
                                             padding: EdgeInsets.symmetric(
@@ -1598,7 +1602,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                           ),
                                         ],
 
-                                        SizedBox(height: R.space(22)),
+                                        SizedBox(height: R.adaptiveSpace(22)),
                                       ],
                                     ),
                                   ),
@@ -1611,9 +1615,9 @@ class _BookReaderPageState extends State<BookReaderPage> {
                               Padding(
                                 padding: EdgeInsets.fromLTRB(
                                   R.pagePad,
-                                  R.space(4),
+                                  R.adaptiveSpace(4),
                                   R.pagePad,
-                                  R.safeBottom + R.space(14),
+                                  R.safeBottom + R.adaptiveSpace(14),
                                 ),
                                 child: Row(
                                   children: [
@@ -1632,10 +1636,22 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                                         safeCurrentPage - 1;
                                                   });
                                                 },
-                                          icon: const Icon(
+                                          icon: Icon(
                                             Icons.arrow_back_rounded,
+                                            size: R.isTablet
+                                                ? R.adaptiveIcon(24)
+                                                : null,
                                           ),
-                                          label: const Text('Back'),
+                                          label: Text(
+                                            'Back',
+                                            style: R.isTablet
+                                                ? TextStyle(
+                                                    fontSize: R.adaptiveText(
+                                                      14,
+                                                    ),
+                                                  )
+                                                : null,
+                                          ),
                                           style: OutlinedButton.styleFrom(
                                             foregroundColor:
                                                 ReadingPage.primaryGreen,
@@ -1644,22 +1660,22 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                                   .withOpacity(0.45),
                                             ),
                                             padding: EdgeInsets.symmetric(
-                                              vertical: R.space(13),
+                                              vertical: R.adaptiveSpace(13),
                                             ),
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
                                                   BorderRadius.circular(
-                                                    R.radius(18),
+                                                    R.adaptiveRadius(18),
                                                   ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                      SizedBox(width: R.space(12)),
+                                      SizedBox(width: R.adaptiveSpace(12)),
                                     ] else ...[
                                       // Preserve the same half-row width as on later pages.
                                       const Expanded(child: SizedBox.shrink()),
-                                      SizedBox(width: R.space(12)),
+                                      SizedBox(width: R.adaptiveSpace(12)),
                                     ],
 
                                     // NEXT / FINISH
@@ -1693,10 +1709,18 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                           isLastPage
                                               ? Icons.auto_awesome_rounded
                                               : Icons.arrow_forward_rounded,
+                                          size: R.isTablet
+                                              ? R.adaptiveIcon(24)
+                                              : null,
                                         ),
 
                                         label: Text(
                                           isLastPage ? 'Finish Book' : 'Next',
+                                          style: R.isTablet
+                                              ? TextStyle(
+                                                  fontSize: R.adaptiveText(14),
+                                                )
+                                              : null,
                                         ),
 
                                         style: ElevatedButton.styleFrom(
@@ -1710,11 +1734,11 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                               Colors.white70,
                                           elevation: 0,
                                           padding: EdgeInsets.symmetric(
-                                            vertical: R.space(13),
+                                            vertical: R.adaptiveSpace(13),
                                           ),
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
-                                              R.radius(18),
+                                              R.adaptiveRadius(18),
                                             ),
                                           ),
                                         ),
@@ -1728,17 +1752,17 @@ class _BookReaderPageState extends State<BookReaderPage> {
 
                           // ---------------- PAGE CHIP ----------------
                           Positioned(
-                            top: R.safeTop + R.space(10),
+                            top: R.safeTop + R.adaptiveSpace(10),
                             right: R.pagePad,
                             child: Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: R.space(12),
-                                vertical: R.space(7),
+                                horizontal: R.adaptiveSpace(12),
+                                vertical: R.adaptiveSpace(7),
                               ),
                               decoration: BoxDecoration(
                                 color: Colors.white.withOpacity(0.9),
                                 borderRadius: BorderRadius.circular(
-                                  R.radius(20),
+                                  R.adaptiveRadius(20),
                                 ),
                                 boxShadow: [
                                   BoxShadow(
@@ -1755,23 +1779,23 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                     '${safeCurrentPage + 1} / ${pages.length}',
                                     style: AppTypography.getStyle(
                                       useOpenDyslexic: widget.useOpenDyslexic,
-                                      fontSize: R.text(12),
+                                      fontSize: R.adaptiveText(12),
                                       fontWeight: FontWeight.w700,
                                       color: ReadingPage.primaryGreen,
                                     ),
                                   ),
-                                  SizedBox(width: R.space(8)),
+                                  SizedBox(width: R.adaptiveSpace(8)),
                                   SizedBox(
-                                    width: R.space(36),
+                                    width: R.adaptiveSpace(36),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(
-                                        R.radius(10),
+                                        R.adaptiveRadius(10),
                                       ),
                                       child: LinearProgressIndicator(
                                         value:
                                             (safeCurrentPage + 1) /
                                             pages.length,
-                                        minHeight: R.space(5),
+                                        minHeight: R.adaptiveSpace(5),
                                         backgroundColor: ReadingPage
                                             .primaryGreen
                                             .withOpacity(0.18),
@@ -1794,11 +1818,11 @@ class _BookReaderPageState extends State<BookReaderPage> {
 
           // ---------------- FLOATING BACK BUTTON ----------------
           Positioned(
-            top: R.safeTop + R.space(6),
-            left: R.pagePad - R.space(4),
+            top: R.safeTop + R.adaptiveSpace(6),
+            left: R.pagePad - R.adaptiveSpace(4),
             child: IconButton(
               icon: const Icon(Icons.arrow_back_ios_new_rounded),
-              iconSize: R.icon(24),
+              iconSize: R.adaptiveIcon(24),
               color: ReadingPage.textDark,
               onPressed: _isRecording || _isAnalyzing
                   ? null
@@ -1849,10 +1873,10 @@ class _PageReadingResultCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(R.space(16)),
+      padding: EdgeInsets.all(R.adaptiveSpace(16)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(R.radius(22)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
         border: Border.all(color: ReadingPage.primaryGreen.withOpacity(0.14)),
         boxShadow: [
           BoxShadow(
@@ -1868,8 +1892,8 @@ class _PageReadingResultCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: R.icon(42),
-                height: R.icon(42),
+                width: R.adaptiveIcon(42),
+                height: R.adaptiveIcon(42),
                 decoration: BoxDecoration(
                   color: ReadingPage.primaryGreen.withOpacity(0.12),
                   shape: BoxShape.circle,
@@ -1877,16 +1901,16 @@ class _PageReadingResultCard extends StatelessWidget {
                 child: Icon(
                   Icons.analytics_rounded,
                   color: ReadingPage.primaryGreen,
-                  size: R.icon(22),
+                  size: R.adaptiveIcon(22),
                 ),
               ),
-              SizedBox(width: R.space(10)),
+              SizedBox(width: R.adaptiveSpace(10)),
               Expanded(
                 child: Text(
                   'Page Result',
                   style: AppTypography.getStyle(
                     useOpenDyslexic: useOpenDyslexic,
-                    fontSize: R.text(16),
+                    fontSize: R.adaptiveText(16),
                     fontWeight: FontWeight.w700,
                     color: ReadingPage.textDark,
                   ),
@@ -1894,18 +1918,18 @@ class _PageReadingResultCard extends StatelessWidget {
               ),
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: R.space(12),
-                  vertical: R.space(7),
+                  horizontal: R.adaptiveSpace(12),
+                  vertical: R.adaptiveSpace(7),
                 ),
                 decoration: BoxDecoration(
                   color: ReadingPage.primaryGreen.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(R.radius(20)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(20)),
                 ),
                 child: Text(
                   '${score.round()}%',
                   style: AppTypography.getStyle(
                     useOpenDyslexic: useOpenDyslexic,
-                    fontSize: R.text(16),
+                    fontSize: R.adaptiveText(16),
                     fontWeight: FontWeight.w700,
                     color: ReadingPage.primaryGreen,
                   ),
@@ -1913,14 +1937,14 @@ class _PageReadingResultCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: R.space(14)),
+          SizedBox(height: R.adaptiveSpace(14)),
           _ColoredStoryFeedback(
             expectedText: expectedText,
             recognizedText: recognizedText,
             extraWords: additions,
             useOpenDyslexic: useOpenDyslexic,
           ),
-          SizedBox(height: R.space(10)),
+          SizedBox(height: R.adaptiveSpace(10)),
           _PageTextResultSection(
             icon: Icons.hearing_rounded,
             title: 'What Lexia Heard',
@@ -2003,17 +2027,17 @@ class _ColoredStoryFeedback extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       Container(
-        width: 9,
-        height: 9,
+        width: 9 * R.adaptiveScale,
+        height: 9 * R.adaptiveScale,
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
-      const SizedBox(width: 5),
+      SizedBox(width: 5 * R.adaptiveScale),
 
       Text(
         label,
         style: AppTypography.getStyle(
           useOpenDyslexic: useOpenDyslexic,
-          fontSize: R.text(10),
+          fontSize: R.adaptiveText(10),
           color: ReadingPage.textDark,
         ),
       ),
@@ -2044,10 +2068,10 @@ class _ColoredStoryFeedback extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(R.space(12)),
+      padding: EdgeInsets.all(R.adaptiveSpace(12)),
       decoration: BoxDecoration(
         color: ReadingPage.softCream.withOpacity(0.72),
-        borderRadius: BorderRadius.circular(R.radius(15)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(15)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2056,41 +2080,41 @@ class _ColoredStoryFeedback extends StatelessWidget {
             'Your Reading',
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(13),
+              fontSize: R.adaptiveText(13),
               fontWeight: FontWeight.w700,
               color: ReadingPage.textDark,
             ),
           ),
-          SizedBox(height: R.space(10)),
+          SizedBox(height: R.adaptiveSpace(10)),
           if (expected.isEmpty)
             Text(
               'No story text available.',
               style: AppTypography.getStyle(
                 useOpenDyslexic: useOpenDyslexic,
-                fontSize: R.text(12),
+                fontSize: R.adaptiveText(12),
                 color: ReadingPage.textDark,
               ),
             )
           else
             Wrap(
-              spacing: R.space(7),
-              runSpacing: R.space(9),
+              spacing: R.adaptiveSpace(7),
+              runSpacing: R.adaptiveSpace(9),
               children: [
                 for (int i = 0; i < expected.length; i++)
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: R.space(9),
-                      vertical: R.space(7),
+                      horizontal: R.adaptiveSpace(9),
+                      vertical: R.adaptiveSpace(7),
                     ),
                     decoration: BoxDecoration(
                       color: backgrounds[statuses[i]],
-                      borderRadius: BorderRadius.circular(R.radius(10)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(10)),
                     ),
                     child: Text(
                       expected[i],
                       style: AppTypography.getStyle(
                         useOpenDyslexic: false,
-                        fontSize: R.text(17),
+                        fontSize: R.adaptiveText(17),
                         fontWeight: FontWeight.w700,
                         color: foregrounds[statuses[i]],
                       ),
@@ -2098,31 +2122,31 @@ class _ColoredStoryFeedback extends StatelessWidget {
                   ),
               ],
             ),
-          SizedBox(height: R.space(12)),
+          SizedBox(height: R.adaptiveSpace(12)),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 Icons.add_circle_outline_rounded,
-                size: R.icon(16),
+                size: R.adaptiveIcon(16),
                 color: const Color(0xFF7789D8),
               ),
-              SizedBox(width: R.space(6)),
+              SizedBox(width: R.adaptiveSpace(6)),
               Text(
                 'Extra words: $extraWords',
                 style: AppTypography.getStyle(
                   useOpenDyslexic: useOpenDyslexic,
-                  fontSize: R.text(12),
+                  fontSize: R.adaptiveText(12),
                   fontWeight: FontWeight.w600,
                   color: ReadingPage.textDark,
                 ),
               ),
             ],
           ),
-          SizedBox(height: R.space(12)),
+          SizedBox(height: R.adaptiveSpace(12)),
           Wrap(
-            spacing: R.space(13),
-            runSpacing: R.space(6),
+            spacing: R.adaptiveSpace(13),
+            runSpacing: R.adaptiveSpace(6),
             children: [
               _legendItem('Correct', const Color(0xFF287442)),
               _legendItem('Wrong', const Color(0xFFA62720)),
@@ -2156,23 +2180,23 @@ class _PageResultStat extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(5),
-        vertical: R.space(9),
+        horizontal: R.adaptiveSpace(5),
+        vertical: R.adaptiveSpace(9),
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(R.radius(14)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(14)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: R.icon(18), color: color),
-          SizedBox(height: R.space(3)),
+          Icon(icon, size: R.adaptiveIcon(18), color: color),
+          SizedBox(height: R.adaptiveSpace(3)),
           Text(
             '$value',
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(15),
+              fontSize: R.adaptiveText(15),
               fontWeight: FontWeight.w700,
               color: ReadingPage.textDark,
             ),
@@ -2183,7 +2207,7 @@ class _PageResultStat extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(9.5),
+              fontSize: R.adaptiveText(9.5),
               fontWeight: FontWeight.w500,
               color: ReadingPage.textDark.withOpacity(0.58),
             ),
@@ -2211,35 +2235,39 @@ class _PageTextResultSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(R.space(11)),
+      padding: EdgeInsets.all(R.adaptiveSpace(11)),
       decoration: BoxDecoration(
         color: ReadingPage.softCream.withOpacity(0.72),
-        borderRadius: BorderRadius.circular(R.radius(15)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(15)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: R.icon(15), color: ReadingPage.primaryGreen),
-              SizedBox(width: R.space(6)),
+              Icon(
+                icon,
+                size: R.adaptiveIcon(15),
+                color: ReadingPage.primaryGreen,
+              ),
+              SizedBox(width: R.adaptiveSpace(6)),
               Text(
                 title,
                 style: AppTypography.getStyle(
                   useOpenDyslexic: useOpenDyslexic,
-                  fontSize: R.text(10.5),
+                  fontSize: R.adaptiveText(10.5),
                   fontWeight: FontWeight.w700,
                   color: ReadingPage.textDark.withOpacity(0.72),
                 ),
               ),
             ],
           ),
-          SizedBox(height: R.space(6)),
+          SizedBox(height: R.adaptiveSpace(6)),
           Text(
             text,
             style: AppTypography.getStyle(
               useOpenDyslexic: false,
-              fontSize: R.text(11),
+              fontSize: R.adaptiveText(11),
               fontWeight: FontWeight.w400,
               color: ReadingPage.textDark.withOpacity(0.68),
               height: 1.4,
@@ -2381,7 +2409,7 @@ class _BookResultPageState extends State<BookResultPage>
         return Opacity(
           opacity: t.clamp(0.0, 1.0),
           child: Transform.translate(
-            offset: Offset(0, (1 - t) * R.space(24)),
+            offset: Offset(0, (1 - t) * R.adaptiveSpace(24)),
             child: c,
           ),
         );
@@ -2472,9 +2500,9 @@ class _BookResultPageState extends State<BookResultPage>
 
             padding: EdgeInsets.fromLTRB(
               R.pagePad,
-              R.space(18),
+              R.adaptiveSpace(18),
               R.pagePad,
-              R.space(24),
+              R.adaptiveSpace(24),
             ),
 
             child: Column(
@@ -2487,32 +2515,32 @@ class _BookResultPageState extends State<BookResultPage>
                   children: [
                     _sparkle(
                       icon: Icons.auto_awesome_rounded,
-                      size: R.icon(18),
+                      size: R.adaptiveIcon(18),
                       begin: 0.10,
                       phase: 0.0,
                     ),
 
-                    SizedBox(width: R.space(8)),
+                    SizedBox(width: R.adaptiveSpace(8)),
 
                     _sparkle(
                       icon: Icons.star_rounded,
-                      size: R.icon(30),
+                      size: R.adaptiveIcon(30),
                       begin: 0.00,
                       phase: 1.2,
                     ),
 
-                    SizedBox(width: R.space(8)),
+                    SizedBox(width: R.adaptiveSpace(8)),
 
                     _sparkle(
                       icon: Icons.auto_awesome_rounded,
-                      size: R.icon(18),
+                      size: R.adaptiveIcon(18),
                       begin: 0.16,
                       phase: 2.4,
                     ),
                   ],
                 ),
 
-                SizedBox(height: R.space(12)),
+                SizedBox(height: R.adaptiveSpace(12)),
 
                 // --------------------------------------------
                 // TITLE
@@ -2527,20 +2555,20 @@ class _BookResultPageState extends State<BookResultPage>
                         textAlign: TextAlign.center,
                         style: AppTypography.getStyle(
                           useOpenDyslexic: widget.useOpenDyslexic,
-                          fontSize: R.text(26),
+                          fontSize: R.adaptiveText(26),
                           fontWeight: FontWeight.w700,
                           color: ReadingPage.textDark,
                         ),
                       ),
 
-                      SizedBox(height: R.space(6)),
+                      SizedBox(height: R.adaptiveSpace(6)),
 
                       Text(
                         widget.title,
                         textAlign: TextAlign.center,
                         style: AppTypography.getStyle(
                           useOpenDyslexic: widget.useOpenDyslexic,
-                          fontSize: R.text(14),
+                          fontSize: R.adaptiveText(14),
                           fontWeight: FontWeight.w500,
                           color: ringColors[0].withOpacity(0.85),
                         ),
@@ -2549,7 +2577,7 @@ class _BookResultPageState extends State<BookResultPage>
                   ),
                 ),
 
-                SizedBox(height: R.space(22)),
+                SizedBox(height: R.adaptiveSpace(22)),
 
                 // --------------------------------------------
                 // ANIMATED BOOK COVER
@@ -2558,16 +2586,16 @@ class _BookResultPageState extends State<BookResultPage>
                   begin: 0.14,
                   end: 0.42,
                   child: Container(
-                    width: R.icon(118),
-                    height: R.space(154),
+                    width: R.adaptiveIcon(118),
+                    height: R.adaptiveSpace(154),
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(R.radius(12)),
-                        bottomRight: Radius.circular(R.radius(12)),
-                        topLeft: Radius.circular(R.radius(4)),
-                        bottomLeft: Radius.circular(R.radius(4)),
+                        topRight: Radius.circular(R.adaptiveRadius(12)),
+                        bottomRight: Radius.circular(R.adaptiveRadius(12)),
+                        topLeft: Radius.circular(R.adaptiveRadius(4)),
+                        bottomLeft: Radius.circular(R.adaptiveRadius(4)),
                       ),
                       boxShadow: [
                         BoxShadow(
@@ -2595,7 +2623,7 @@ class _BookResultPageState extends State<BookResultPage>
                           Center(
                             child: Icon(
                               Icons.menu_book_rounded,
-                              size: R.icon(45),
+                              size: R.adaptiveIcon(45),
                               color: ReadingPage.primaryGreen.withOpacity(0.35),
                             ),
                           ),
@@ -2603,7 +2631,7 @@ class _BookResultPageState extends State<BookResultPage>
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Container(
-                            width: R.space(7),
+                            width: R.adaptiveSpace(7),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 colors: [
@@ -2619,7 +2647,7 @@ class _BookResultPageState extends State<BookResultPage>
                   ),
                 ),
 
-                SizedBox(height: R.space(26)),
+                SizedBox(height: R.adaptiveSpace(26)),
 
                 // --------------------------------------------
                 // RESULT MESSAGE
@@ -2634,22 +2662,24 @@ class _BookResultPageState extends State<BookResultPage>
                         textAlign: TextAlign.center,
                         style: AppTypography.getStyle(
                           useOpenDyslexic: widget.useOpenDyslexic,
-                          fontSize: R.text(21),
+                          fontSize: R.adaptiveText(21),
                           fontWeight: FontWeight.w700,
                           color: ReadingPage.textDark,
                         ),
                       ),
 
-                      SizedBox(height: R.space(8)),
+                      SizedBox(height: R.adaptiveSpace(8)),
 
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: R.space(14)),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: R.adaptiveSpace(14),
+                        ),
                         child: Text(
                           _resultMessage,
                           textAlign: TextAlign.center,
                           style: AppTypography.getStyle(
                             useOpenDyslexic: widget.useOpenDyslexic,
-                            fontSize: R.text(13),
+                            fontSize: R.adaptiveText(13),
                             fontWeight: FontWeight.w400,
                             color: ReadingPage.textDark.withOpacity(0.62),
                             height: 1.45,
@@ -2660,7 +2690,7 @@ class _BookResultPageState extends State<BookResultPage>
                   ),
                 ),
 
-                SizedBox(height: R.space(24)),
+                SizedBox(height: R.adaptiveSpace(24)),
 
                 // --------------------------------------------
                 // ANIMATED SCORE
@@ -2675,8 +2705,8 @@ class _BookResultPageState extends State<BookResultPage>
                       final double glow = 0.16 + 0.07 * _pulse.value;
 
                       return Container(
-                        width: R.icon(200),
-                        height: R.icon(200),
+                        width: R.adaptiveIcon(200),
+                        height: R.adaptiveIcon(200),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
@@ -2688,8 +2718,8 @@ class _BookResultPageState extends State<BookResultPage>
                         ),
                         child: Center(
                           child: SizedBox(
-                            width: R.icon(150),
-                            height: R.icon(150),
+                            width: R.adaptiveIcon(150),
+                            height: R.adaptiveIcon(150),
                             child: Stack(
                               alignment: Alignment.center,
                               children: [
@@ -2697,7 +2727,7 @@ class _BookResultPageState extends State<BookResultPage>
                                   size: Size.infinite,
                                   painter: _ScoreRingPainter(
                                     progress: value / 100,
-                                    strokeWidth: R.space(13),
+                                    strokeWidth: R.adaptiveSpace(13),
                                     colors: ringColors,
                                     trackColor: ringColors[0].withOpacity(0.13),
                                   ),
@@ -2710,19 +2740,19 @@ class _BookResultPageState extends State<BookResultPage>
                                       '${value.round()}%',
                                       style: AppTypography.getStyle(
                                         useOpenDyslexic: widget.useOpenDyslexic,
-                                        fontSize: R.text(34),
+                                        fontSize: R.adaptiveText(34),
                                         fontWeight: FontWeight.w800,
                                         color: ringColors[0],
                                       ),
                                     ),
 
-                                    SizedBox(height: R.space(2)),
+                                    SizedBox(height: R.adaptiveSpace(2)),
 
                                     Text(
                                       'Reading Score',
                                       style: AppTypography.getStyle(
                                         useOpenDyslexic: widget.useOpenDyslexic,
-                                        fontSize: R.text(10),
+                                        fontSize: R.adaptiveText(10),
                                         fontWeight: FontWeight.w600,
                                         color: ReadingPage.textDark.withOpacity(
                                           0.55,
@@ -2740,7 +2770,7 @@ class _BookResultPageState extends State<BookResultPage>
                   ),
                 ),
 
-                SizedBox(height: R.space(22)),
+                SizedBox(height: R.adaptiveSpace(22)),
 
                 // --------------------------------------------
                 // READING SUMMARY CARD
@@ -2750,10 +2780,10 @@ class _BookResultPageState extends State<BookResultPage>
                   end: 0.80,
                   child: Container(
                     width: double.infinity,
-                    padding: EdgeInsets.all(R.space(18)),
+                    padding: EdgeInsets.all(R.adaptiveSpace(18)),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(R.radius(24)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
                       border: Border.all(
                         color: ringColors[0].withOpacity(0.14),
                       ),
@@ -2772,13 +2802,13 @@ class _BookResultPageState extends State<BookResultPage>
                           'Your Reading',
                           style: AppTypography.getStyle(
                             useOpenDyslexic: widget.useOpenDyslexic,
-                            fontSize: R.text(16),
+                            fontSize: R.adaptiveText(16),
                             fontWeight: FontWeight.w700,
                             color: ReadingPage.textDark,
                           ),
                         ),
 
-                        SizedBox(height: R.space(16)),
+                        SizedBox(height: R.adaptiveSpace(16)),
 
                         Row(
                           children: [
@@ -2797,7 +2827,7 @@ class _BookResultPageState extends State<BookResultPage>
                               ),
                             ),
 
-                            SizedBox(width: R.space(10)),
+                            SizedBox(width: R.adaptiveSpace(10)),
 
                             Expanded(
                               child: _pop(
@@ -2816,7 +2846,7 @@ class _BookResultPageState extends State<BookResultPage>
                           ],
                         ),
 
-                        SizedBox(height: R.space(10)),
+                        SizedBox(height: R.adaptiveSpace(10)),
 
                         Row(
                           children: [
@@ -2835,7 +2865,7 @@ class _BookResultPageState extends State<BookResultPage>
                               ),
                             ),
 
-                            SizedBox(width: R.space(10)),
+                            SizedBox(width: R.adaptiveSpace(10)),
 
                             Expanded(
                               child: _pop(
@@ -2854,28 +2884,28 @@ class _BookResultPageState extends State<BookResultPage>
                           ],
                         ),
 
-                        SizedBox(height: R.space(15)),
+                        SizedBox(height: R.adaptiveSpace(15)),
 
                         Divider(color: ReadingPage.textDark.withOpacity(0.08)),
 
-                        SizedBox(height: R.space(8)),
+                        SizedBox(height: R.adaptiveSpace(8)),
 
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
                               Icons.menu_book_rounded,
-                              size: R.icon(17),
+                              size: R.adaptiveIcon(17),
                               color: ringColors[0],
                             ),
 
-                            SizedBox(width: R.space(7)),
+                            SizedBox(width: R.adaptiveSpace(7)),
 
                             Text(
                               '${widget.expectedWords} words in this story',
                               style: AppTypography.getStyle(
                                 useOpenDyslexic: widget.useOpenDyslexic,
-                                fontSize: R.text(12),
+                                fontSize: R.adaptiveText(12),
                                 fontWeight: FontWeight.w500,
                                 color: ReadingPage.textDark.withOpacity(0.58),
                               ),
@@ -2887,7 +2917,7 @@ class _BookResultPageState extends State<BookResultPage>
                   ),
                 ),
 
-                SizedBox(height: R.space(24)),
+                SizedBox(height: R.adaptiveSpace(24)),
 
                 // --------------------------------------------
                 // READ AGAIN
@@ -2897,7 +2927,7 @@ class _BookResultPageState extends State<BookResultPage>
                   end: 0.96,
                   child: SizedBox(
                     width: double.infinity,
-                    height: R.space(54),
+                    height: R.adaptiveSpace(54),
                     child: ElevatedButton.icon(
                       onPressed: () {
                         Navigator.of(context).pop('again');
@@ -2909,7 +2939,7 @@ class _BookResultPageState extends State<BookResultPage>
                         'Read Again',
                         style: AppTypography.getStyle(
                           useOpenDyslexic: widget.useOpenDyslexic,
-                          fontSize: R.text(15),
+                          fontSize: R.adaptiveText(15),
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
                         ),
@@ -2920,14 +2950,16 @@ class _BookResultPageState extends State<BookResultPage>
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(R.radius(18)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(18),
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
 
-                SizedBox(height: R.space(10)),
+                SizedBox(height: R.adaptiveSpace(10)),
 
                 // --------------------------------------------
                 // BACK TO LIBRARY
@@ -2937,7 +2969,7 @@ class _BookResultPageState extends State<BookResultPage>
                   end: 1.0,
                   child: SizedBox(
                     width: double.infinity,
-                    height: R.space(52),
+                    height: R.adaptiveSpace(52),
                     child: OutlinedButton.icon(
                       onPressed: () {
                         Navigator.of(context).pop('library');
@@ -2949,7 +2981,7 @@ class _BookResultPageState extends State<BookResultPage>
                         'Back to Library',
                         style: AppTypography.getStyle(
                           useOpenDyslexic: widget.useOpenDyslexic,
-                          fontSize: R.text(14),
+                          fontSize: R.adaptiveText(14),
                           fontWeight: FontWeight.w600,
                           color: ReadingPage.primaryGreen,
                         ),
@@ -2961,7 +2993,9 @@ class _BookResultPageState extends State<BookResultPage>
                           color: ReadingPage.primaryGreen.withOpacity(0.40),
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(R.radius(18)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(18),
+                          ),
                         ),
                       ),
                     ),
@@ -3057,31 +3091,31 @@ class _ResultStatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(10),
-        vertical: R.space(13),
+        horizontal: R.adaptiveSpace(10),
+        vertical: R.adaptiveSpace(13),
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(R.radius(16)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
       ),
 
       child: Column(
         children: [
-          Icon(icon, color: iconColor, size: R.icon(22)),
+          Icon(icon, color: iconColor, size: R.adaptiveIcon(22)),
 
-          SizedBox(height: R.space(6)),
+          SizedBox(height: R.adaptiveSpace(6)),
 
           Text(
             '$value',
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(18),
+              fontSize: R.adaptiveText(18),
               fontWeight: FontWeight.w700,
               color: ReadingPage.textDark,
             ),
           ),
 
-          SizedBox(height: R.space(2)),
+          SizedBox(height: R.adaptiveSpace(2)),
 
           Text(
             label,
@@ -3089,7 +3123,7 @@ class _ResultStatCard extends StatelessWidget {
             maxLines: 2,
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(9.5),
+              fontSize: R.adaptiveText(9.5),
               fontWeight: FontWeight.w500,
               color: ReadingPage.textDark.withOpacity(0.60),
             ),
@@ -3286,7 +3320,7 @@ class _StorySceneState extends State<_StoryScene> {
         // The picture keeps its real shape, so nothing is cropped.
         final double imageHeight = constraints.maxWidth * 848 / 1264;
         // Positive = text starts a little below the picture.
-        final double textGap = R.space(2);
+        final double textGap = R.adaptiveSpace(2);
 
         return Stack(
           clipBehavior: Clip.none,
@@ -3318,7 +3352,7 @@ class _StorySceneState extends State<_StoryScene> {
                   return Opacity(
                     opacity: v.clamp(0.0, 1.0),
                     child: Transform.translate(
-                      offset: Offset(0, (1 - v) * R.space(18)),
+                      offset: Offset(0, (1 - v) * R.adaptiveSpace(18)),
                       child: child,
                     ),
                   );
@@ -3326,7 +3360,7 @@ class _StorySceneState extends State<_StoryScene> {
                 child: Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(
-                    horizontal: R.pagePad + R.space(12),
+                    horizontal: R.pagePad + R.adaptiveSpace(12),
                   ),
                   child: Text(
                     widget.text,
@@ -3334,7 +3368,7 @@ class _StorySceneState extends State<_StoryScene> {
                     // Keep the story sentence in the regular font.
                     style: AppTypography.getStyle(
                       useOpenDyslexic: false,
-                      fontSize: R.text(22),
+                      fontSize: R.adaptiveText(22),
                       fontWeight: FontWeight.w500,
                       color: ReadingPage.textDark,
                       height: 1.6,
@@ -3418,7 +3452,7 @@ class _ReaderMessage extends StatelessWidget {
           textAlign: TextAlign.center,
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(14),
+            fontSize: R.adaptiveText(14),
             color: ReadingPage.textDark.withOpacity(0.65),
           ),
         ),

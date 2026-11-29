@@ -126,43 +126,43 @@ class _LoginScreenState extends State<LoginScreen> {
       labelText: hint,
       floatingLabelBehavior: FloatingLabelBehavior.auto,
       labelStyle: GoogleFonts.montserrat(
-        fontSize: R.text(11),
+        fontSize: R.adaptiveText(11),
         color: Colors.black38,
         fontWeight: FontWeight.w500,
       ),
-      prefixIcon: Icon(icon, color: primary, size: R.icon(17)),
+      prefixIcon: Icon(icon, color: primary, size: R.adaptiveIcon(17)),
       suffixIcon: suffixIcon,
       filled: true,
       fillColor: const Color(0xFFF8F8FC),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: BorderSide(color: Colors.black.withOpacity(0.035)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: const BorderSide(color: primary, width: 1.15),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: const BorderSide(color: Colors.red, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: const BorderSide(color: Colors.red, width: 1.4),
       ),
       errorText: errorText,
       errorStyle: GoogleFonts.montserrat(
         color: Colors.red,
-        fontSize: R.text(10),
+        fontSize: R.adaptiveText(10),
         fontWeight: FontWeight.w500,
       ),
       contentPadding: EdgeInsets.symmetric(
-        vertical: R.space(13),
-        horizontal: R.space(12),
+        vertical: R.adaptiveSpace(13),
+        horizontal: R.adaptiveSpace(12),
       ),
     );
   }
@@ -184,43 +184,43 @@ class _LoginScreenState extends State<LoginScreen> {
         curve: Curves.easeOut,
         decoration: BoxDecoration(
           color: highlighted ? primary : Colors.white,
-          borderRadius: BorderRadius.circular(R.radius(18)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
           border: Border.all(
             color: highlighted ? primary : primary.withOpacity(0.45),
           ),
         ),
         child: Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(R.radius(18)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
           child: InkWell(
-            borderRadius: BorderRadius.circular(R.radius(18)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
             onHighlightChanged: (pressed) => setState(() {
               _pressedRole = pressed ? role : null;
             }),
             onTap: onPressed,
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: R.space(15),
-                vertical: R.space(14),
+                horizontal: R.adaptiveSpace(15),
+                vertical: R.adaptiveSpace(14),
               ),
               child: Row(
                 children: [
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 170),
-                    padding: EdgeInsets.all(R.space(8)),
+                    padding: EdgeInsets.all(R.adaptiveSpace(8)),
                     decoration: BoxDecoration(
                       color: highlighted
                           ? Colors.white.withOpacity(0.17)
                           : primaryLight,
-                      borderRadius: BorderRadius.circular(R.radius(12)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
                     ),
                     child: Icon(
                       icon,
-                      size: R.icon(25),
+                      size: R.adaptiveIcon(25),
                       color: highlighted ? Colors.white : primary,
                     ),
                   ),
-                  SizedBox(width: R.space(12)),
+                  SizedBox(width: R.adaptiveSpace(12)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -228,16 +228,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         Text(
                           title,
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(12.5),
+                            fontSize: R.adaptiveText(12.5),
                             fontWeight: FontWeight.w700,
                             color: highlighted ? Colors.white : textDark,
                           ),
                         ),
-                        SizedBox(height: R.space(3)),
+                        SizedBox(height: R.adaptiveSpace(3)),
                         Text(
                           subtitle,
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(9.5),
+                            fontSize: R.adaptiveText(9.5),
                             color: highlighted
                                 ? Colors.white70
                                 : Colors.black54,
@@ -248,7 +248,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   Icon(
                     Icons.arrow_forward_ios_rounded,
-                    size: R.icon(14),
+                    size: R.adaptiveIcon(14),
                     color: highlighted ? Colors.white : primary,
                   ),
                 ],
@@ -274,13 +274,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       _activeForm = 'choice';
                       generalError = null;
                     }),
+              iconSize: 24 * R.adaptiveScale,
               icon: const Icon(Icons.arrow_back_rounded, color: primary),
             ),
             Expanded(
               child: Text(
                 'Parent Login',
                 style: GoogleFonts.montserrat(
-                  fontSize: R.text(18),
+                  fontSize: R.adaptiveText(18),
                   fontWeight: FontWeight.w700,
                   color: textDark,
                 ),
@@ -288,15 +289,15 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ],
         ),
-        SizedBox(height: R.space(5)),
+        SizedBox(height: R.adaptiveSpace(5)),
         Text(
           'Welcome back! Log in to continue.',
           style: GoogleFonts.montserrat(
-            fontSize: R.text(11),
+            fontSize: R.adaptiveText(11),
             color: Colors.black54,
           ),
         ),
-        SizedBox(height: R.space(23)),
+        SizedBox(height: R.adaptiveSpace(23)),
         TextField(
           controller: _emailController,
           onChanged: (_) {
@@ -309,14 +310,14 @@ class _LoginScreenState extends State<LoginScreen> {
           },
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.next,
-          style: GoogleFonts.montserrat(fontSize: R.text(11)),
+          style: GoogleFonts.montserrat(fontSize: R.adaptiveText(11)),
           decoration: _input(
             'Enter your email',
             Icons.email_outlined,
             errorText: emailError,
           ),
         ),
-        SizedBox(height: R.space(15)),
+        SizedBox(height: R.adaptiveSpace(15)),
         TextField(
           controller: _passwordController,
           onChanged: (_) {
@@ -329,7 +330,7 @@ class _LoginScreenState extends State<LoginScreen> {
           },
           obscureText: _obscurePassword,
           textInputAction: TextInputAction.done,
-          style: GoogleFonts.montserrat(fontSize: R.text(11)),
+          style: GoogleFonts.montserrat(fontSize: R.adaptiveText(11)),
           decoration: _input(
             'Enter your password',
             Icons.lock_outline_rounded,
@@ -342,7 +343,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ? Icons.visibility_off_rounded
                     : Icons.visibility_rounded,
                 color: Colors.black38,
-                size: R.icon(17),
+                size: R.adaptiveIcon(17),
               ),
             ),
           ),
@@ -360,26 +361,26 @@ class _LoginScreenState extends State<LoginScreen> {
               style: GoogleFonts.montserrat(
                 color: primary,
                 fontWeight: FontWeight.w700,
-                fontSize: R.text(10.5),
+                fontSize: R.adaptiveText(10.5),
               ),
             ),
           ),
         ),
         if (generalError != null)
           Padding(
-            padding: EdgeInsets.only(bottom: R.space(9)),
+            padding: EdgeInsets.only(bottom: R.adaptiveSpace(9)),
             child: Text(
               generalError!,
               style: GoogleFonts.montserrat(
                 color: Colors.red,
-                fontSize: R.text(10),
+                fontSize: R.adaptiveText(10),
               ),
             ),
           ),
-        SizedBox(height: R.space(7)),
+        SizedBox(height: R.adaptiveSpace(7)),
         SizedBox(
           width: double.infinity,
-          height: R.buttonH(47),
+          height: R.buttonH(47) * R.adaptiveScale,
           child: ElevatedButton(
             onPressed: _isLoading ? null : _login,
             style: ElevatedButton.styleFrom(
@@ -388,14 +389,14 @@ class _LoginScreenState extends State<LoginScreen> {
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(R.radius(18)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
               ),
             ),
             child: _isLoading
-                ? const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
+                ? SizedBox(
+                    width: 22 * R.adaptiveScale,
+                    height: 22 * R.adaptiveScale,
+                    child: const CircularProgressIndicator(
                       color: Colors.white,
                       strokeWidth: 2.4,
                     ),
@@ -404,7 +405,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     'Log In',
                     style: GoogleFonts.montserrat(
                       fontWeight: FontWeight.w700,
-                      fontSize: R.text(12),
+                      fontSize: R.adaptiveText(12),
                     ),
                   ),
           ),
@@ -425,13 +426,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 _activeForm = 'choice';
                 childCodeError = null;
               }),
+              iconSize: 24 * R.adaptiveScale,
               icon: const Icon(Icons.arrow_back_rounded, color: primary),
             ),
             Expanded(
               child: Text(
                 'Child Login',
                 style: GoogleFonts.montserrat(
-                  fontSize: R.text(18),
+                  fontSize: R.adaptiveText(18),
                   fontWeight: FontWeight.w700,
                   color: textDark,
                 ),
@@ -439,15 +441,15 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ],
         ),
-        SizedBox(height: R.space(5)),
+        SizedBox(height: R.adaptiveSpace(5)),
         Text(
           'Ask your parent for your Family Code.',
           style: GoogleFonts.montserrat(
-            fontSize: R.text(11),
+            fontSize: R.adaptiveText(11),
             color: Colors.black54,
           ),
         ),
-        SizedBox(height: R.space(23)),
+        SizedBox(height: R.adaptiveSpace(23)),
         TextField(
           controller: _familyCodeController,
           onChanged: (_) {
@@ -459,7 +461,7 @@ class _LoginScreenState extends State<LoginScreen> {
           textCapitalization: TextCapitalization.characters,
           textInputAction: TextInputAction.done,
           maxLength: 19,
-          style: GoogleFonts.montserrat(fontSize: R.text(11)),
+          style: GoogleFonts.montserrat(fontSize: R.adaptiveText(11)),
           decoration: _input(
             'Enter your Family Code',
             Icons.lock_outline_rounded,
@@ -467,10 +469,10 @@ class _LoginScreenState extends State<LoginScreen> {
           ).copyWith(counterText: ''),
           onSubmitted: (_) => _childContinue(),
         ),
-        SizedBox(height: R.space(22)),
+        SizedBox(height: R.adaptiveSpace(22)),
         SizedBox(
           width: double.infinity,
-          height: R.buttonH(47),
+          height: R.buttonH(47) * R.adaptiveScale,
           child: ElevatedButton(
             onPressed: _isLoading ? null : _childContinue,
             style: ElevatedButton.styleFrom(
@@ -478,14 +480,14 @@ class _LoginScreenState extends State<LoginScreen> {
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(R.radius(18)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
               ),
             ),
             child: _isLoading
-                ? const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
+                ? SizedBox(
+                    width: 22 * R.adaptiveScale,
+                    height: 22 * R.adaptiveScale,
+                    child: const CircularProgressIndicator(
                       color: Colors.white,
                       strokeWidth: 2.4,
                     ),
@@ -494,7 +496,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     'Continue',
                     style: GoogleFonts.montserrat(
                       fontWeight: FontWeight.w700,
-                      fontSize: R.text(12),
+                      fontSize: R.adaptiveText(12),
                     ),
                   ),
           ),
@@ -569,151 +571,164 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         child: SafeArea(
-          child: ListView(
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(
-              R.pagePad,
-              R.space(40),
-              R.pagePad,
-              R.space(25),
-            ),
-            children: [
-              Center(
-                child: Image.asset(
-                  'assets/Lexia.png',
-                  width: R.s(160),
-                  fit: BoxFit.contain,
-                ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: R.isTablet
+                    ? R.adaptiveMaxContentWidth
+                    : double.infinity,
               ),
-              SizedBox(height: R.space(37)),
-              Container(
-                padding: EdgeInsets.all(R.space(18)),
-                decoration: BoxDecoration(
-                  color: softCard.withOpacity(0.98),
-                  borderRadius: BorderRadius.circular(R.radius(28)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: primary.withOpacity(0.055),
-                      blurRadius: 25,
-                      offset: const Offset(0, 10),
+              child: ListView(
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.fromLTRB(
+                  R.adaptivePagePad,
+                  R.adaptiveSpace(40),
+                  R.adaptivePagePad,
+                  R.adaptiveSpace(25),
+                ),
+                children: [
+                  Center(
+                    child: Image.asset(
+                      'assets/Lexia.png',
+                      width: R.s(160) * R.adaptiveScale,
+                      fit: BoxFit.contain,
                     ),
-                  ],
-                ),
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 320),
-                  reverseDuration: const Duration(milliseconds: 320),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  layoutBuilder: (currentChild, previousChildren) {
-                    return Stack(
-                      alignment: Alignment.topCenter,
-                      children: <Widget>[
-                        ...previousChildren,
-                        if (currentChild != null) currentChild,
-                      ],
-                    );
-                  },
-                  transitionBuilder: (child, animation) {
-                    final isForm = child.key != const ValueKey('role-choice');
-                    // Both login forms enter from the right; options move left.
-                    final enteringFrom = isForm ? 1.0 : -1.0;
-                    return ClipRect(
-                      child: SlideTransition(
-                        position: Tween<Offset>(
-                          begin: Offset(enteringFrom, 0),
-                          end: Offset.zero,
-                        ).animate(animation),
-                        child: FadeTransition(opacity: animation, child: child),
-                      ),
-                    );
-                  },
-                  child: _activeForm == 'parent'
-                      ? KeyedSubtree(
-                          key: const ValueKey('parent-form'),
-                          child: _parentForm(),
-                        )
-                      : _activeForm == 'child'
-                      ? KeyedSubtree(
-                          key: const ValueKey('child-form'),
-                          child: _childForm(),
-                        )
-                      : Column(
-                          key: const ValueKey('role-choice'),
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(height: R.space(8)),
-                            Text(
-                              'Welcome to Lexia!',
-                              style: GoogleFonts.montserrat(
-                                fontSize: R.text(18),
-                                fontWeight: FontWeight.w700,
-                                color: textDark,
-                              ),
-                            ),
-                            SizedBox(height: R.space(8)),
-                            Text(
-                              'Choose how you would like to continue.',
-                              style: GoogleFonts.montserrat(
-                                fontSize: R.text(11),
-                                color: Colors.black54,
-                              ),
-                            ),
-                            SizedBox(height: R.space(25)),
-                            _roleButton(
-                              title: 'Log In as Parent',
-                              subtitle: 'Email and password',
-                              icon: Icons.family_restroom_rounded,
-                              role: 'parent',
-                              onPressed: () =>
-                                  setState(() => _activeForm = 'parent'),
-                            ),
-                            SizedBox(height: R.space(13)),
-                            _roleButton(
-                              title: 'Log In as Child',
-                              subtitle: 'Use your Family Code',
-                              icon: Icons.sentiment_satisfied_alt_rounded,
-                              role: 'child',
-                              onPressed: () =>
-                                  setState(() => _activeForm = 'child'),
-                            ),
-                            SizedBox(height: R.space(8)),
-                          ],
-                        ),
-                ),
-              ),
-              SizedBox(height: R.space(20)),
-              if (_activeForm != 'child')
-                Center(
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    children: [
-                      Text(
-                        'Don’t have an account? ',
-                        style: GoogleFonts.montserrat(
-                          fontSize: R.text(10.5),
-                          color: Colors.black54,
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const SignUpScreen(),
-                          ),
-                        ),
-                        child: Text(
-                          'Sign Up',
-                          style: GoogleFonts.montserrat(
-                            fontSize: R.text(10.5),
-                            fontWeight: FontWeight.w700,
-                            color: primary,
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
-                ),
-            ],
+                  SizedBox(height: R.adaptiveSpace(37)),
+                  Container(
+                    padding: EdgeInsets.all(R.adaptiveSpace(18)),
+                    decoration: BoxDecoration(
+                      color: softCard.withOpacity(0.98),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(28)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: primary.withOpacity(0.055),
+                          blurRadius: 25,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 320),
+                      reverseDuration: const Duration(milliseconds: 320),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      layoutBuilder: (currentChild, previousChildren) {
+                        return Stack(
+                          alignment: Alignment.topCenter,
+                          children: <Widget>[
+                            ...previousChildren,
+                            if (currentChild != null) currentChild,
+                          ],
+                        );
+                      },
+                      transitionBuilder: (child, animation) {
+                        final isForm =
+                            child.key != const ValueKey('role-choice');
+                        // Both login forms enter from the right; options move left.
+                        final enteringFrom = isForm ? 1.0 : -1.0;
+                        return ClipRect(
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: Offset(enteringFrom, 0),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: FadeTransition(
+                              opacity: animation,
+                              child: child,
+                            ),
+                          ),
+                        );
+                      },
+                      child: _activeForm == 'parent'
+                          ? KeyedSubtree(
+                              key: const ValueKey('parent-form'),
+                              child: _parentForm(),
+                            )
+                          : _activeForm == 'child'
+                          ? KeyedSubtree(
+                              key: const ValueKey('child-form'),
+                              child: _childForm(),
+                            )
+                          : Column(
+                              key: const ValueKey('role-choice'),
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(height: R.adaptiveSpace(8)),
+                                Text(
+                                  'Welcome to Lexia!',
+                                  style: GoogleFonts.montserrat(
+                                    fontSize: R.adaptiveText(18),
+                                    fontWeight: FontWeight.w700,
+                                    color: textDark,
+                                  ),
+                                ),
+                                SizedBox(height: R.adaptiveSpace(8)),
+                                Text(
+                                  'Choose how you would like to continue.',
+                                  style: GoogleFonts.montserrat(
+                                    fontSize: R.adaptiveText(11),
+                                    color: Colors.black54,
+                                  ),
+                                ),
+                                SizedBox(height: R.adaptiveSpace(25)),
+                                _roleButton(
+                                  title: 'Log In as Parent',
+                                  subtitle: 'Email and password',
+                                  icon: Icons.family_restroom_rounded,
+                                  role: 'parent',
+                                  onPressed: () =>
+                                      setState(() => _activeForm = 'parent'),
+                                ),
+                                SizedBox(height: R.adaptiveSpace(13)),
+                                _roleButton(
+                                  title: 'Log In as Child',
+                                  subtitle: 'Use your Family Code',
+                                  icon: Icons.sentiment_satisfied_alt_rounded,
+                                  role: 'child',
+                                  onPressed: () =>
+                                      setState(() => _activeForm = 'child'),
+                                ),
+                                SizedBox(height: R.adaptiveSpace(8)),
+                              ],
+                            ),
+                    ),
+                  ),
+                  SizedBox(height: R.adaptiveSpace(20)),
+                  if (_activeForm != 'child')
+                    Center(
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        children: [
+                          Text(
+                            'Don’t have an account? ',
+                            style: GoogleFonts.montserrat(
+                              fontSize: R.adaptiveText(10.5),
+                              color: Colors.black54,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SignUpScreen(),
+                              ),
+                            ),
+                            child: Text(
+                              'Sign Up',
+                              style: GoogleFonts.montserrat(
+                                fontSize: R.adaptiveText(10.5),
+                                fontWeight: FontWeight.w700,
+                                color: primary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

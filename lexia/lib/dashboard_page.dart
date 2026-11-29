@@ -154,13 +154,15 @@ class DashboardPage extends StatelessWidget {
                         childrenText: childrenText,
                       ),
 
-                      SizedBox(height: R.space(28)),
+                      SizedBox(height: R.adaptiveSpace(28)),
 
                       if (hasChild)
                         Column(
                           children: snapshot.data!.docs.map((doc) {
                             return Padding(
-                              padding: EdgeInsets.only(bottom: R.space(26)),
+                              padding: EdgeInsets.only(
+                                bottom: R.adaptiveSpace(26),
+                              ),
 
                               child: _ChildDashboardCard(doc: doc),
                             );
@@ -201,7 +203,7 @@ class _DashboardHeader extends StatelessWidget {
           'Hello $parentName',
 
           style: GoogleFonts.montserrat(
-            fontSize: R.text(21),
+            fontSize: R.adaptiveText(21),
 
             fontWeight: FontWeight.w500,
 
@@ -209,13 +211,13 @@ class _DashboardHeader extends StatelessWidget {
           ),
         ),
 
-        SizedBox(height: R.space(2)),
+        SizedBox(height: R.adaptiveSpace(2)),
 
         Text(
           childrenText,
 
           style: GoogleFonts.montserrat(
-            fontSize: R.text(12),
+            fontSize: R.adaptiveText(12),
 
             color: Colors.black45,
 
@@ -369,7 +371,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
     }
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(R.radius(12)),
+      borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
 
       child: Image.asset(src, width: size, height: size, fit: BoxFit.cover),
     );
@@ -378,15 +380,15 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
   Widget _trophyBadge(int count) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(9),
+        horizontal: R.adaptiveSpace(9),
 
-        vertical: R.space(6),
+        vertical: R.adaptiveSpace(6),
       ),
 
       decoration: BoxDecoration(
         color: Colors.white,
 
-        borderRadius: BorderRadius.circular(R.radius(14)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(14)),
 
         border: Border.all(color: Colors.amber.withOpacity(0.25), width: 1),
 
@@ -406,9 +408,9 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
 
         children: [
           Container(
-            width: R.icon(26),
+            width: R.adaptiveIcon(26),
 
-            height: R.icon(26),
+            height: R.adaptiveIcon(26),
 
             decoration: const BoxDecoration(
               color: Color(0xFFFFF8E1),
@@ -421,17 +423,17 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
 
               color: Colors.amber,
 
-              size: R.icon(16),
+              size: R.adaptiveIcon(16),
             ),
           ),
 
-          SizedBox(width: R.space(5)),
+          SizedBox(width: R.adaptiveSpace(5)),
 
           Text(
             '$count/6',
 
             style: GoogleFonts.montserrat(
-              fontSize: R.text(12),
+              fontSize: R.adaptiveText(12),
 
               fontWeight: FontWeight.w600,
 
@@ -503,7 +505,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
       decoration: BoxDecoration(
         color: Colors.white,
 
-        borderRadius: BorderRadius.circular(R.radius(22)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
 
         boxShadow: [
           BoxShadow(
@@ -519,13 +521,13 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
       child: Column(
         children: [
           Padding(
-            padding: EdgeInsets.all(R.space(14)),
+            padding: EdgeInsets.all(R.adaptiveSpace(14)),
 
             child: Row(
               children: [
-                _avatarWidget(avatarUrl, size: R.icon(44)),
+                _avatarWidget(avatarUrl, size: R.adaptiveIcon(44)),
 
-                SizedBox(width: R.space(11)),
+                SizedBox(width: R.adaptiveSpace(11)),
 
                 Expanded(
                   child: Column(
@@ -536,7 +538,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                         childName,
 
                         style: GoogleFonts.montserrat(
-                          fontSize: R.text(17),
+                          fontSize: R.adaptiveText(17),
 
                           fontWeight: FontWeight.w500,
 
@@ -544,26 +546,28 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                         ),
                       ),
 
-                      SizedBox(height: R.space(4)),
+                      SizedBox(height: R.adaptiveSpace(4)),
 
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: R.space(8),
+                          horizontal: R.adaptiveSpace(8),
 
-                          vertical: R.space(3),
+                          vertical: R.adaptiveSpace(3),
                         ),
 
                         decoration: BoxDecoration(
                           color: const Color(0xFFE8E4F8),
 
-                          borderRadius: BorderRadius.circular(R.radius(8)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(8),
+                          ),
                         ),
 
                         child: Text(
                           'Current Level $currentUnlockedLevel/6',
 
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(10),
+                            fontSize: R.adaptiveText(10),
 
                             fontWeight: FontWeight.w500,
 
@@ -581,7 +585,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
           ),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: R.space(14)),
+            padding: EdgeInsets.symmetric(horizontal: R.adaptiveSpace(14)),
 
             child: Column(
               children: [
@@ -594,7 +598,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                         style: GoogleFonts.montserrat(
                           fontWeight: FontWeight.w500,
 
-                          fontSize: R.text(13),
+                          fontSize: R.adaptiveText(13),
 
                           color: const Color(0xFF2D3142),
                         ),
@@ -607,16 +611,19 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                       padding: EdgeInsets.zero,
 
                       constraints: BoxConstraints(
-                        minWidth: R.icon(30),
+                        minWidth: R.adaptiveIcon(30),
 
-                        minHeight: R.icon(30),
+                        minHeight: R.adaptiveIcon(30),
                       ),
 
                       onPressed: () => setState(() {
                         if (displayedLevel > 1) displayedLevel--;
                       }),
 
-                      icon: Icon(Icons.chevron_left_rounded, size: R.icon(20)),
+                      icon: Icon(
+                        Icons.chevron_left_rounded,
+                        size: R.adaptiveIcon(20),
+                      ),
                     ),
 
                     Text(
@@ -625,7 +632,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                       style: GoogleFonts.montserrat(
                         fontWeight: FontWeight.w500,
 
-                        fontSize: R.text(13),
+                        fontSize: R.adaptiveText(13),
 
                         color: const Color(0xFF6A5ACD),
                       ),
@@ -637,27 +644,30 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                       padding: EdgeInsets.zero,
 
                       constraints: BoxConstraints(
-                        minWidth: R.icon(30),
+                        minWidth: R.adaptiveIcon(30),
 
-                        minHeight: R.icon(30),
+                        minHeight: R.adaptiveIcon(30),
                       ),
 
                       onPressed: () => setState(() {
                         if (displayedLevel < 6) displayedLevel++;
                       }),
 
-                      icon: Icon(Icons.chevron_right_rounded, size: R.icon(20)),
+                      icon: Icon(
+                        Icons.chevron_right_rounded,
+                        size: R.adaptiveIcon(20),
+                      ),
                     ),
                   ],
                 ),
 
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(R.radius(12)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
 
                   child: LinearProgressIndicator(
                     value: levelProgress,
 
-                    minHeight: R.space(8),
+                    minHeight: R.adaptiveSpace(8),
 
                     backgroundColor: const Color(0xFFF3F4F8),
 
@@ -669,7 +679,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
           ),
 
           Padding(
-            padding: EdgeInsets.all(R.space(14)),
+            padding: EdgeInsets.all(R.adaptiveSpace(14)),
 
             child: Column(
               children: [
@@ -697,7 +707,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                   isCompleted: letterCompleted && !levelLocked,
                 ),
 
-                SizedBox(height: R.space(9)),
+                SizedBox(height: R.adaptiveSpace(9)),
 
                 _GameCard(
                   title: 'Word Matching',
@@ -723,7 +733,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
                   isCompleted: wordMatchingCompleted && !levelLocked,
                 ),
 
-                SizedBox(height: R.space(9)),
+                SizedBox(height: R.adaptiveSpace(9)),
 
                 _GameCard(
                   title: 'Listen and Spell',
@@ -754,7 +764,7 @@ class _ChildDashboardCardState extends State<_ChildDashboardCard> {
 
           _ReadingProgressSection(readingProgress: readingProgress),
 
-          SizedBox(height: R.space(18)),
+          SizedBox(height: R.adaptiveSpace(18)),
         ],
       ),
     );
@@ -802,15 +812,15 @@ class _GameCard extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(10),
+        horizontal: R.adaptiveSpace(10),
 
-        vertical: R.space(8),
+        vertical: R.adaptiveSpace(8),
       ),
 
       decoration: BoxDecoration(
         color: Colors.white,
 
-        borderRadius: BorderRadius.circular(R.radius(12)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
 
         border: Border.all(
           color: isCompleted
@@ -822,22 +832,25 @@ class _GameCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: R.icon(31),
+            width: R.adaptiveIcon(31),
 
-            height: R.icon(31),
+            height: R.adaptiveIcon(31),
 
             decoration: BoxDecoration(
               color: color.withOpacity(0.1),
 
-              borderRadius: BorderRadius.circular(R.radius(8)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(8)),
             ),
 
             child: Center(
-              child: Text(emoji, style: TextStyle(fontSize: R.text(14))),
+              child: Text(
+                emoji,
+                style: TextStyle(fontSize: R.adaptiveText(14)),
+              ),
             ),
           ),
 
-          SizedBox(width: R.space(10)),
+          SizedBox(width: R.adaptiveSpace(10)),
 
           Expanded(
             child: Column(
@@ -854,19 +867,19 @@ class _GameCard extends StatelessWidget {
                   style: GoogleFonts.montserrat(
                     fontWeight: FontWeight.w500,
 
-                    fontSize: R.text(12),
+                    fontSize: R.adaptiveText(12),
 
                     color: const Color(0xFF2D3142),
                   ),
                 ),
 
-                SizedBox(height: R.space(1)),
+                SizedBox(height: R.adaptiveSpace(1)),
 
                 Text(
                   status,
 
                   style: GoogleFonts.montserrat(
-                    fontSize: R.text(10),
+                    fontSize: R.adaptiveText(10),
 
                     color: statusColor,
 
@@ -878,7 +891,11 @@ class _GameCard extends StatelessWidget {
           ),
 
           if (isLocked)
-            Icon(Icons.lock_rounded, size: R.icon(16), color: Colors.black26)
+            Icon(
+              Icons.lock_rounded,
+              size: R.adaptiveIcon(16),
+              color: Colors.black26,
+            )
           else if (isCompleted)
             Row(
               children: [
@@ -886,7 +903,7 @@ class _GameCard extends StatelessWidget {
                   score,
 
                   style: GoogleFonts.montserrat(
-                    fontSize: R.text(11),
+                    fontSize: R.adaptiveText(11),
 
                     fontWeight: FontWeight.w600,
 
@@ -894,12 +911,12 @@ class _GameCard extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(width: R.space(5)),
+                SizedBox(width: R.adaptiveSpace(5)),
 
                 Icon(
                   Icons.check_circle_rounded,
 
-                  size: R.icon(16),
+                  size: R.adaptiveIcon(16),
 
                   color: const Color(0xFF59A685),
                 ),
@@ -910,7 +927,7 @@ class _GameCard extends StatelessWidget {
               score,
 
               style: GoogleFonts.montserrat(
-                fontSize: R.text(11),
+                fontSize: R.adaptiveText(11),
 
                 fontWeight: FontWeight.w500,
 
@@ -1041,16 +1058,16 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
 
         return Container(
           margin: EdgeInsets.fromLTRB(
-            R.space(14),
+            R.adaptiveSpace(14),
 
-            R.space(2),
+            R.adaptiveSpace(2),
 
-            R.space(14),
+            R.adaptiveSpace(14),
 
-            R.space(2),
+            R.adaptiveSpace(2),
           ),
 
-          padding: EdgeInsets.all(R.space(14)),
+          padding: EdgeInsets.all(R.adaptiveSpace(14)),
 
           decoration: BoxDecoration(
             gradient: const LinearGradient(
@@ -1061,7 +1078,7 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
               colors: [Color(0xFFF8FBF9), Color(0xFFFFFDFB)],
             ),
 
-            borderRadius: BorderRadius.circular(R.radius(20)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(20)),
 
             border: Border.all(
               color: const Color(0xFF59A685).withOpacity(0.14),
@@ -1075,14 +1092,14 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
               Row(
                 children: [
                   Container(
-                    width: R.icon(36),
+                    width: R.adaptiveIcon(36),
 
-                    height: R.icon(36),
+                    height: R.adaptiveIcon(36),
 
                     decoration: BoxDecoration(
                       color: const Color(0xFF59A685).withOpacity(0.10),
 
-                      borderRadius: BorderRadius.circular(R.radius(10)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(10)),
                     ),
 
                     child: Icon(
@@ -1090,11 +1107,11 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
 
                       color: const Color(0xFF59A685),
 
-                      size: R.icon(20),
+                      size: R.adaptiveIcon(20),
                     ),
                   ),
 
-                  SizedBox(width: R.space(10)),
+                  SizedBox(width: R.adaptiveSpace(10)),
 
                   Expanded(
                     child: Column(
@@ -1105,7 +1122,7 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
                           'Reading Progress',
 
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(14),
+                            fontSize: R.adaptiveText(14),
 
                             fontWeight: FontWeight.w600,
 
@@ -1113,13 +1130,13 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
                           ),
                         ),
 
-                        SizedBox(height: R.space(2)),
+                        SizedBox(height: R.adaptiveSpace(2)),
 
                         Text(
                           '$completedStories of 6 stories completed • $unlockedStories unlocked',
 
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(9.5),
+                            fontSize: R.adaptiveText(9.5),
 
                             fontWeight: FontWeight.w400,
 
@@ -1132,22 +1149,22 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
 
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: R.space(9),
+                      horizontal: R.adaptiveSpace(9),
 
-                      vertical: R.space(5),
+                      vertical: R.adaptiveSpace(5),
                     ),
 
                     decoration: BoxDecoration(
                       color: const Color(0xFF59A685).withOpacity(0.10),
 
-                      borderRadius: BorderRadius.circular(R.radius(12)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
                     ),
 
                     child: Text(
                       '$completedStories/6',
 
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(10.5),
+                        fontSize: R.adaptiveText(10.5),
 
                         fontWeight: FontWeight.w700,
 
@@ -1158,15 +1175,15 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
                 ],
               ),
 
-              SizedBox(height: R.space(12)),
+              SizedBox(height: R.adaptiveSpace(12)),
 
               ClipRRect(
-                borderRadius: BorderRadius.circular(R.radius(10)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(10)),
 
                 child: LinearProgressIndicator(
                   value: completedStories / 6.0,
 
-                  minHeight: R.space(7),
+                  minHeight: R.adaptiveSpace(7),
 
                   backgroundColor: const Color(0xFFEDF1EF),
 
@@ -1174,10 +1191,10 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
                 ),
               ),
 
-              SizedBox(height: R.space(14)),
+              SizedBox(height: R.adaptiveSpace(14)),
 
               SizedBox(
-                height: R.space(175),
+                height: R.adaptiveSpace(175),
 
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
@@ -1186,7 +1203,8 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
 
                   itemCount: 6,
 
-                  separatorBuilder: (_, __) => SizedBox(width: R.space(10)),
+                  separatorBuilder: (_, __) =>
+                      SizedBox(width: R.adaptiveSpace(10)),
 
                   itemBuilder: (context, index) {
                     final int level = index + 1;
@@ -1227,7 +1245,7 @@ class _ReadingProgressSectionState extends State<_ReadingProgressSection> {
                 ),
               ),
 
-              SizedBox(height: R.space(14)),
+              SizedBox(height: R.adaptiveSpace(14)),
 
               _ReadingStoryDetails(
                 level: selectedLevel,
@@ -1333,14 +1351,14 @@ class _ReadingBookProgressCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
 
-        width: R.icon(116),
+        width: R.adaptiveIcon(116),
 
-        padding: EdgeInsets.all(R.space(7)),
+        padding: EdgeInsets.all(R.adaptiveSpace(7)),
 
         decoration: BoxDecoration(
           color: Colors.white,
 
-          borderRadius: BorderRadius.circular(R.radius(16)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
 
           border: Border.all(
             color: isSelected
@@ -1371,7 +1389,7 @@ class _ReadingBookProgressCard extends StatelessWidget {
 
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(R.radius(11)),
+                    borderRadius: BorderRadius.circular(R.adaptiveRadius(11)),
 
                     child: coverPath.isEmpty
                         ? Container(
@@ -1382,7 +1400,7 @@ class _ReadingBookProgressCard extends StatelessWidget {
 
                               color: const Color(0xFF59A685).withOpacity(0.45),
 
-                              size: R.icon(28),
+                              size: R.adaptiveIcon(28),
                             ),
                           )
                         : _ReadingStorageCover(storagePath: coverPath),
@@ -1390,7 +1408,7 @@ class _ReadingBookProgressCard extends StatelessWidget {
 
                   if (isLocked)
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(R.radius(11)),
+                      borderRadius: BorderRadius.circular(R.adaptiveRadius(11)),
 
                       child: Container(color: Colors.white.withOpacity(0.58)),
                     ),
@@ -1398,9 +1416,9 @@ class _ReadingBookProgressCard extends StatelessWidget {
                   if (isLocked)
                     Center(
                       child: Container(
-                        width: R.icon(34),
+                        width: R.adaptiveIcon(34),
 
-                        height: R.icon(34),
+                        height: R.adaptiveIcon(34),
 
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.92),
@@ -1421,22 +1439,22 @@ class _ReadingBookProgressCard extends StatelessWidget {
 
                           color: const Color(0xFF2D3142).withOpacity(0.55),
 
-                          size: R.icon(17),
+                          size: R.adaptiveIcon(17),
                         ),
                       ),
                     ),
 
                   if (!isLocked && completed)
                     Positioned(
-                      top: R.space(5),
+                      top: R.adaptiveSpace(5),
 
-                      right: R.space(5),
+                      right: R.adaptiveSpace(5),
 
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: R.space(6),
+                          horizontal: R.adaptiveSpace(6),
 
-                          vertical: R.space(3),
+                          vertical: R.adaptiveSpace(3),
                         ),
 
                         decoration: BoxDecoration(
@@ -1444,14 +1462,16 @@ class _ReadingBookProgressCard extends StatelessWidget {
                               ? const Color(0xFF59A685)
                               : const Color(0xFFE3A13B),
 
-                          borderRadius: BorderRadius.circular(R.radius(10)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(10),
+                          ),
                         ),
 
                         child: Text(
                           '${bestScore.round()}%',
 
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(8.5),
+                            fontSize: R.adaptiveText(8.5),
 
                             fontWeight: FontWeight.w700,
 
@@ -1463,28 +1483,30 @@ class _ReadingBookProgressCard extends StatelessWidget {
 
                   if (!isLocked && !completed && started)
                     Positioned(
-                      top: R.space(5),
+                      top: R.adaptiveSpace(5),
 
-                      right: R.space(5),
+                      right: R.adaptiveSpace(5),
 
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: R.space(6),
+                          horizontal: R.adaptiveSpace(6),
 
-                          vertical: R.space(3),
+                          vertical: R.adaptiveSpace(3),
                         ),
 
                         decoration: BoxDecoration(
                           color: const Color(0xFF6A5ACD),
 
-                          borderRadius: BorderRadius.circular(R.radius(10)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(10),
+                          ),
                         ),
 
                         child: Text(
                           '$pagesDone/$totalPages',
 
                           style: GoogleFonts.montserrat(
-                            fontSize: R.text(8.5),
+                            fontSize: R.adaptiveText(8.5),
 
                             fontWeight: FontWeight.w700,
 
@@ -1497,7 +1519,7 @@ class _ReadingBookProgressCard extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: R.space(7)),
+            SizedBox(height: R.adaptiveSpace(7)),
 
             Text(
               title,
@@ -1509,7 +1531,7 @@ class _ReadingBookProgressCard extends StatelessWidget {
               textAlign: TextAlign.center,
 
               style: GoogleFonts.montserrat(
-                fontSize: R.text(9.5),
+                fontSize: R.adaptiveText(9.5),
 
                 fontWeight: FontWeight.w600,
 
@@ -1517,7 +1539,7 @@ class _ReadingBookProgressCard extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: R.space(2)),
+            SizedBox(height: R.adaptiveSpace(2)),
 
             Text(
               status,
@@ -1527,7 +1549,7 @@ class _ReadingBookProgressCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
 
               style: GoogleFonts.montserrat(
-                fontSize: R.text(8.5),
+                fontSize: R.adaptiveText(8.5),
 
                 fontWeight: FontWeight.w500,
 
@@ -1639,20 +1661,20 @@ class _ReadingStoryDetails extends StatelessWidget {
       return Container(
         width: double.infinity,
 
-        padding: EdgeInsets.all(R.space(13)),
+        padding: EdgeInsets.all(R.adaptiveSpace(13)),
 
         decoration: BoxDecoration(
           color: const Color(0xFFF5F5F7),
 
-          borderRadius: BorderRadius.circular(R.radius(16)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
         ),
 
         child: Row(
           children: [
             Container(
-              width: R.icon(38),
+              width: R.adaptiveIcon(38),
 
-              height: R.icon(38),
+              height: R.adaptiveIcon(38),
 
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -1665,11 +1687,11 @@ class _ReadingStoryDetails extends StatelessWidget {
 
                 color: Colors.black38,
 
-                size: R.icon(19),
+                size: R.adaptiveIcon(19),
               ),
             ),
 
-            SizedBox(width: R.space(10)),
+            SizedBox(width: R.adaptiveSpace(10)),
 
             Expanded(
               child: Column(
@@ -1680,7 +1702,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                     'Story $level is locked',
 
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(11.5),
+                      fontSize: R.adaptiveText(11.5),
 
                       fontWeight: FontWeight.w600,
 
@@ -1688,13 +1710,13 @@ class _ReadingStoryDetails extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: R.space(3)),
+                  SizedBox(height: R.adaptiveSpace(3)),
 
                   Text(
                     'A best score of 50% or more on Story ${level - 1} unlocks it.$previousText',
 
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(9.5),
+                      fontSize: R.adaptiveText(9.5),
 
                       fontWeight: FontWeight.w400,
 
@@ -1715,20 +1737,20 @@ class _ReadingStoryDetails extends StatelessWidget {
       return Container(
         width: double.infinity,
 
-        padding: EdgeInsets.all(R.space(13)),
+        padding: EdgeInsets.all(R.adaptiveSpace(13)),
 
         decoration: BoxDecoration(
           color: const Color(0xFFF2F8F5),
 
-          borderRadius: BorderRadius.circular(R.radius(16)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
         ),
 
         child: Row(
           children: [
             Container(
-              width: R.icon(38),
+              width: R.adaptiveIcon(38),
 
-              height: R.icon(38),
+              height: R.adaptiveIcon(38),
 
               decoration: BoxDecoration(
                 color: const Color(0xFF59A685).withOpacity(0.12),
@@ -1741,11 +1763,11 @@ class _ReadingStoryDetails extends StatelessWidget {
 
                 color: const Color(0xFF59A685),
 
-                size: R.icon(20),
+                size: R.adaptiveIcon(20),
               ),
             ),
 
-            SizedBox(width: R.space(10)),
+            SizedBox(width: R.adaptiveSpace(10)),
 
             Expanded(
               child: Column(
@@ -1756,7 +1778,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                     'Ready to read',
 
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(11.5),
+                      fontSize: R.adaptiveText(11.5),
 
                       fontWeight: FontWeight.w600,
 
@@ -1764,13 +1786,13 @@ class _ReadingStoryDetails extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: R.space(3)),
+                  SizedBox(height: R.adaptiveSpace(3)),
 
                   Text(
                     'This story is unlocked, but no reading result has been saved yet.',
 
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(9.5),
+                      fontSize: R.adaptiveText(9.5),
 
                       fontWeight: FontWeight.w400,
 
@@ -1791,12 +1813,12 @@ class _ReadingStoryDetails extends StatelessWidget {
       return Container(
         width: double.infinity,
 
-        padding: EdgeInsets.all(R.space(13)),
+        padding: EdgeInsets.all(R.adaptiveSpace(13)),
 
         decoration: BoxDecoration(
           color: const Color(0xFFF5F3FC),
 
-          borderRadius: BorderRadius.circular(R.radius(16)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
         ),
 
         child: Column(
@@ -1808,18 +1830,18 @@ class _ReadingStoryDetails extends StatelessWidget {
                 Icon(
                   Icons.hourglass_bottom_rounded,
 
-                  size: R.icon(17),
+                  size: R.adaptiveIcon(17),
 
                   color: const Color(0xFF6A5ACD),
                 ),
 
-                SizedBox(width: R.space(6)),
+                SizedBox(width: R.adaptiveSpace(6)),
 
                 Text(
                   'Reading in progress',
 
                   style: GoogleFonts.montserrat(
-                    fontSize: R.text(11.5),
+                    fontSize: R.adaptiveText(11.5),
 
                     fontWeight: FontWeight.w600,
 
@@ -1833,7 +1855,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                   '$pagesDone/$totalPages pages',
 
                   style: GoogleFonts.montserrat(
-                    fontSize: R.text(10),
+                    fontSize: R.adaptiveText(10),
 
                     fontWeight: FontWeight.w600,
 
@@ -1843,15 +1865,15 @@ class _ReadingStoryDetails extends StatelessWidget {
               ],
             ),
 
-            SizedBox(height: R.space(9)),
+            SizedBox(height: R.adaptiveSpace(9)),
 
             ClipRRect(
-              borderRadius: BorderRadius.circular(R.radius(8)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(8)),
 
               child: LinearProgressIndicator(
                 value: pagesDone / totalPages,
 
-                minHeight: R.space(6),
+                minHeight: R.adaptiveSpace(6),
 
                 backgroundColor: const Color(0xFFE8E4F8),
 
@@ -1859,7 +1881,7 @@ class _ReadingStoryDetails extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: R.space(10)),
+            SizedBox(height: R.adaptiveSpace(10)),
 
             _ReadingPageScoreRow(pageResults: pages, totalPages: totalPages),
           ],
@@ -1878,12 +1900,12 @@ class _ReadingStoryDetails extends StatelessWidget {
     return Container(
       width: double.infinity,
 
-      padding: EdgeInsets.all(R.space(13)),
+      padding: EdgeInsets.all(R.adaptiveSpace(13)),
 
       decoration: BoxDecoration(
         color: Colors.white,
 
-        borderRadius: BorderRadius.circular(R.radius(16)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
 
         border: Border.all(color: const Color(0xFF59A685).withOpacity(0.16)),
       ),
@@ -1896,7 +1918,7 @@ class _ReadingStoryDetails extends StatelessWidget {
             children: [
               _ReadingScoreRing(score: bestScore),
 
-              SizedBox(width: R.space(12)),
+              SizedBox(width: R.adaptiveSpace(12)),
 
               Expanded(
                 child: Column(
@@ -1907,7 +1929,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                       bestScore >= 50 ? 'Story passed' : 'Keep practicing',
 
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(12),
+                        fontSize: R.adaptiveText(12),
 
                         fontWeight: FontWeight.w600,
 
@@ -1915,7 +1937,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                       ),
                     ),
 
-                    SizedBox(height: R.space(3)),
+                    SizedBox(height: R.adaptiveSpace(3)),
 
                     Text(
                       bestScore >= 50
@@ -1925,7 +1947,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                           : 'A best score of 50% is needed to unlock the next story.',
 
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(9.5),
+                        fontSize: R.adaptiveText(9.5),
 
                         color: Colors.black45,
 
@@ -1934,7 +1956,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                     ),
 
                     if (completedCount > 0) ...[
-                      SizedBox(height: R.space(5)),
+                      SizedBox(height: R.adaptiveSpace(5)),
 
                       Text(
                         completedCount == 1
@@ -1942,7 +1964,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                             : 'Completed $completedCount times',
 
                         style: GoogleFonts.montserrat(
-                          fontSize: R.text(9),
+                          fontSize: R.adaptiveText(9),
 
                           fontWeight: FontWeight.w500,
 
@@ -1956,7 +1978,7 @@ class _ReadingStoryDetails extends StatelessWidget {
             ],
           ),
 
-          SizedBox(height: R.space(12)),
+          SizedBox(height: R.adaptiveSpace(12)),
 
           Row(
             children: [
@@ -1974,7 +1996,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(width: R.space(7)),
+              SizedBox(width: R.adaptiveSpace(7)),
 
               Expanded(
                 child: _ReadingMetric(
@@ -1990,7 +2012,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(width: R.space(7)),
+              SizedBox(width: R.adaptiveSpace(7)),
 
               Expanded(
                 child: _ReadingMetric(
@@ -2006,7 +2028,7 @@ class _ReadingStoryDetails extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(width: R.space(7)),
+              SizedBox(width: R.adaptiveSpace(7)),
 
               Expanded(
                 child: _ReadingMetric(
@@ -2024,7 +2046,7 @@ class _ReadingStoryDetails extends StatelessWidget {
             ],
           ),
 
-          SizedBox(height: R.space(11)),
+          SizedBox(height: R.adaptiveSpace(11)),
 
           _ReadingPageScoreRow(
             pageResults: Map<String, dynamic>.from(
@@ -2049,23 +2071,23 @@ class _ReadingScoreRing extends StatelessWidget {
     final double safeScore = score.clamp(0.0, 100.0);
 
     return SizedBox(
-      width: R.icon(66),
+      width: R.adaptiveIcon(66),
 
-      height: R.icon(66),
+      height: R.adaptiveIcon(66),
 
       child: Stack(
         alignment: Alignment.center,
 
         children: [
           SizedBox(
-            width: R.icon(62),
+            width: R.adaptiveIcon(62),
 
-            height: R.icon(62),
+            height: R.adaptiveIcon(62),
 
             child: CircularProgressIndicator(
               value: safeScore / 100.0,
 
-              strokeWidth: R.space(6),
+              strokeWidth: R.adaptiveSpace(6),
 
               backgroundColor: const Color(0xFF59A685).withOpacity(0.12),
 
@@ -2083,7 +2105,7 @@ class _ReadingScoreRing extends StatelessWidget {
             '${safeScore.round()}%',
 
             style: GoogleFonts.montserrat(
-              fontSize: R.text(11),
+              fontSize: R.adaptiveText(11),
 
               fontWeight: FontWeight.w700,
 
@@ -2125,28 +2147,28 @@ class _ReadingMetric extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: R.space(5),
+        horizontal: R.adaptiveSpace(5),
 
-        vertical: R.space(8),
+        vertical: R.adaptiveSpace(8),
       ),
 
       decoration: BoxDecoration(
         color: background,
 
-        borderRadius: BorderRadius.circular(R.radius(11)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(11)),
       ),
 
       child: Column(
         children: [
-          Icon(icon, size: R.icon(15), color: color),
+          Icon(icon, size: R.adaptiveIcon(15), color: color),
 
-          SizedBox(height: R.space(3)),
+          SizedBox(height: R.adaptiveSpace(3)),
 
           Text(
             '$value',
 
             style: GoogleFonts.montserrat(
-              fontSize: R.text(11),
+              fontSize: R.adaptiveText(11),
 
               fontWeight: FontWeight.w700,
 
@@ -2154,7 +2176,7 @@ class _ReadingMetric extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: R.space(1)),
+          SizedBox(height: R.adaptiveSpace(1)),
 
           Text(
             label,
@@ -2164,7 +2186,7 @@ class _ReadingMetric extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
 
             style: GoogleFonts.montserrat(
-              fontSize: R.text(7.5),
+              fontSize: R.adaptiveText(7.5),
 
               fontWeight: FontWeight.w500,
 
@@ -2213,13 +2235,13 @@ class _ReadingPageScoreRow extends StatelessWidget {
         return Expanded(
           child: Container(
             margin: EdgeInsets.only(
-              right: index == totalPages - 1 ? 0 : R.space(6),
+              right: index == totalPages - 1 ? 0 : R.adaptiveSpace(6),
             ),
 
             padding: EdgeInsets.symmetric(
-              horizontal: R.space(6),
+              horizontal: R.adaptiveSpace(6),
 
-              vertical: R.space(6),
+              vertical: R.adaptiveSpace(6),
             ),
 
             decoration: BoxDecoration(
@@ -2227,7 +2249,7 @@ class _ReadingPageScoreRow extends StatelessWidget {
                   ? const Color(0xFFF5F5F7)
                   : const Color(0xFFF2F8F5),
 
-              borderRadius: BorderRadius.circular(R.radius(9)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(9)),
             ),
 
             child: Column(
@@ -2236,7 +2258,7 @@ class _ReadingPageScoreRow extends StatelessWidget {
                   'Page $page',
 
                   style: GoogleFonts.montserrat(
-                    fontSize: R.text(7.5),
+                    fontSize: R.adaptiveText(7.5),
 
                     fontWeight: FontWeight.w500,
 
@@ -2244,13 +2266,13 @@ class _ReadingPageScoreRow extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(height: R.space(2)),
+                SizedBox(height: R.adaptiveSpace(2)),
 
                 Text(
                   score == null ? '—' : '${score.round()}%',
 
                   style: GoogleFonts.montserrat(
-                    fontSize: R.text(9.5),
+                    fontSize: R.adaptiveText(9.5),
 
                     fontWeight: FontWeight.w700,
 
@@ -2285,9 +2307,9 @@ class _ReadingStorageCover extends StatelessWidget {
 
             child: Center(
               child: SizedBox(
-                width: R.icon(16),
+                width: R.adaptiveIcon(16),
 
-                height: R.icon(16),
+                height: R.adaptiveIcon(16),
 
                 child: const CircularProgressIndicator(
                   strokeWidth: 2,
@@ -2308,7 +2330,7 @@ class _ReadingStorageCover extends StatelessWidget {
 
               color: const Color(0xFF59A685).withOpacity(0.45),
 
-              size: R.icon(26),
+              size: R.adaptiveIcon(26),
             ),
           );
         }
@@ -2330,7 +2352,7 @@ class _ReadingStorageCover extends StatelessWidget {
 
               color: const Color(0xFF59A685).withOpacity(0.45),
 
-              size: R.icon(26),
+              size: R.adaptiveIcon(26),
             ),
           ),
         );
@@ -2347,12 +2369,12 @@ class _EmptyStateCard extends StatelessWidget {
     return Container(
       width: double.infinity,
 
-      padding: EdgeInsets.all(R.space(22)),
+      padding: EdgeInsets.all(R.adaptiveSpace(22)),
 
       decoration: BoxDecoration(
         color: Colors.white,
 
-        borderRadius: BorderRadius.circular(R.radius(22)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
       ),
 
       child: Column(
@@ -2360,18 +2382,18 @@ class _EmptyStateCard extends StatelessWidget {
           Icon(
             Icons.sentiment_satisfied_alt_rounded,
 
-            size: R.icon(44),
+            size: R.adaptiveIcon(44),
 
             color: const Color(0xFF6A5ACD),
           ),
 
-          SizedBox(height: R.space(12)),
+          SizedBox(height: R.adaptiveSpace(12)),
 
           Text(
             'Add a child profile',
 
             style: GoogleFonts.montserrat(
-              fontSize: R.text(17),
+              fontSize: R.adaptiveText(17),
 
               fontWeight: FontWeight.w500,
 
@@ -2379,12 +2401,12 @@ class _EmptyStateCard extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: R.space(15)),
+          SizedBox(height: R.adaptiveSpace(15)),
 
           SizedBox(
             width: double.infinity,
 
-            height: R.buttonH(50),
+            height: (R.buttonH(50) * R.adaptiveScale),
 
             child: ElevatedButton(
               onPressed: () {
@@ -2401,7 +2423,7 @@ class _EmptyStateCard extends StatelessWidget {
                 foregroundColor: Colors.white,
 
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(R.radius(16)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
                 ),
               ),
 
@@ -2409,7 +2431,7 @@ class _EmptyStateCard extends StatelessWidget {
                 'Add Child',
 
                 style: GoogleFonts.montserrat(
-                  fontSize: R.text(14),
+                  fontSize: R.adaptiveText(14),
 
                   fontWeight: FontWeight.w600,
                 ),

@@ -47,7 +47,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     R.init(context);
     final sw = R.sw;
     final sh = R.sh;
-    final hPad = R.pagePadWide;
+    final hPad = R.isTablet ? R.adaptivePagePad : R.pagePadWide;
     final bool isLastPage = _currentPage == _onboardingData.length - 1;
 
     return Scaffold(
@@ -61,7 +61,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           ),
         ),
         child: SafeArea(
-          child: R.pageWrap(
+          child: R.adaptivePageWrap(
             child: Column(
               children: [
                 Expanded(
@@ -72,50 +72,72 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: EdgeInsets.symmetric(horizontal: hPad),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SizedBox(
-                              width: sw,
-                              height: sh * 0.30,
-                              child: Image.asset(
-                                _onboardingData[index]['image']!,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                            SizedBox(height: R.space(22)),
-                            Text(
-                              _onboardingData[index]['title']!,
-                              textAlign: TextAlign.center,
-                              style: GoogleFonts.montserrat(
-                                fontSize: R.text(18),
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFF2D3142),
-                              ),
-                            ),
-                            SizedBox(height: R.space(10)),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: R.space(8),
-                              ),
-                              child: Text(
-                                _onboardingData[index]['desc']!,
-                                textAlign: TextAlign.center,
-                                style: GoogleFonts.montserrat(
-                                  fontSize: R.text(11.5),
-                                  color: Colors.black54,
-                                  height: 1.45,
+                        child: LayoutBuilder(
+                          builder: (context, constraints) =>
+                              SingleChildScrollView(
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    minHeight: constraints.maxHeight,
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SizedBox(
+                                        width: sw,
+                                        height: R.isTablet
+                                            ? (sh * 0.30)
+                                                  .clamp(
+                                                    0.0,
+                                                    240.0 * R.adaptiveScale,
+                                                  )
+                                                  .toDouble()
+                                            : sh * 0.30,
+                                        child: Image.asset(
+                                          _onboardingData[index]['image']!,
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                      SizedBox(height: R.adaptiveSpace(22)),
+                                      Text(
+                                        _onboardingData[index]['title']!,
+                                        textAlign: TextAlign.center,
+                                        style: GoogleFonts.montserrat(
+                                          fontSize: R.adaptiveText(18),
+                                          fontWeight: FontWeight.w800,
+                                          color: const Color(0xFF2D3142),
+                                        ),
+                                      ),
+                                      SizedBox(height: R.adaptiveSpace(10)),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: R.adaptiveSpace(8),
+                                        ),
+                                        child: Text(
+                                          _onboardingData[index]['desc']!,
+                                          textAlign: TextAlign.center,
+                                          style: GoogleFonts.montserrat(
+                                            fontSize: R.adaptiveText(11.5),
+                                            color: Colors.black54,
+                                            height: 1.45,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
                         ),
                       );
                     },
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(hPad, 0, hPad, R.space(26)),
+                  padding: EdgeInsets.fromLTRB(
+                    hPad,
+                    0,
+                    hPad,
+                    R.adaptiveSpace(26),
+                  ),
                   child: Column(
                     children: [
                       if (!isLastPage)
@@ -137,7 +159,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                                 ),
                               ),
                             ),
-                            SizedBox(height: R.space(12)),
+                            SizedBox(height: R.adaptiveSpace(12)),
                             _actionButton(
                               "I Already Have an Account",
                               Colors.white,
@@ -169,9 +191,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
         _onboardingData.length,
         (index) => AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          margin: EdgeInsets.only(right: R.space(6)),
-          width: _currentPage == index ? R.space(18) : R.space(7),
-          height: R.space(7),
+          margin: EdgeInsets.only(right: R.adaptiveSpace(6)),
+          width: _currentPage == index
+              ? R.adaptiveSpace(18)
+              : R.adaptiveSpace(7),
+          height: R.adaptiveSpace(7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             color: _currentPage == index
@@ -193,11 +217,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
         elevation: 0,
         backgroundColor: const Color(0xFF6A5ACD),
         shape: const CircleBorder(),
-        padding: EdgeInsets.all(R.space(12)),
+        padding: EdgeInsets.all(R.adaptiveSpace(12)),
       ),
       child: Icon(
         Icons.arrow_forward_ios_rounded,
-        size: R.icon(15),
+        size: R.adaptiveIcon(15),
         color: Colors.white,
       ),
     );
@@ -212,14 +236,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }) {
     return SizedBox(
       width: double.infinity,
-      height: R.buttonH(46),
+      height: R.buttonH(46) * R.adaptiveScale,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: bg,
           foregroundColor: fg,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(18)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
             side: border?.top ?? BorderSide.none,
           ),
         ),
@@ -231,7 +255,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             maxLines: 1,
             softWrap: false,
             style: GoogleFonts.montserrat(
-              fontSize: R.text(12),
+              fontSize: R.adaptiveText(12),
               fontWeight: FontWeight.w700,
               color: fg,
             ),

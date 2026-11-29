@@ -232,23 +232,23 @@ class _ScanResultPageState extends State<ScanResultPage> {
             alignment: PlaceholderAlignment.middle,
             child: Container(
               margin: EdgeInsets.symmetric(
-                horizontal: R.space(2),
-                vertical: R.space(4),
+                horizontal: R.adaptiveSpace(2),
+                vertical: R.adaptiveSpace(4),
               ),
               padding: EdgeInsets.symmetric(
-                horizontal: R.space(5),
-                vertical: R.space(3),
+                horizontal: R.adaptiveSpace(5),
+                vertical: R.adaptiveSpace(3),
               ),
               decoration: BoxDecoration(
                 color: highlight,
-                borderRadius: BorderRadius.circular(R.radius(9)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(9)),
               ),
               child: Text(
                 originalWord,
                 textDirection: TextDirection.ltr,
                 style: AppTypography.getStyle(
                   useOpenDyslexic: widget.useOpenDyslexic,
-                  fontSize: R.text(_readingFontSize),
+                  fontSize: R.adaptiveText(_readingFontSize),
                   fontWeight: FontWeight.w600,
                   color: textDark,
                   height: 1.2,
@@ -272,14 +272,19 @@ class _ScanResultPageState extends State<ScanResultPage> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
+        toolbarHeight: R.isTablet ? 56 * R.adaptiveScale : null,
+        leadingWidth: R.isTablet ? 56 * R.adaptiveScale : null,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: textDark),
+        iconTheme: IconThemeData(
+          color: textDark,
+          size: R.isTablet ? R.adaptiveIcon(24) : null,
+        ),
         leading: _isAnalyzing ? const SizedBox.shrink() : null,
         title: Text(
           widget.documentName,
           style: GoogleFonts.montserrat(
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.w500,
             color: textDark,
           ),
@@ -304,9 +309,9 @@ class _ScanResultPageState extends State<ScanResultPage> {
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.fromLTRB(
                   R.pagePad,
-                  R.space(16),
+                  R.adaptiveSpace(16),
                   R.pagePad,
-                  R.space(40),
+                  R.adaptiveSpace(40),
                 ),
                 child: widget.extractedText.trim().isEmpty
                     ? _emptyState()
@@ -321,18 +326,18 @@ class _ScanResultPageState extends State<ScanResultPage> {
                                 '$_failedCount words could not be analyzed. Retry',
                               ),
                             ),
-                            SizedBox(height: R.space(10)),
+                            SizedBox(height: R.adaptiveSpace(10)),
                           ],
                           Wrap(
-                            spacing: R.space(10),
-                            runSpacing: R.space(8),
+                            spacing: R.adaptiveSpace(10),
+                            runSpacing: R.adaptiveSpace(8),
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   _legendItem('Medium', mediumHighlight),
-                                  SizedBox(width: R.space(16)),
+                                  SizedBox(width: R.adaptiveSpace(16)),
                                   _legendItem('Hard', hardHighlight),
                                 ],
                               ),
@@ -340,6 +345,9 @@ class _ScanResultPageState extends State<ScanResultPage> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   IconButton(
+                                    iconSize: R.isTablet
+                                        ? R.adaptiveIcon(24)
+                                        : null,
                                     tooltip: 'Decrease text size',
                                     onPressed: _readingFontSize <= 12
                                         ? null
@@ -352,6 +360,9 @@ class _ScanResultPageState extends State<ScanResultPage> {
                                     color: primaryPurple,
                                   ),
                                   IconButton(
+                                    iconSize: R.isTablet
+                                        ? R.adaptiveIcon(24)
+                                        : null,
                                     tooltip: 'Increase text size',
                                     onPressed: _readingFontSize >= 23
                                         ? null
@@ -364,6 +375,9 @@ class _ScanResultPageState extends State<ScanResultPage> {
                                     color: primaryPurple,
                                   ),
                                   IconButton(
+                                    iconSize: R.isTablet
+                                        ? R.adaptiveIcon(24)
+                                        : null,
                                     tooltip: _isSpeaking
                                         ? 'Stop reading'
                                         : 'Read text aloud',
@@ -379,13 +393,15 @@ class _ScanResultPageState extends State<ScanResultPage> {
                               ),
                             ],
                           ),
-                          SizedBox(height: R.space(12)),
+                          SizedBox(height: R.adaptiveSpace(12)),
                           Container(
                             width: double.infinity,
-                            padding: EdgeInsets.all(R.space(18)),
+                            padding: EdgeInsets.all(R.adaptiveSpace(18)),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(R.radius(22)),
+                              borderRadius: BorderRadius.circular(
+                                R.adaptiveRadius(22),
+                              ),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black.withOpacity(0.025),
@@ -398,7 +414,7 @@ class _ScanResultPageState extends State<ScanResultPage> {
                               TextSpan(
                                 style: AppTypography.getStyle(
                                   useOpenDyslexic: widget.useOpenDyslexic,
-                                  fontSize: R.text(_readingFontSize),
+                                  fontSize: R.adaptiveText(_readingFontSize),
                                   height: 2.0,
                                   color: textDark,
                                 ).copyWith(wordSpacing: 0),
@@ -426,21 +442,23 @@ class _ScanResultPageState extends State<ScanResultPage> {
                   ),
                   Center(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: R.space(25)),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: R.adaptiveSpace(25),
+                      ),
                       child: Container(
                         width: double.infinity,
                         constraints: BoxConstraints(
-                          maxWidth: R.maxContentWidth < 420
-                              ? R.maxContentWidth
-                              : 420,
+                          maxWidth: 420 * R.adaptiveScale,
                         ),
                         padding: EdgeInsets.symmetric(
-                          horizontal: R.space(24),
-                          vertical: R.space(28),
+                          horizontal: R.adaptiveSpace(24),
+                          vertical: R.adaptiveSpace(28),
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(R.radius(24)),
+                          borderRadius: BorderRadius.circular(
+                            R.adaptiveRadius(24),
+                          ),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -449,30 +467,30 @@ class _ScanResultPageState extends State<ScanResultPage> {
                               color: primaryPurple,
                               strokeWidth: 3,
                             ),
-                            SizedBox(height: R.space(20)),
+                            SizedBox(height: R.adaptiveSpace(20)),
                             Text(
                               'Analyzing text',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.montserrat(
-                                fontSize: R.text(20),
+                                fontSize: R.adaptiveText(20),
                                 fontWeight: FontWeight.w500,
                                 color: textDark,
                               ),
                             ),
-                            SizedBox(height: R.space(8)),
+                            SizedBox(height: R.adaptiveSpace(8)),
                             Text(
                               'Lexia is checking word difficulty...',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.montserrat(
-                                fontSize: R.text(12),
+                                fontSize: R.adaptiveText(12),
                                 color: Colors.black45,
                               ),
                             ),
-                            SizedBox(height: R.space(16)),
+                            SizedBox(height: R.adaptiveSpace(16)),
                             Text(
                               '$_analyzedCount / $_totalUniqueWords words',
                               style: GoogleFonts.montserrat(
-                                fontSize: R.text(12),
+                                fontSize: R.adaptiveText(12),
                                 color: primaryPurple,
                               ),
                             ),
@@ -494,17 +512,20 @@ class _ScanResultPageState extends State<ScanResultPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: R.space(13),
-          height: R.space(13),
+          width: R.adaptiveSpace(13),
+          height: R.adaptiveSpace(13),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(R.radius(3)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(3)),
           ),
         ),
-        SizedBox(width: R.space(6)),
+        SizedBox(width: R.adaptiveSpace(6)),
         Text(
           label,
-          style: GoogleFonts.montserrat(fontSize: R.text(12), color: textDark),
+          style: GoogleFonts.montserrat(
+            fontSize: R.adaptiveText(12),
+            color: textDark,
+          ),
         ),
       ],
     );
@@ -513,20 +534,20 @@ class _ScanResultPageState extends State<ScanResultPage> {
   Widget _emptyState() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: R.space(40)),
+      padding: EdgeInsets.symmetric(vertical: R.adaptiveSpace(40)),
       alignment: Alignment.center,
       child: Column(
         children: [
           Icon(
             Icons.text_snippet_outlined,
             color: Colors.black26,
-            size: R.icon(36),
+            size: R.adaptiveIcon(36),
           ),
-          SizedBox(height: R.space(10)),
+          SizedBox(height: R.adaptiveSpace(10)),
           Text(
             'No text was detected in this image',
             style: GoogleFonts.montserrat(
-              fontSize: R.text(13),
+              fontSize: R.adaptiveText(13),
               color: Colors.black38,
               fontWeight: FontWeight.w500,
             ),

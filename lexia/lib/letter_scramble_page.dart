@@ -525,8 +525,8 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: R.pagePad,
-                      vertical: R.space(10),
+                      horizontal: R.adaptivePagePad,
+                      vertical: R.adaptiveSpace(10),
                     ),
                     child: _buildHeader(context, useOpenDyslexic),
                   ),
@@ -540,33 +540,33 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
                           )
                         : errorMessage != null
                         ? Padding(
-                            padding: EdgeInsets.all(R.space(20)),
+                            padding: EdgeInsets.all(R.adaptiveSpace(20)),
                             child: _buildErrorState(useOpenDyslexic),
                           )
                         : Align(
                             alignment: Alignment.topCenter,
                             child: ConstrainedBox(
                               constraints: BoxConstraints(
-                                maxWidth: R.maxContentWidth,
+                                maxWidth: R.adaptiveMaxContentWidth,
                               ),
                               child: SingleChildScrollView(
                                 physics: const BouncingScrollPhysics(),
                                 padding: EdgeInsets.fromLTRB(
-                                  R.pagePad,
-                                  R.space(14),
-                                  R.pagePad,
-                                  R.safeBottom + R.space(24),
+                                  R.adaptivePagePad,
+                                  R.adaptiveSpace(14),
+                                  R.adaptivePagePad,
+                                  R.safeBottom + R.adaptiveSpace(24),
                                 ),
                                 child: Column(
                                   children: [
                                     _buildProgressHeader(useOpenDyslexic),
-                                    SizedBox(height: R.space(14)),
+                                    SizedBox(height: R.adaptiveSpace(14)),
                                     _buildQuestionCard(useOpenDyslexic),
-                                    SizedBox(height: R.space(18)),
+                                    SizedBox(height: R.adaptiveSpace(18)),
                                     _buildLetters(),
-                                    SizedBox(height: R.space(18)),
+                                    SizedBox(height: R.adaptiveSpace(18)),
                                     _buildActionButtons(useOpenDyslexic),
-                                    SizedBox(height: R.space(16)),
+                                    SizedBox(height: R.adaptiveSpace(16)),
                                     _buildCheckButton(useOpenDyslexic),
                                   ],
                                 ),
@@ -587,12 +587,12 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
     return Row(
       children: [
         SizedBox(
-          width: R.icon(40),
+          width: R.adaptiveIcon(40),
           child: IconButton(
             onPressed: () => Navigator.pop(context),
             icon: Icon(
               Icons.arrow_back_ios_new_rounded,
-              size: R.icon(20),
+              size: R.adaptiveIcon(20),
               color: textDark,
             ),
           ),
@@ -603,14 +603,14 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
               "Letter Scramble",
               style: AppTypography.getStyle(
                 useOpenDyslexic: useOpenDyslexic,
-                fontSize: R.text(18),
+                fontSize: R.adaptiveText(18),
                 fontWeight: FontWeight.w500,
                 color: textDark,
               ),
             ),
           ),
         ),
-        SizedBox(width: R.icon(40)),
+        SizedBox(width: R.adaptiveIcon(40)),
       ],
     );
   }
@@ -623,7 +623,7 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
           "Word ${currentWordIndex + 1}/$totalWordsPerRound",
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(17),
+            fontSize: R.adaptiveText(17),
             fontWeight: FontWeight.w800,
             color: textDark,
           ),
@@ -633,7 +633,7 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
             return Icon(
               index < stars ? Icons.star_rounded : Icons.star_border_rounded,
               color: index < stars ? Colors.amber : textDark.withOpacity(0.25),
-              size: R.icon(28),
+              size: R.adaptiveIcon(28),
             );
           }),
         ),
@@ -651,12 +651,12 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
             textAlign: TextAlign.center,
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(15),
+              fontSize: R.adaptiveText(15),
               fontWeight: FontWeight.w600,
               color: Colors.redAccent,
             ),
           ),
-          SizedBox(height: R.space(16)),
+          SizedBox(height: R.adaptiveSpace(16)),
           ElevatedButton(
             onPressed: loadNewRound,
             style: ElevatedButton.styleFrom(
@@ -664,7 +664,7 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(R.radius(16)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
               ),
             ),
             child: Text(
@@ -683,10 +683,10 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
   Widget _buildQuestionCard(bool useOpenDyslexic) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(R.space(16)),
+      padding: EdgeInsets.all(R.adaptiveSpace(16)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(R.radius(28)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(28)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.035),
@@ -698,53 +698,53 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
       child: Column(
         children: [
           _buildRoundedImageFrame(),
-          SizedBox(height: R.space(16)),
+          SizedBox(height: R.adaptiveSpace(16)),
           Text(
             "Arrange the letters to form the correct word",
             textAlign: TextAlign.center,
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(15.5),
+              fontSize: R.adaptiveText(15.5),
               height: 1.35,
               fontWeight: FontWeight.w700,
               color: textDark,
             ),
           ),
-          SizedBox(height: R.space(8)),
+          SizedBox(height: R.adaptiveSpace(8)),
           Text(
             "Attempt ${attemptsForCurrentWord + 1}/$maxAttemptsPerWord",
             style: AppTypography.getStyle(
               useOpenDyslexic: useOpenDyslexic,
-              fontSize: R.text(12),
+              fontSize: R.adaptiveText(12),
               fontWeight: FontWeight.w500,
               color: textDark.withOpacity(0.38),
             ),
           ),
-          SizedBox(height: R.space(16)),
+          SizedBox(height: R.adaptiveSpace(16)),
           Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(
-              horizontal: R.space(10),
-              vertical: R.space(12),
+              horizontal: R.adaptiveSpace(10),
+              vertical: R.adaptiveSpace(12),
             ),
             decoration: BoxDecoration(
               color: primaryPurple.withOpacity(0.06),
-              borderRadius: BorderRadius.circular(R.radius(16)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
             ),
             child: Wrap(
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: R.space(22),
-              runSpacing: R.space(12),
+              spacing: R.adaptiveSpace(22),
+              runSpacing: R.adaptiveSpace(12),
               children: currentAnswerWords
                   .map(
                     (word) => Text(
                       word,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.fredoka(
-                        fontSize: R.text(22),
+                        fontSize: R.adaptiveText(22),
                         fontWeight: FontWeight.bold,
-                        letterSpacing: R.space(1.5),
+                        letterSpacing: R.adaptiveSpace(1.5),
                         color: primaryPurple,
                       ),
                     ),
@@ -780,12 +780,12 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
   Widget _buildRoundedImageFrame() {
     return Center(
       child: Container(
-        width: R.icon(150),
-        height: R.icon(150),
-        padding: EdgeInsets.all(R.space(7)),
+        width: R.adaptiveIcon(150),
+        height: R.adaptiveIcon(150),
+        padding: EdgeInsets.all(R.adaptiveSpace(7)),
         decoration: BoxDecoration(
           color: softCream,
-          borderRadius: BorderRadius.circular(R.radius(30)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(30)),
           border: Border.all(
             color: primaryPurple.withOpacity(0.08),
             width: 1.5,
@@ -799,7 +799,7 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
           ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(R.radius(24)),
+          borderRadius: BorderRadius.circular(R.adaptiveRadius(24)),
           child: Container(
             color: Colors.white.withOpacity(0.65),
             child: FutureBuilder<String?>(
@@ -840,7 +840,7 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
     return Center(
       child: Icon(
         Icons.image_rounded,
-        size: R.icon(42),
+        size: R.adaptiveIcon(42),
         color: primaryPurple.withOpacity(0.35),
       ),
     );
@@ -848,8 +848,8 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
 
   Widget _buildLetters() {
     return Wrap(
-      spacing: R.space(10),
-      runSpacing: R.space(10),
+      spacing: R.adaptiveSpace(10),
+      runSpacing: R.adaptiveSpace(10),
       alignment: WrapAlignment.center,
       children: List.generate(scrambledLetters.length, (index) {
         final letter = scrambledLetters[index];
@@ -858,13 +858,13 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
           onTap: () => onLetterTap(index),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            width: R.icon(44),
-            height: R.icon(44),
+            width: R.adaptiveIcon(44),
+            height: R.adaptiveIcon(44),
             decoration: BoxDecoration(
               color: letter.isEmpty
                   ? Colors.white.withOpacity(0.65)
                   : primaryPurple,
-              borderRadius: BorderRadius.circular(R.radius(16)),
+              borderRadius: BorderRadius.circular(R.adaptiveRadius(16)),
               border: Border.all(
                 color: letter.isEmpty
                     ? primaryPurple.withOpacity(0.08)
@@ -882,7 +882,7 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
               child: Text(
                 letter,
                 style: GoogleFonts.fredoka(
-                  fontSize: R.text(25),
+                  fontSize: R.adaptiveText(25),
                   fontWeight: FontWeight.bold,
                   color: letter.isEmpty ? Colors.transparent : Colors.white,
                 ),
@@ -899,16 +899,16 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
       children: [
         Expanded(
           child: SizedBox(
-            height: R.buttonH(52),
+            height: (R.buttonH(52) * R.adaptiveScale),
             child: ElevatedButton.icon(
               onPressed: removeLastLetter,
-              icon: Icon(Icons.backspace_outlined, size: R.icon(19)),
+              icon: Icon(Icons.backspace_outlined, size: R.adaptiveIcon(19)),
               label: Text(
                 "Delete",
                 style: AppTypography.getStyle(
                   useOpenDyslexic: useOpenDyslexic,
                   fontWeight: FontWeight.w600,
-                  fontSize: R.text(14),
+                  fontSize: R.adaptiveText(14),
                 ),
               ),
               style: ElevatedButton.styleFrom(
@@ -916,26 +916,26 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
                 foregroundColor: const Color(0xFFD94B43),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(R.radius(17)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(17)),
                   side: BorderSide(color: Colors.black.withOpacity(0.05)),
                 ),
               ),
             ),
           ),
         ),
-        SizedBox(width: R.space(10)),
+        SizedBox(width: R.adaptiveSpace(10)),
         Expanded(
           child: SizedBox(
-            height: R.buttonH(52),
+            height: (R.buttonH(52) * R.adaptiveScale),
             child: ElevatedButton.icon(
               onPressed: resetWord,
-              icon: Icon(Icons.refresh_rounded, size: R.icon(19)),
+              icon: Icon(Icons.refresh_rounded, size: R.adaptiveIcon(19)),
               label: Text(
                 "Reset",
                 style: AppTypography.getStyle(
                   useOpenDyslexic: useOpenDyslexic,
                   fontWeight: FontWeight.w600,
-                  fontSize: R.text(14),
+                  fontSize: R.adaptiveText(14),
                 ),
               ),
               style: ElevatedButton.styleFrom(
@@ -943,7 +943,7 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
                 foregroundColor: primaryPurple,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(R.radius(17)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(17)),
                   side: BorderSide(color: Colors.black.withOpacity(0.05)),
                 ),
               ),
@@ -957,21 +957,21 @@ class _LetterScramblePageState extends State<LetterScramblePage> {
   Widget _buildCheckButton(bool useOpenDyslexic) {
     return SizedBox(
       width: double.infinity,
-      height: R.buttonH(58),
+      height: (R.buttonH(58) * R.adaptiveScale),
       child: ElevatedButton(
         onPressed: checkAnswer,
         style: ElevatedButton.styleFrom(
           backgroundColor: green,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(R.radius(20)),
+            borderRadius: BorderRadius.circular(R.adaptiveRadius(20)),
           ),
         ),
         child: Text(
           "Check Answer",
           style: AppTypography.getStyle(
             useOpenDyslexic: useOpenDyslexic,
-            fontSize: R.text(16),
+            fontSize: R.adaptiveText(16),
             fontWeight: FontWeight.w800,
             color: Colors.white,
           ),

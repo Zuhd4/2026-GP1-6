@@ -147,42 +147,42 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       labelText: hint,
       floatingLabelBehavior: FloatingLabelBehavior.auto,
       labelStyle: GoogleFonts.montserrat(
-        fontSize: R.text(11),
+        fontSize: R.adaptiveText(11),
         color: Colors.black38,
         fontWeight: FontWeight.w500,
       ),
-      prefixIcon: Icon(icon, color: primary, size: R.icon(17)),
+      prefixIcon: Icon(icon, color: primary, size: R.adaptiveIcon(17)),
       filled: true,
       fillColor: const Color(0xFFF8F8FC),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: BorderSide(color: Colors.black.withOpacity(0.035)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: const BorderSide(color: primary, width: 1.15),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: const BorderSide(color: Colors.red, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(R.radius(18)),
+        borderRadius: BorderRadius.circular(R.adaptiveRadius(18)),
         borderSide: const BorderSide(color: Colors.red, width: 1.4),
       ),
       errorText: errorText,
       errorStyle: GoogleFonts.montserrat(
         color: Colors.red,
-        fontSize: R.text(10),
+        fontSize: R.adaptiveText(10),
         fontWeight: FontWeight.w500,
       ),
       contentPadding: EdgeInsets.symmetric(
-        vertical: R.space(13),
-        horizontal: R.space(12),
+        vertical: R.adaptiveSpace(13),
+        horizontal: R.adaptiveSpace(12),
       ),
     );
   }
@@ -191,6 +191,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     R.init(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+    final horizontalPad = R.isTablet
+        ? ((R.sw - R.adaptiveMaxContentWidth) / 2 + R.adaptivePagePad)
+              .clamp(R.pagePad, R.sw / 2)
+              .toDouble()
+        : R.pagePad;
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
@@ -208,26 +213,26 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: ListView(
             physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.fromLTRB(
-              R.pagePad,
-              R.space(34),
-              R.pagePad,
-              R.space(16) + bottomInset,
+              horizontalPad,
+              R.adaptiveSpace(34),
+              horizontalPad,
+              R.adaptiveSpace(16) + bottomInset,
             ),
             children: [
               Center(
                 child: Image.asset(
                   "assets/Lexia.png",
-                  width: R.s(138),
+                  width: (R.s(138) * R.adaptiveScale),
                   fit: BoxFit.contain,
                 ),
               ),
-              SizedBox(height: R.space(40)),
+              SizedBox(height: R.adaptiveSpace(40)),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(R.space(18)),
+                padding: EdgeInsets.all(R.adaptiveSpace(18)),
                 decoration: BoxDecoration(
                   color: softCard.withOpacity(0.97),
-                  borderRadius: BorderRadius.circular(R.radius(28)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(28)),
                   border: Border.all(
                     color: Colors.white.withOpacity(0.8),
                     width: 1.1,
@@ -243,30 +248,32 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(height: R.space(10)),
+                    SizedBox(height: R.adaptiveSpace(10)),
                     Text(
                       "Forgot password?",
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(18),
+                        fontSize: R.adaptiveText(18),
                         fontWeight: FontWeight.w700,
                         color: textDark,
                       ),
                     ),
-                    SizedBox(height: R.space(6)),
+                    SizedBox(height: R.adaptiveSpace(6)),
                     Text(
                       "Enter your email to reset it.",
                       style: GoogleFonts.montserrat(
-                        fontSize: R.text(11),
+                        fontSize: R.adaptiveText(11),
                         fontWeight: FontWeight.w500,
                         color: Colors.black54,
                       ),
                     ),
-                    SizedBox(height: R.space(25)),
+                    SizedBox(height: R.adaptiveSpace(25)),
                     TextField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
-                      style: GoogleFonts.montserrat(fontSize: R.text(11)),
+                      style: GoogleFonts.montserrat(
+                        fontSize: R.adaptiveText(11),
+                      ),
                       decoration: _input(
                         "Enter your email",
                         Icons.email_outlined,
@@ -277,39 +284,41 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                     // Error and Success messages
                     if (generalError != null) ...[
-                      SizedBox(height: R.space(10)),
+                      SizedBox(height: R.adaptiveSpace(10)),
                       Text(
                         generalError!,
                         style: GoogleFonts.montserrat(
                           color: Colors.red,
-                          fontSize: R.text(10),
+                          fontSize: R.adaptiveText(10),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
                     if (successMessage != null) ...[
-                      SizedBox(height: R.space(10)),
+                      SizedBox(height: R.adaptiveSpace(10)),
                       Text(
                         successMessage!,
                         style: GoogleFonts.montserrat(
                           color: Colors.green,
-                          fontSize: R.text(10),
+                          fontSize: R.adaptiveText(10),
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
 
-                    SizedBox(height: R.space(20)),
+                    SizedBox(height: R.adaptiveSpace(20)),
                     SizedBox(
                       width: double.infinity,
-                      height: R.buttonH(47),
+                      height: (R.buttonH(47) * R.adaptiveScale),
                       child: ElevatedButton(
                         onPressed: _isLoading ? null : _sendResetEmail,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: primary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(R.radius(18)),
+                            borderRadius: BorderRadius.circular(
+                              R.adaptiveRadius(18),
+                            ),
                           ),
                         ),
                         child: _isLoading
@@ -324,7 +333,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             : Text(
                                 "Send Reset Link",
                                 style: GoogleFonts.montserrat(
-                                  fontSize: R.text(12),
+                                  fontSize: R.adaptiveText(12),
                                   fontWeight: FontWeight.w700,
                                   color: Colors.white,
                                 ),
@@ -334,14 +343,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ],
                 ),
               ),
-              SizedBox(height: R.space(24)),
+              SizedBox(height: R.adaptiveSpace(24)),
               Center(
                 child: GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Text(
                     "Back to Login",
                     style: GoogleFonts.montserrat(
-                      fontSize: R.text(10.5),
+                      fontSize: R.adaptiveText(10.5),
                       fontWeight: FontWeight.w700,
                       color: primary,
                     ),

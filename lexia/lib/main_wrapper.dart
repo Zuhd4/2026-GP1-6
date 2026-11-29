@@ -309,6 +309,9 @@ class _MainWrapperState extends State<MainWrapper> with WidgetsBindingObserver {
   }
 
   Widget _buildHeader(double sw, MediaQueryData mq) {
+    final scale = mq.size.shortestSide >= 600
+        ? (mq.size.shortestSide / 430).clamp(1.0, 1.50).toDouble()
+        : 1.0;
     return Positioned(
       top: 0,
       left: 0,
@@ -340,16 +343,21 @@ class _MainWrapperState extends State<MainWrapper> with WidgetsBindingObserver {
                     const SizedBox(width: 4),
 
                     // No back/logout button in the main dashboard header.
-                    const SizedBox(width: 48),
+                    SizedBox(width: 48 * scale),
 
                     const Spacer(),
 
-                    Image.asset('assets/Lexia.png', height: 26),
+                    Image.asset('assets/Lexia.png', height: 26 * scale),
 
                     const Spacer(),
 
                     if (!widget.isChildMode)
                       IconButton(
+                        iconSize: 24 * scale,
+                        constraints: BoxConstraints(
+                          minWidth: 48 * scale,
+                          minHeight: 48,
+                        ),
                         icon: const Icon(
                           Icons.person_outline_rounded,
                           color: textDark,
@@ -363,6 +371,11 @@ class _MainWrapperState extends State<MainWrapper> with WidgetsBindingObserver {
                       )
                     else ...[
                       IconButton(
+                        iconSize: 24 * scale,
+                        constraints: BoxConstraints(
+                          minWidth: 48 * scale,
+                          minHeight: 48,
+                        ),
                         icon: const Icon(
                           Icons.person_outline_rounded,
                           color: textDark,
@@ -383,6 +396,9 @@ class _MainWrapperState extends State<MainWrapper> with WidgetsBindingObserver {
   }
 
   Widget _buildFooter(double sw, MediaQueryData mq) {
+    final scale = mq.size.shortestSide >= 600
+        ? (mq.size.shortestSide / 430).clamp(1.0, 1.50).toDouble()
+        : 1.0;
     final items = widget.isChildMode
         ? [
             {'icon': Icons.menu_book_rounded, 'label': 'Reading'},
@@ -432,7 +448,7 @@ class _MainWrapperState extends State<MainWrapper> with WidgetsBindingObserver {
                           children: [
                             Icon(
                               icon,
-                              size: 22,
+                              size: 22 * scale,
                               color: isSelected
                                   ? primaryPurple
                                   : textDark.withOpacity(0.4),
@@ -444,7 +460,7 @@ class _MainWrapperState extends State<MainWrapper> with WidgetsBindingObserver {
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 10 * scale,
                                 fontWeight: isSelected
                                     ? FontWeight.w600
                                     : FontWeight.w500,

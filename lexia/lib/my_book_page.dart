@@ -46,7 +46,7 @@ class MyBookPage extends StatelessWidget {
             'No child selected.',
             style: AppTypography.getStyle(
               useOpenDyslexic: false,
-              fontSize: R.text(16),
+              fontSize: R.adaptiveText(16),
               fontWeight: FontWeight.w500,
               color: textDark.withOpacity(0.8),
             ),
@@ -96,13 +96,13 @@ class MyBookPage extends StatelessWidget {
                     'My Book',
                     style: AppTypography.getStyle(
                       useOpenDyslexic: useOpenDyslexic,
-                      fontSize: R.text(21),
+                      fontSize: R.adaptiveText(21),
                       fontWeight: FontWeight.w500,
                       color: textDark.withOpacity(0.9),
                     ),
                   ),
 
-                  SizedBox(height: R.space(28)),
+                  SizedBox(height: R.adaptiveSpace(28)),
 
                   StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
                     stream: FirebaseFirestore.instance
@@ -127,7 +127,7 @@ class MyBookPage extends StatelessWidget {
                             'Error loading documents.',
                             style: AppTypography.getStyle(
                               useOpenDyslexic: useOpenDyslexic,
-                              fontSize: R.text(14),
+                              fontSize: R.adaptiveText(14),
                               color: Colors.red,
                             ),
                           ),
@@ -140,7 +140,7 @@ class MyBookPage extends StatelessWidget {
                             'No documents shared yet.',
                             style: AppTypography.getStyle(
                               useOpenDyslexic: useOpenDyslexic,
-                              fontSize: R.text(14),
+                              fontSize: R.adaptiveText(14),
                               color: textDark.withOpacity(0.6),
                             ),
                           ),
@@ -197,12 +197,14 @@ class MyBookPage extends StatelessWidget {
                             },
                             child: Container(
                               width: double.infinity,
-                              margin: EdgeInsets.only(bottom: R.space(16)),
-                              padding: EdgeInsets.all(R.space(14)),
+                              margin: EdgeInsets.only(
+                                bottom: R.adaptiveSpace(16),
+                              ),
+                              padding: EdgeInsets.all(R.adaptiveSpace(14)),
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(
-                                  R.radius(22),
+                                  R.adaptiveRadius(22),
                                 ),
                                 boxShadow: [
                                   BoxShadow(
@@ -218,7 +220,7 @@ class MyBookPage extends StatelessWidget {
                                     url: coverUrl,
                                     storagePath: coverStoragePath,
                                   ),
-                                  SizedBox(width: R.space(12)),
+                                  SizedBox(width: R.adaptiveSpace(12)),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
@@ -228,17 +230,17 @@ class MyBookPage extends StatelessWidget {
                                           name,
                                           style: AppTypography.getStyle(
                                             useOpenDyslexic: useOpenDyslexic,
-                                            fontSize: R.text(14),
+                                            fontSize: R.adaptiveText(14),
                                             fontWeight: FontWeight.w600,
                                             color: textDark.withOpacity(0.9),
                                           ),
                                         ),
-                                        SizedBox(height: R.space(4)),
+                                        SizedBox(height: R.adaptiveSpace(4)),
                                         Text(
                                           'Sent by parent',
                                           style: AppTypography.getStyle(
                                             useOpenDyslexic: useOpenDyslexic,
-                                            fontSize: R.text(11),
+                                            fontSize: R.adaptiveText(11),
                                             color: Colors.black38,
                                           ),
                                         ),
@@ -247,7 +249,7 @@ class MyBookPage extends StatelessWidget {
                                   ),
                                   Icon(
                                     Icons.chevron_right_rounded,
-                                    size: R.icon(22),
+                                    size: R.adaptiveIcon(22),
                                     color: Colors.black26,
                                   ),
                                 ],
@@ -415,23 +417,23 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
             alignment: PlaceholderAlignment.middle,
             child: Container(
               margin: EdgeInsets.symmetric(
-                horizontal: R.space(2),
-                vertical: R.space(4),
+                horizontal: R.adaptiveSpace(2),
+                vertical: R.adaptiveSpace(4),
               ),
               padding: EdgeInsets.symmetric(
-                horizontal: R.space(5),
-                vertical: R.space(3),
+                horizontal: R.adaptiveSpace(5),
+                vertical: R.adaptiveSpace(3),
               ),
               decoration: BoxDecoration(
                 color: highlight,
-                borderRadius: BorderRadius.circular(R.radius(9)),
+                borderRadius: BorderRadius.circular(R.adaptiveRadius(9)),
               ),
               child: Text(
                 originalWord,
                 textDirection: TextDirection.ltr,
                 style: AppTypography.getStyle(
                   useOpenDyslexic: widget.useOpenDyslexic,
-                  fontSize: R.text(_readingFontSize),
+                  fontSize: R.adaptiveText(_readingFontSize),
                   fontWeight: FontWeight.w600,
                   color: MyBookPage.textDark,
                   height: 1.2,
@@ -460,13 +462,17 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 14, height: 14, color: color),
-        SizedBox(width: R.space(6)),
+        Container(
+          width: 14 * R.adaptiveScale,
+          height: 14 * R.adaptiveScale,
+          color: color,
+        ),
+        SizedBox(width: R.adaptiveSpace(6)),
         Text(
           label,
           style: AppTypography.getStyle(
             useOpenDyslexic: widget.useInterfaceOpenDyslexic,
-            fontSize: R.text(12),
+            fontSize: R.adaptiveText(12),
             color: MyBookPage.textDark,
           ),
         ),
@@ -480,15 +486,15 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
 
   Widget _buildReadingControls() {
     return Wrap(
-      spacing: R.space(10),
-      runSpacing: R.space(8),
+      spacing: R.adaptiveSpace(10),
+      runSpacing: R.adaptiveSpace(8),
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             _legendItem('Medium', mediumHighlight),
-            SizedBox(width: R.space(18)),
+            SizedBox(width: R.adaptiveSpace(18)),
             _legendItem('Hard', hardHighlight),
           ],
         ),
@@ -497,6 +503,7 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
+              iconSize: R.isTablet ? R.adaptiveIcon(24) : null,
               tooltip: 'Decrease text size',
               onPressed: _readingFontSize <= 12
                   ? null
@@ -506,6 +513,7 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
             ),
 
             IconButton(
+              iconSize: R.isTablet ? R.adaptiveIcon(24) : null,
               tooltip: 'Increase text size',
               onPressed: _readingFontSize >= 23
                   ? null
@@ -515,6 +523,7 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
             ),
 
             IconButton(
+              iconSize: R.isTablet ? R.adaptiveIcon(24) : null,
               tooltip: _isSpeaking ? 'Stop reading' : 'Read text aloud',
               onPressed: _toggleSpeech,
               icon: Icon(
@@ -540,21 +549,24 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: R.isTablet ? 56 * R.adaptiveScale : null,
+        leadingWidth: R.isTablet ? 56 * R.adaptiveScale : null,
         backgroundColor: MyBookPage.ivoryWhite,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
+          iconSize: R.isTablet ? R.adaptiveIcon(24) : null,
           icon: const Icon(Icons.arrow_back_rounded),
           color: MyBookPage.textDark,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        titleSpacing: 12,
+        titleSpacing: 12 * R.adaptiveScale,
         title: Text(
           widget.title,
           style: AppTypography.getStyle(
             useOpenDyslexic: widget.useInterfaceOpenDyslexic,
-            fontSize: R.text(18),
+            fontSize: R.adaptiveText(18),
             fontWeight: FontWeight.w500,
             color: MyBookPage.textDark,
           ),
@@ -580,14 +592,14 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
         ),
         padding: EdgeInsets.fromLTRB(
           R.pagePad,
-          R.space(20),
+          R.adaptiveSpace(20),
           R.pagePad,
           R.pagePad,
         ),
 
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.only(bottom: R.space(30)),
+          padding: EdgeInsets.only(bottom: R.adaptiveSpace(30)),
 
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -595,15 +607,15 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
               // Medium / Hard + Font controls + TTS
               _buildReadingControls(),
 
-              SizedBox(height: R.space(14)),
+              SizedBox(height: R.adaptiveSpace(14)),
 
               // Document text
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(R.space(18)),
+                padding: EdgeInsets.all(R.adaptiveSpace(18)),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(R.radius(22)),
+                  borderRadius: BorderRadius.circular(R.adaptiveRadius(22)),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.05),
@@ -617,7 +629,7 @@ class _DocumentReaderPageState extends State<_DocumentReaderPage> {
                   TextSpan(
                     style: AppTypography.getStyle(
                       useOpenDyslexic: widget.useOpenDyslexic,
-                      fontSize: R.text(_readingFontSize),
+                      fontSize: R.adaptiveText(_readingFontSize),
                       height: 2.0,
                       color: MyBookPage.textDark,
                     ).copyWith(wordSpacing: 0),
@@ -721,16 +733,16 @@ class _DocumentCoverState extends State<_DocumentCover> {
       alignment: Alignment.center,
       child: Icon(
         Icons.description_rounded,
-        size: R.icon(30),
+        size: R.adaptiveIcon(30),
         color: MyBookPage.primaryPurple.withOpacity(0.75),
       ),
     );
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(R.radius(12)),
+      borderRadius: BorderRadius.circular(R.adaptiveRadius(12)),
       child: SizedBox(
-        width: R.icon(58),
-        height: R.icon(58),
+        width: R.adaptiveIcon(58),
+        height: R.adaptiveIcon(58),
         child: FutureBuilder<_CoverResult>(
           future: _coverFuture,
           builder: (context, snapshot) {
