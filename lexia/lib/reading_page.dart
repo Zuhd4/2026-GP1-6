@@ -1644,13 +1644,12 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                           ),
                                           label: Text(
                                             'Back',
-                                            style: R.isTablet
-                                                ? TextStyle(
-                                                    fontSize: R.adaptiveText(
-                                                      14,
-                                                    ),
-                                                  )
-                                                : null,
+                                            style: AppTypography.getStyle(
+                                              useOpenDyslexic:
+                                                  widget.useOpenDyslexic,
+                                              fontSize: R.adaptiveText(14),
+                                              fontWeight: FontWeight.w500,
+                                            ),
                                           ),
                                           style: OutlinedButton.styleFrom(
                                             foregroundColor:
@@ -1716,11 +1715,12 @@ class _BookReaderPageState extends State<BookReaderPage> {
 
                                         label: Text(
                                           isLastPage ? 'Finish Book' : 'Next',
-                                          style: R.isTablet
-                                              ? TextStyle(
-                                                  fontSize: R.adaptiveText(14),
-                                                )
-                                              : null,
+                                          style: AppTypography.getStyle(
+                                            useOpenDyslexic:
+                                                widget.useOpenDyslexic,
+                                            fontSize: R.adaptiveText(14),
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                         ),
 
                                         style: ElevatedButton.styleFrom(
